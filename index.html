@@ -277,6 +277,24 @@ input,select,textarea{font-size:16px!important;min-height:48px}button,a.btn{min-
 body.shield-on .screen,body.shield-on .card{filter:blur(28px) brightness(.65)!important}
 .wm-big{color:#76021442!important}
 @media print{body:not(.unlocked) .screen,body:not(.unlocked) .card{filter:blur(22px)!important}}
+
+/* ASH fix: clear package, calm cards, photo */
+.card{--base-rot:0deg!important;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.card.tilting{transform:translateY(-2px) scale(1.005)!important;box-shadow:0 12px 24px #5c1f2e26,5px 6px 0 #76021422}
+.card .frame,.card .mono,.card b,.card .orn,.card small{transform:none!important}
+.card .shine{display:none!important}
+.card{padding-bottom:76px!important}
+.cardpkgs{top:auto!important;bottom:8px;left:8px;right:8px;display:grid!important;grid-template-columns:1fr 1fr;gap:5px;background:#fffdf8;border:1px solid #76021433;border-radius:12px;padding:5px;box-shadow:0 4px 14px #0002}
+.cpkg{min-height:30px!important;padding:6px 4px!important;font-size:12px!important;font-weight:800;letter-spacing:0!important;text-transform:none!important;background:#f6e8dc;color:#5c1f2e;box-shadow:none;border-radius:8px}
+.cpkg.on{background:#760214;color:#fff}
+.photobox{border:2px dashed #76021455;border-radius:14px;padding:16px;margin:0 0 18px;background:#fff8ee;text-align:center}
+.photobox label{letter-spacing:0!important;font-size:17px;font-weight:800;color:#760214}
+.photobox p{margin:6px 0 12px;color:#5A4250;font-size:14px}
+.photobox input[type=file]{width:100%;padding:12px;background:#fff;border:1px solid #76021440;border-radius:10px}
+.photobox img{width:120px;height:120px;object-fit:cover;border-radius:50%;border:4px solid #b08a45;margin:12px auto 4px;display:block}
+.photobox button{margin-top:8px;border:1px solid #760214;background:#fff;color:#760214;border-radius:999px;padding:10px 18px;font-weight:800}
+.couple-photo{width:150px;height:150px;object-fit:cover;border-radius:50%;border:5px solid var(--gold);box-shadow:0 14px 30px #5c1f2e33;margin:18px auto 4px;display:block}
+.cover-photo{width:104px;height:104px;object-fit:cover;border-radius:50%;border:4px solid var(--gold);box-shadow:0 12px 26px #0003;margin:8px auto;display:block}
 </style></head><body>
 <div id="langGate"><div><h1>ASH Creations</h1><p>Choose your language · আপনার ভাষা বেছে নিন</p><div class="langChoice"><button onclick="chooseLang('en')">English</button><button onclick="chooseLang('bn')">বাংলা</button></div></div></div>
 <header><div class="logo">ASH CREATIONS<small id="t-tag"></small></div>
@@ -311,7 +329,7 @@ bn:{tag:'ইন্টার‌্যাক্টিভ নিমন্ত্র�
 invite:'পরিবারের সবার পক্ষ থেকে',request:'আপনাকে সাদর আমন্ত্রণ জানাচ্ছেন',son:'পিতা-মাতা',daughter:'পিতা-মাতা',tap:'খুলতে সিলে ট্যাপ করুন',pull:'ঝালরটি টানুন',save:'তারিখটি মনে রাখুন',days:'দিন',hours:'ঘণ্টা',mins:'মিনিট',secs:'সেকেন্ড',celebrations:'অনুষ্ঠানসমূহ',swipe:'সোয়াইপ করুন',dress:'পোশাকের রঙ',venue:'ভেন্যু',map:'ম্যাপে খুলুন',rsvp:'অনুগ্রহ করে জানান',rsvpbtn:'WhatsApp-এ RSVP',footer:'আপনাদের অপেক্ষায় রইলাম',holud:'গায়ে হলুদ',nikah:'নিকাহ',reception:'বৌভাত',
 f:{groom:'বরের নাম',bride:'কনের নাম',gparents:'বরের পিতা-মাতা',bparents:'কনের পিতা-মাতা',date:'বিয়ের তারিখ',place:'ভেন্যু',holud:'হলুদ — তারিখ ও সময়',holuddress:'হলুদের পোশাক',nikah:'নিকাহ — তারিখ ও সময়',nikahdress:'নিকাহের পোশাক',reception:'বৌভাত — তারিখ ও সময়',recdress:'বৌভাতের পোশাক',rsvp:'RSVP WhatsApp নম্বর (আপনার)'}},};
 const CATS={en:['Wedding','Nikah','Holud','Reception','Birthday','Anniversary','Baby Shower','Corporate'],bn:['বিয়ে','নিকাহ','হলুদ','বৌভাত','জন্মদিন','বিবাহবার্ষিকী','বেবি শাওয়ার','কর্পোরেট']};
-let S={groom:'Arif Rahman',bride:'Nusrat Karim',gparents:'Mr. Abdul Rahman & Mrs. Fatema Rahman',bparents:'Mr. Kamal Karim & Mrs. Shirin Karim',date:'2027-01-15',place:'Sena Malancha, Dhaka Cantonment',holud:'2027-01-13T17:00',holuddress:'Marigold yellow & green',nikah:'2027-01-15T19:00',nikahdress:'Ivory, blush & gold',reception:'2027-01-17T19:00',recdress:'Deep maroon & champagne',rsvp:''};
+let S={groom:'Arif Rahman',bride:'Nusrat Karim',gparents:'Mr. Abdul Rahman & Mrs. Fatema Rahman',bparents:'Mr. Kamal Karim & Mrs. Shirin Karim',date:'2027-01-15',place:'Sena Malancha, Dhaka Cantonment',holud:'2027-01-13T17:00',holuddress:'Marigold yellow & green',nikah:'2027-01-15T19:00',nikahdress:'Ivory, blush & gold',reception:'2027-01-17T19:00',recdress:'Deep maroon & champagne',rsvp:'',photo:''};
 /* warm wedding palettes only: paper, blush, deep, deep2, gold, ink */
 const PAL=[
 ['#fff8ee','#f6ddcf','#5c1f2e','#3d1420','#b08a45','#43242b'],
@@ -383,7 +401,7 @@ $('t-unlock').textContent=t.unlock;$('t-dl').textContent=t.dl;$('t-share').textC
 renderPkgs();
 const cur=$('cat').value;$('cat').innerHTML='<option value="">'+t.all+'</option>'+CATS[LANG].map((c,i)=>'<option value="'+i+'">'+c+'</option>').join('');$('cat').value=cur;
 const fields=['groom','bride','gparents','bparents','date','place','holud','holuddress','nikah','nikahdress','reception','recdress','rsvp'];
-$('form').innerHTML=fields.map(k=>'<label>'+t.f[k]+'</label><input type="'+(k==='date'?'date':['holud','nikah','reception'].includes(k)?'datetime-local':'text')+'" value="'+esc(S[k])+'" oninput="S.'+k+'=this.value;renderBook()">').join('');
+$('form').innerHTML='<div class="photobox"><label>'+(LANG==='bn'?'ছবি যোগ করুন':'Add your photo')+'</label><p>'+(LANG==='bn'?'বিয়ে/অনুষ্ঠানের ছবি বেছে নিন। কার্ডে দেখা যাবে।':'Choose a photo. It will appear on your card.')+'</p><input type="file" accept="image/*" onchange="addPhoto(this)">'+(S.photo?'<img src="'+S.photo+'" alt=""><button type="button" onclick="S.photo=\'\';renderAll()">'+(LANG==='bn'?'ছবি মুছুন':'Remove photo')+'</button>':'')+'</div>'+fields.map(k=>'<label>'+t.f[k]+'</label><input type="'+(k==='date'?'date':['holud','nikah','reception'].includes(k)?'datetime-local':'text')+'" value="'+esc(S[k])+'" oninput="S.'+k+'=this.value;renderBook()">').join('');
 renderCards();renderBook()}
 function renderCards(){const t=T[LANG],q=($('q').value||'').toLowerCase(),c=$('cat').value;
 const list=DESIGNS.map((d,i)=>({d,i})).filter(x=>(c===''||x.d.cat==c)&&x.d.name.toLowerCase().includes(q));
@@ -407,7 +425,7 @@ sc.innerHTML='<div class="book pkg-'+PKG+' theme-'+d.theme+(OPEN?' open':'')+'" 
 '<section class="sec"><div class="kicker">'+t.rsvp+'</div><h3 class="script" style="font-size:46px">'+esc(S.groom)+' &amp; '+esc(S.bride)+'</h3><a class="btn rsvp-btn" target="_blank" rel="noopener" href="https://wa.me/'+rsvpNum()+'?text='+encodeURIComponent('RSVP: '+S.groom+' & '+S.bride)+'"'+(rsvpNum()?'':' style="display:none"')+'>'+t.rsvpbtn+'</a></section>'+
 '<div class="footer"><div class="script">'+t.footer+'</div><div class="rule"></div><div class="kicker">ASH Creations</div></div>'+
 '</div>'+
-'<div class="cover" id="cover"><div class="cover-in"><div class="label">'+t.invite+'</div><div class="motif">'+MOTIFS[d.theme]+'</div>'+floral+'<h2>'+esc(S.groom)+'</h2><div class="amp">&amp;</div><h2>'+esc(S.bride)+'</h2><div class="cdate">'+fmtDate(S.date,{day:'numeric',month:'long',year:'numeric'})+'</div><button class="seal" id="seal" aria-label="'+t.tap+'">'+initials()+'</button><div class="tap">'+t.tap+'</div></div></div>'+
+'<div class="cover" id="cover"><div class="cover-in"><div class="label">'+t.invite+'</div><div class="motif">'+MOTIFS[d.theme]+'</div>'+floral+(S.photo?'<img class="cover-photo" src="'+S.photo+'" alt="">':'')+'<h2>'+esc(S.groom)+'</h2><div class="amp">&amp;</div><h2>'+esc(S.bride)+'</h2><div class="cdate">'+fmtDate(S.date,{day:'numeric',month:'long',year:'numeric'})+'</div><button class="seal" id="seal" aria-label="'+t.tap+'">'+initials()+'</button><div class="tap">'+t.tap+'</div></div></div>'+
 (UNLOCKED?'':'<div class="wm">PREVIEW</div><div class="wm-big">PREVIEW\nPREVIEW\nPREVIEW</div>')+'</div>';
 $('seal').addEventListener('click',e=>{e.stopPropagation();if(!OPEN){OPEN=true;$('book').classList.add('open');burstTheme();setTimeout(sparkleNames,650)}});
 $('cover').addEventListener('click',()=>{if(!OPEN){OPEN=true;$('book').classList.add('open');burstTheme();setTimeout(sparkleNames,650)}});
@@ -450,6 +468,8 @@ const payload=btoa(unescape(encodeURIComponent(JSON.stringify({S,SEL,LANG,PKG,u:
 const url=location.href.split('#')[0]+'#g='+payload;
 if(navigator.clipboard)navigator.clipboard.writeText(url);$('msg').textContent=T[LANG].copied+' '+url}
 if(location.hash.startsWith('#g=')){try{const data=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));Object.assign(S,data.S||{});SEL=data.SEL||0;if(data.LANG)LANG=data.LANG;if(data.PKG)PKG=data.PKG;if(data.u)UNLOCKED=true;document.body.classList.add('guest')}catch(e){}}
+function addPhoto(input){const f=input.files&&input.files[0];if(!f)return;const img=new Image();img.onload=()=>{const max=640,sc=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.72);URL.revokeObjectURL(img.src);renderAll()};img.src=URL.createObjectURL(f)}
+
 renderAll();
 
 (function(){const grid=$('cards');if(!grid||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let raf=0,active=null;
@@ -457,9 +477,9 @@ const reset=c=>{if(!c)return;c.classList.remove('tilting');['--rx','--ry','--px'
 const move=e=>{const c=e.target.closest('.card');if(!c){reset(active);active=null;return}if(active&&active!==c)reset(active);active=c;
 if(e.pointerType==='touch'&&e.buttons===0)return;
 cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
-c.classList.add('tilting');c.style.setProperty('--ry',((x-.5)*16).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*13).toFixed(2)+'deg');
+c.classList.add('tilting');c.style.setProperty('--ry',((x-.5)*2).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*1.5).toFixed(2)+'deg');
 c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');
-c.style.setProperty('--px',((x-.5)*18).toFixed(1)+'px');c.style.setProperty('--py',((y-.5)*14).toFixed(1)+'px');c.style.setProperty('--lift','7px')})};
+c.style.setProperty('--px',((x-.5)*3).toFixed(1)+'px');c.style.setProperty('--py',((y-.5)*2).toFixed(1)+'px');c.style.setProperty('--lift','1px')})};
 grid.addEventListener('pointermove',move,{passive:true});
 grid.addEventListener('pointerdown',move,{passive:true});
 grid.addEventListener('pointerleave',()=>{reset(active);active=null});

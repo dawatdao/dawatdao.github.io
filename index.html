@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ASH Creations — Interactive Invitations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Marcellus&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
@@ -263,6 +263,18 @@ body.shield-on .screen{filter:blur(26px) brightness(.7)}
 .cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}.cloud:before{width:54px;height:54px;left:16px;top:-26px}.cloud:after{width:42px;height:42px;right:16px;top:-18px}
 .geo{position:absolute;border:2px solid #0E7C7B88;animation:cubeSpin 8s linear infinite}
 @media(prefers-reduced-motion:reduce){.motif svg,.spot,.cloud,.geo{animation:none!important}}
+
+/* mobile iOS/Android + pkg visual + shield max */
+html,body{overflow-x:hidden;max-width:100%}body{padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:16px!important;min-height:48px}button,a.btn{min-height:48px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.studio{grid-template-columns:minmax(0,1fr)!important}.phone{width:min(100%,430px)!important;margin-inline:auto}.hero,.tools,.studio{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}}
+.pkg-basic .theme-layer{display:none}.pkg-basic .motif svg{animation:none!important}
+.pkg-luxury .cover-in{outline:3px double var(--gold);outline-offset:-14px;box-shadow:inset 0 0 0 2px #b08a4566,0 0 34px #b08a4544}
+.pkg-luxury .seal{box-shadow:0 0 0 4px #b08a4566,0 10px 28px #b08a4588}
+.screen,.card{user-select:none;-webkit-user-select:none}
+body.shield-on .screen,body.shield-on .card{filter:blur(28px) brightness(.65)!important}
+.wm-big{color:#76021442!important}
+@media print{body:not(.unlocked) .screen,body:not(.unlocked) .card{filter:blur(22px)!important}}
 </style></head><body>
 <div id="langGate"><div><h1>ASH Creations</h1><p>Choose your language · আপনার ভাষা বেছে নিন</p><div class="langChoice"><button onclick="chooseLang('en')">English</button><button onclick="chooseLang('bn')">বাংলা</button></div></div></div>
 <header><div class="logo">ASH CREATIONS<small id="t-tag"></small></div>
@@ -324,7 +336,7 @@ luxury:{n:'Luxury',who:'For a custom premium feel',f:['Everything in Premium','A
 custom:{n:'Custom Special',who:'Special person / occasion, exactly how you want',f:['Tell us on WhatsApp what you imagine','We design it specially for that person','Any occasion, theme, colours, story','Price from ৳999, quote on WhatsApp','Share + download, no watermark']},
 need:'This design needs the ',upgrade:' package. Choose it above, or pick a Basic design.'},
 bn:{how:'কীভাবে কিনবেন: প্যাকেজ বেছে WhatsApp বাটনে ট্যাপ করে প্যাকেজের নাম + bKash TrxID পাঠান। যাচাই করে unlock code দেওয়া হবে। সব প্যাকেজে প্রিভিউ ফ্রি, ওয়াটারমার্কসহ; পেমেন্টের পর ওয়াটারমার্ক উঠবে, শেয়ার + ডাউনলোড খুলবে।',
-basic:{n:'বেসিক',who:'একটি সাধারণ অনুষ্ঠানের জন্য',f:['১টি occasion / ১টি event card','৪০টি Basic design থেকে বাছাই','Countdown, venue map, RSVP','পেমেন্টের পর share link + download','পেমেন্টের পর watermark থাকবে না']},
+basic:{n:'বেসিক',who:'একটি সাধারণ অনুষ্ঠানের জন্য',f:['১টি occasion / ১টি event card','সব ১০০টি design, যেকোনো card','Countdown, venue map, RSVP','পেমেন্টের পর share link + download','পেমেন্টের পর watermark থাকবে না']},
 premium:{n:'প্রিমিয়াম',who:'পুরো বিয়ের জন্য সেরা',f:['সর্বোচ্চ ৩টি event: হলুদ + নিকাহ + বৌভাত','সব ১০০টি design','Occasion অনুযায়ী full theme 3D animation','Countdown, venue map, RSVP','পেমেন্টের পর share + download, watermark নেই']},
 luxury:{n:'লাক্সারি',who:'Custom premium feel এর জন্য',f:['Premium-এর সবকিছু','সব ১০০ design + সব occasion layout','WhatsApp help-এ custom colour / monogram tweak','Priority support + setup help','পেমেন্টের পর share + download, watermark নেই']},
 custom:{n:'কাস্টম স্পেশাল',who:'স্পেশাল মানুষ / occasion, ঠিক যেভাবে চান',f:['WhatsApp-এ বলুন কী কল্পনা করছেন','সেই মানুষের জন্য বিশেষভাবে বানিয়ে দেব','যেকোনো occasion, theme, রং, গল্প','দাম ৳999 থেকে, WhatsApp-এ quote','Share + download, watermark নেই']},
@@ -342,7 +354,7 @@ anniversary:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke
 baby:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 72 a18 18 0 0 1 4-35 a24 24 0 0 1 44-6 a17 17 0 0 1 8 41Z" fill="#ffffffaa"/><path d="M76 18 l2.5 6 6 2.5-6 2.5L76 35l-2.5-6-6-2.5 6-2.5Z" fill="currentColor"/></svg>',
 corporate:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M50 10 L86 30 V70 L50 90 L14 70 V30Z"/><path d="M14 30 L50 50 L86 30 M50 50 V90"/></svg>'};
 function pkgOK(){return true} function pickCardPkg(ev,i,k){ev.stopPropagation();SEL=i;PKG=k;localStorage.setItem('wi-pkg',k);renderGrid();renderPkgs();renderBook();document.getElementById('studio').scrollIntoView({behavior:'smooth'})}
-function renderPkgs(){const P=PKGS[LANG];$('t-howpay').textContent=P.how;
+function renderPkgs(){const P=PKGS[LANG];$('t-howpay').textContent=P.how;const PR={basic:149,premium:299,luxury:499,custom:999};const pb=$('t-paybtn');if(pb)pb.href='https://wa.me/8801918151918?text='+encodeURIComponent((LANG==='bn'?'আমি ':'I want ')+P[PKG].n+' invitation (৳'+PR[PKG]+(PKG==='custom'?'+':'')+'). bKash TrxID: ');
 $('pkgs').innerHTML=[['basic','৳149'],['premium','৳299'],['luxury','৳499'],['custom','৳999+']].map(x=>'<div class="pkg'+(PKG===x[0]?' sel':'')+'" onclick="pickPkg(\''+x[0]+'\')"><div class="top"><h3>'+P[x[0]].n+'</h3><b>'+x[1]+'</b></div><div class="who">'+P[x[0]].who+'</div><ul>'+P[x[0]].f.map(f=>'<li>'+f+'</li>').join('')+'</ul></div>').join('')}
 function pickPkg(k){if(k==='custom'){window.open('https://wa.me/8801918151918?text='+encodeURIComponent(LANG==='bn'?'আমি Custom Special invitation চাই। স্পেশাল মানুষ/occasion এর জন্য যেভাবে চাই বানিয়ে দিতে হবে।':'I want a Custom Special invitation, made exactly how I want for a special person/occasion.'),'_blank');return}PKG=k;localStorage.setItem('wi-pkg',k);renderPkgs();renderBook()}
 function themeLayer(theme){if(theme==='reception')return '<div class="theme-layer"><div class="spot" style="left:8%"></div><div class="spot" style="right:8%;animation-delay:.7s"></div></div>';
@@ -382,7 +394,7 @@ const sc=$('screen');sc.style.setProperty('--paper',p[0]);sc.style.setProperty('
 const evKeys=['holud','nikah','reception'],evTitles=EVENTS[LANG][d.cat],evDress=[S.holuddress,S.nikahdress,S.recdress];
 const evN=PKG==='basic'?1:3;
 const ev=i=>'<article class="fcard"><div class="icon">'+icons[evKeys[i]]+'</div><h4>'+evTitles[i]+'</h4><div class="when">'+fmtDT(S[evKeys[i]])+'</div><div class="dress"><span>'+t.dress+'</span>'+esc(evDress[i])+'</div></article>';
-sc.innerHTML='<div class="book theme-'+d.theme+(OPEN?' open':'')+'" id="book">'+themeLayer(d.theme)+
+sc.innerHTML='<div class="book pkg-'+PKG+' theme-'+d.theme+(OPEN?' open':'')+'" id="book">'+themeLayer(d.theme)+
 '<div class="inside" id="inside">'+
 '<section class="sec"><div class="kicker">'+t.invite+'</div><p class="parents" style="margin:18px 0 4px">'+esc(S.gparents)+'</p><p class="parents" style="margin:0">'+esc(S.bparents)+'</p><p class="parents" style="font-style:italic;margin:14px 0 0">'+t.request+'</p><div class="rule"></div><div class="couple script">'+esc(S.groom)+'<br><span style="font-family:Cormorant Garamond;font-style:italic;font-size:30px;color:var(--gold)">&amp;</span><br>'+esc(S.bride)+'</div></section>'+
 '<section class="sec"><div class="kicker">'+t.save+'</div><div class="scrollbox'+(UNROLLED?' unrolled':'')+'" id="scrollbox"><div class="scroll-top"></div><div class="scroll-paper" id="scrollpaper" style="height:'+(UNROLLED?132:54)+'px"><div class="weekday">'+fmtDate(S.date,{weekday:'long'})+'</div><div class="bigdate">'+fmtDate(S.date,{day:'numeric',month:'long',year:'numeric'})+'</div></div><div class="scroll-top"></div>'+
@@ -394,7 +406,7 @@ sc.innerHTML='<div class="book theme-'+d.theme+(OPEN?' open':'')+'" id="book">'+
 '<div class="footer"><div class="script">'+t.footer+'</div><div class="rule"></div><div class="kicker">ASH Creations</div></div>'+
 '</div>'+
 '<div class="cover" id="cover"><div class="cover-in"><div class="label">'+t.invite+'</div>'+floral+'<h2>'+esc(S.groom)+'</h2><div class="amp">&amp;</div><h2>'+esc(S.bride)+'</h2><div class="cdate">'+fmtDate(S.date,{day:'numeric',month:'long',year:'numeric'})+'</div><button class="seal" id="seal" aria-label="'+t.tap+'">'+initials()+'</button><div class="tap">'+t.tap+'</div></div></div>'+
-(UNLOCKED?'':'<div class="wm">PREVIEW</div>')+'</div>';
+(UNLOCKED?'':'<div class="wm">PREVIEW</div><div class="wm-big">PREVIEW\nPREVIEW\nPREVIEW</div>')+'</div>';
 $('seal').addEventListener('click',e=>{e.stopPropagation();if(!OPEN){OPEN=true;$('book').classList.add('open');burstTheme();setTimeout(sparkleNames,650)}});
 $('cover').addEventListener('click',()=>{if(!OPEN){OPEN=true;$('book').classList.add('open');burstTheme();setTimeout(sparkleNames,650)}});
 initTassel();initFlow();tick();document.querySelectorAll('.rsvp-btn').forEach(b=>b.addEventListener('click',()=>burstTheme()))}
@@ -466,5 +478,10 @@ document.addEventListener('visibilitychange',()=>{if(!UNLOCKED)document.body.cla
 window.addEventListener('blur',()=>{if(!UNLOCKED)document.body.classList.add('shield-on')});
 window.addEventListener('focus',()=>document.body.classList.remove('shield-on'));
 document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'&&!UNLOCKED){document.body.classList.add('shield-on');setTimeout(()=>document.body.classList.remove('shield-on'),1200);try{navigator.clipboard.writeText('')}catch(x){}}});
+['copy','cut'].forEach(ev=>document.addEventListener(ev,e=>{if(!UNLOCKED&&e.target.closest('.screen,.card'))e.preventDefault()}));
+window.addEventListener('beforeprint',()=>{if(!UNLOCKED)document.body.classList.add('shield-on')});
+window.addEventListener('afterprint',()=>document.body.classList.remove('shield-on'));
+window.addEventListener('pagehide',()=>{if(!UNLOCKED)document.body.classList.add('shield-on')});
+document.addEventListener('keydown',e=>{if(!UNLOCKED&&(e.ctrlKey||e.metaKey)&&['p','s','u'].includes(e.key.toLowerCase())){e.preventDefault();document.body.classList.add('shield-on');setTimeout(()=>document.body.classList.remove('shield-on'),1200)}});
 })();
 </script></body></html>

@@ -232,13 +232,15 @@ body.shield-on .screen{filter:blur(26px) brightness(.7)}
 .cardpkgs{position:absolute;top:8px;left:8px;right:8px;z-index:6;display:flex;gap:4px;flex-wrap:wrap}.cpkg{border:0;border-radius:999px;padding:5px 7px;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FCFAEF;color:#760214;cursor:pointer;box-shadow:0 2px 8px #0003}.cpkg.on{background:#760214;color:#FCFAEF}.tier{position:absolute;top:10px;right:10px;z-index:5;background:#760214;color:#FCFAEF;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .tier.premium{background:#0E7C7B}.tier.luxury{background:#47203B}
 .theme-layer{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-.book{position:relative}.inside{position:relative;z-index:2}.cover{z-index:6}
+.inside{z-index:2}.cover{z-index:6;background-color:var(--deep2)}.cover-in{padding-top:34px}.motif{width:76px;height:76px}
 .fx{position:absolute;pointer-events:none;z-index:30;will-change:transform,opacity}
 .theme-nikah .cover-in{border-radius:999px 999px 18px 18px}.theme-nikah .sec{border-top:2px solid var(--gold)}
-.theme-holud .cover{background-image:radial-gradient(circle at 15% 20%,#f5b30188 0 34px,transparent 36px),radial-gradient(circle at 85% 78%,#2e7d3288 0 42px,transparent 44px)}
+.theme-holud .cover{background-image:radial-gradient(circle at 15% 20%,#f5b30155 0 24px,transparent 26px),radial-gradient(circle at 85% 78%,#2e7d3255 0 28px,transparent 30px)}
 .theme-reception .cover{background:linear-gradient(160deg,#1d1026,#47203B 55%,#760214);color:#FCFAEF}
 .theme-birthday .cover{background-image:radial-gradient(circle at 12% 18%,#ff8fab99 0 26px,transparent 28px),radial-gradient(circle at 88% 22%,#4cc9f099 0 30px,transparent 32px),radial-gradient(circle at 80% 85%,#ffd16699 0 24px,transparent 26px)}
-.theme-baby .cover{background-image:radial-gradient(ellipse at 18% 82%,#ffffffcc 0 54px,transparent 56px),radial-gradient(ellipse at 84% 88%,#ffffffb8 0 66px,transparent 68px)}
+.theme-anniversary .cover{background-image:radial-gradient(circle at 50% 18%,#b08a4555 0 70px,transparent 72px),radial-gradient(circle at 18% 85%,#76021433 0 40px,transparent 42px)}
+.theme-wedding .cover{background-image:radial-gradient(ellipse at 12% 22%,#e8a2b866 0 26px,transparent 28px),radial-gradient(ellipse at 88% 30%,#e8a2b855 0 22px,transparent 24px),radial-gradient(ellipse at 78% 86%,#c65d6d44 0 30px,transparent 32px)}
+.theme-baby .cover{background-image:radial-gradient(ellipse at 14% 88%,#ffffff55 0 34px,transparent 36px),radial-gradient(ellipse at 88% 84%,#ffffff44 0 40px,transparent 42px)}
 .theme-corporate .cover{border-radius:0;background-image:linear-gradient(45deg,transparent 48%,#0E7C7B33 49%,transparent 51%),linear-gradient(-45deg,transparent 48%,#7602142b 49%,transparent 51%);background-size:44px 44px}
 .motif{width:92px;height:92px;margin:8px auto;display:grid;place-items:center;color:var(--gold)}
 .motif svg{width:100%;height:100%;overflow:visible}
@@ -405,7 +407,7 @@ sc.innerHTML='<div class="book pkg-'+PKG+' theme-'+d.theme+(OPEN?' open':'')+'" 
 '<section class="sec"><div class="kicker">'+t.rsvp+'</div><h3 class="script" style="font-size:46px">'+esc(S.groom)+' &amp; '+esc(S.bride)+'</h3><a class="btn rsvp-btn" target="_blank" rel="noopener" href="https://wa.me/'+rsvpNum()+'?text='+encodeURIComponent('RSVP: '+S.groom+' & '+S.bride)+'"'+(rsvpNum()?'':' style="display:none"')+'>'+t.rsvpbtn+'</a></section>'+
 '<div class="footer"><div class="script">'+t.footer+'</div><div class="rule"></div><div class="kicker">ASH Creations</div></div>'+
 '</div>'+
-'<div class="cover" id="cover"><div class="cover-in"><div class="label">'+t.invite+'</div>'+floral+'<h2>'+esc(S.groom)+'</h2><div class="amp">&amp;</div><h2>'+esc(S.bride)+'</h2><div class="cdate">'+fmtDate(S.date,{day:'numeric',month:'long',year:'numeric'})+'</div><button class="seal" id="seal" aria-label="'+t.tap+'">'+initials()+'</button><div class="tap">'+t.tap+'</div></div></div>'+
+'<div class="cover" id="cover"><div class="cover-in"><div class="label">'+t.invite+'</div><div class="motif">'+MOTIFS[d.theme]+'</div>'+floral+'<h2>'+esc(S.groom)+'</h2><div class="amp">&amp;</div><h2>'+esc(S.bride)+'</h2><div class="cdate">'+fmtDate(S.date,{day:'numeric',month:'long',year:'numeric'})+'</div><button class="seal" id="seal" aria-label="'+t.tap+'">'+initials()+'</button><div class="tap">'+t.tap+'</div></div></div>'+
 (UNLOCKED?'':'<div class="wm">PREVIEW</div><div class="wm-big">PREVIEW\nPREVIEW\nPREVIEW</div>')+'</div>';
 $('seal').addEventListener('click',e=>{e.stopPropagation();if(!OPEN){OPEN=true;$('book').classList.add('open');burstTheme();setTimeout(sparkleNames,650)}});
 $('cover').addEventListener('click',()=>{if(!OPEN){OPEN=true;$('book').classList.add('open');burstTheme();setTimeout(sparkleNames,650)}});

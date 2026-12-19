@@ -1,9 +1,15 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DawatDao Admin — Unlock</title>
 <style>body{font-family:system-ui,sans-serif;background:#FCFAEF;color:#43242b;margin:0;padding:20px}main{max-width:640px;margin:auto}h1{color:#760214}label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{width:100%;box-sizing:border-box;padding:14px;border:1px solid #cdb09a;border-radius:12px;font-size:16px;background:#fff}textarea{min-height:110px}button{border:0;border-radius:999px;padding:14px 22px;background:#760214;color:#fff;font-weight:800;font-size:16px;margin:14px 8px 0 0;cursor:pointer}button.ghost{background:#fff;color:#760214;border:1px solid #760214}.box{background:#fff;border:1px solid #e5d5c0;border-radius:16px;padding:16px;margin-top:18px;word-break:break-all}.msg{font-weight:700;margin:14px 0;padding:12px;border-radius:12px;display:none}.msg.show{display:block;background:#fff;border:1px solid #e5d5c0}.err{color:#b00020}.ok{color:#0E7C7B}small{color:#6f4a50}</style></head>
 <body><main>
-<h1>DawatDao Admin — Unlock</h1>
-<p><small>Sudhu ASH er jonno. Customer payment verify kore unlock koro. ADMIN_KEY kauke dio na.</small></p>
+<h1>DawatDao Admin — Order Approve</h1>
+<p><small>Sudhu ASH er jonno. bKash SMS e TrxID + amount miliye Approve chapao — customer er page auto-unlock hobe, link pathano lagbe na. ADMIN_KEY kauke dio na.</small></p>
 <label>ADMIN_KEY</label><input id="key" type="password" autocomplete="off" placeholder="Cloudflare e bosano key">
+
+<div class="box"><h2 style="margin-top:0">Pending order</h2>
+<button type="button" onclick="loadOrders()">Order list load koro</button>
+<p class="msg" id="omsg" role="status"></p><div id="orders"></div></div>
+<h2 style="margin-top:28px">Manual unlock (fallback)</h2>
+<p><small>Order form chara WhatsApp e card data code ashle sudhu tokhon eta use koro.</small></p>
 <label>Package</label><select id="pkg"><option value="basic">Basic ৳99</option><option value="premium" selected>Premium ৳299</option><option value="luxury">Luxury ৳499</option><option value="custom">Custom ৳999+</option></select>
 <label>Customer phone (WhatsApp, optional)</label><input id="phone" inputmode="tel" placeholder="01XXXXXXXXX">
 <label>bKash TrxID (optional)</label><input id="trx" placeholder="TrxID">
@@ -20,6 +26,21 @@
 <script>
 const API=window.DAWATDAO_API||'https://dawatdao-api.ashcreations-global.workers.dev';
 const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function loadOrders(){const m=$('omsg');m.className='msg show';m.textContent='Load hocche...';
+ try{const key=$('key').value.trim();if(!key)throw new Error('Age ADMIN_KEY dao');
+  const r=await fetch(API+'/api/admin/orders?status=pending',{headers:{'X-Admin-Key':key}});
+  const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||('Server error '+r.status));
+  m.className='msg show ok';m.textContent=d.orders.length?d.orders.length+' ta pending order':'Pending order nai.';
+  $('orders').innerHTML=d.orders.map(o=>'<div class="box"><b>'+esc(o.package)+' · ৳'+esc(o.amount)+'</b><br>Name: '+esc(o.name||'-')+'<br>Phone: '+esc(o.phone)+'<br>TrxID: <b>'+esc(o.trx)+'</b><br><small>'+esc(o.created_at)+' · Order '+esc(o.id)+'</small><br><button type="button" onclick="decide(\''+o.id+'\',\'approve\')">✅ Approve (auto-unlock)</button><button type="button" class="ghost" onclick="decide(\''+o.id+'\',\'reject\')">❌ Reject</button></div>').join('');
+ }catch(e){m.className='msg show err';m.textContent='FAIL: '+e.message+' (worker update na hole ei list ashbe na, manual unlock niche ache)'}}
+async function decide(id,act){const m=$('omsg');m.className='msg show';m.textContent=act==='approve'?'Approve hocche...':'Reject hocche...';
+ try{const r=await fetch(API+'/api/admin/orders/'+id+'/'+act,{method:'POST',headers:{'X-Admin-Key':$('key').value.trim()}});
+  const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||('Server error '+r.status));
+  m.className='msg show ok';m.textContent=act==='approve'?'✅ Approved. Customer page auto-unlock hobe. Guest link: '+d.guest_link:'❌ Rejected.';
+  loadOrders();
+ }catch(e){m.className='msg show err';m.textContent='FAIL: '+e.message}}
+
 function parseData(raw){
  raw=(raw||'').trim(); if(!raw) throw new Error('Card data code dao');
  const m=raw.match(/#g=([A-Za-z0-9+/=\s]+)/); let code=m?m[1].replace(/\s+/g,''):(/^[A-Za-z0-9+/=\s]+$/.test(raw)&&raw.replace(/\s+/g,'').length>40?raw.replace(/\s+/g,''):null);

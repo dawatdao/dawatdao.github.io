@@ -1,5 +1,5 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DawatDao Admin — Unlock</title>
-<style>body{font-family:system-ui,sans-serif;background:#FCFAEF;color:#43242b;margin:0;padding:20px}main{max-width:640px;margin:auto}h1{color:#760214}label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{width:100%;box-sizing:border-box;padding:14px;border:1px solid #cdb09a;border-radius:12px;font-size:16px;background:#fff}textarea{min-height:110px}button{border:0;border-radius:999px;padding:14px 22px;background:#760214;color:#fff;font-weight:800;font-size:16px;margin:14px 8px 0 0;cursor:pointer}button.ghost{background:#fff;color:#760214;border:1px solid #760214}.box{background:#fff;border:1px solid #e5d5c0;border-radius:16px;padding:16px;margin-top:18px;word-break:break-all}.msg{font-weight:700;margin-top:14px}.err{color:#b00020}.ok{color:#0E7C7B}small{color:#6f4a50}</style></head>
+<style>body{font-family:system-ui,sans-serif;background:#FCFAEF;color:#43242b;margin:0;padding:20px}main{max-width:640px;margin:auto}h1{color:#760214}label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{width:100%;box-sizing:border-box;padding:14px;border:1px solid #cdb09a;border-radius:12px;font-size:16px;background:#fff}textarea{min-height:110px}button{border:0;border-radius:999px;padding:14px 22px;background:#760214;color:#fff;font-weight:800;font-size:16px;margin:14px 8px 0 0;cursor:pointer}button.ghost{background:#fff;color:#760214;border:1px solid #760214}.box{background:#fff;border:1px solid #e5d5c0;border-radius:16px;padding:16px;margin-top:18px;word-break:break-all}.msg{font-weight:700;margin:14px 0;padding:12px;border-radius:12px;display:none}.msg.show{display:block;background:#fff;border:1px solid #e5d5c0}.err{color:#b00020}.ok{color:#0E7C7B}small{color:#6f4a50}</style></head>
 <body><main>
 <h1>DawatDao Admin — Unlock</h1>
 <p><small>Sudhu ASH er jonno. Customer payment verify kore unlock koro. ADMIN_KEY kauke dio na.</small></p>
@@ -8,8 +8,8 @@
 <label>Customer phone (WhatsApp, optional)</label><input id="phone" inputmode="tel" placeholder="01XXXXXXXXX">
 <label>bKash TrxID (optional)</label><input id="trx" placeholder="TrxID">
 <label>Customer card data code</label><textarea id="data" placeholder="Customer WhatsApp e pathano Card data: #g=... code ta ekhane paste koro"></textarea>
-<button id="unlock">Unlock koro</button>
-<p class="msg" id="msg"></p>
+<p class="msg" id="msg" role="alert"></p>
+<button id="unlock" type="button">Unlock koro</button>
 <div class="box" id="result" hidden>
 <p><b>Secret link (sudhu customer):</b><br><span id="secret"></span></p><button class="ghost" onclick="copyLink('secret')">Secret link copy</button>
 <p><b>Guest link (otithi):</b><br><span id="guest"></span></p><button class="ghost" onclick="copyLink('guest')">Guest link copy</button>
@@ -22,15 +22,17 @@ const API=window.DAWATDAO_API||'https://dawatdao-api.ashcreations-global.workers
 const $=id=>document.getElementById(id);
 function parseData(raw){
  raw=(raw||'').trim(); if(!raw) throw new Error('Card data code dao');
- const m=raw.match(/#g=([A-Za-z0-9+/=]+)/); const code=m?m[1]:(/^[A-Za-z0-9+/=]+$/.test(raw)&&raw.length>40?raw:null);
+ const m=raw.match(/#g=([A-Za-z0-9+/=\s]+)/); let code=m?m[1].replace(/\s+/g,''):(/^[A-Za-z0-9+/=\s]+$/.test(raw)&&raw.replace(/\s+/g,'').length>40?raw.replace(/\s+/g,''):null);
  let d;
- if(code){ d=JSON.parse(decodeURIComponent(escape(atob(code)))); }
- else { d=JSON.parse(raw); }
+ try{
+  if(code){ d=JSON.parse(decodeURIComponent(escape(atob(code)))); }
+  else { d=JSON.parse(raw); }
+ }catch(e){ throw new Error('Card data code vul ba adha copy hoyeche. Customer er WhatsApp message theke pura code abar copy koro.'); }
  if(d.S) return {S:d.S,SEL:d.SEL||0,LANG:d.LANG||'bn'};
  return {S:d,SEL:0,LANG:'bn'};
 }
 async function unlock(){
- const msg=$('msg'); msg.className='msg'; msg.textContent='Unlock hocche...'; $('result').hidden=true;
+ const msg=$('msg'); msg.className='msg show'; msg.textContent='Unlock hocche...'; msg.scrollIntoView({behavior:'smooth',block:'center'}); $('unlock').disabled=true; $('unlock').textContent='Unlock hocche...'; $('result').hidden=true;
  try{
   const key=$('key').value.trim(); if(!key) throw new Error('ADMIN_KEY dao');
   const data=parseData($('data').value);
@@ -42,8 +44,8 @@ async function unlock(){
   if(phone){ const num=phone.startsWith('880')?phone:'880'+phone.replace(/^0/,'');
    $('wa').href='https://wa.me/'+num+'?text='+encodeURIComponent('Apnar DawatDao card unlock hoyeche.\nSecret link (sudhu apnar, download + photo): '+d.secret_link+'\nGuest link (otithider): '+d.guest_link);
    $('waWrap').hidden=false; }
-  msg.className='msg ok'; msg.textContent='Unlock PASS. Link copy kore customer ke pathao.';
- }catch(e){ msg.className='msg err'; msg.textContent='FAIL: '+e.message; }
+  msg.className='msg show ok'; $('result').scrollIntoView({behavior:'smooth'}); msg.textContent='Unlock PASS. Link copy kore customer ke pathao.';
+ }catch(e){ msg.className='msg show err'; msg.textContent='FAIL: '+e.message; msg.scrollIntoView({behavior:'smooth',block:'center'}); }finally{ $('unlock').disabled=false; $('unlock').textContent='Unlock koro'; }
 }
 function copyLink(id){ navigator.clipboard&&navigator.clipboard.writeText($(id).textContent); $('msg').textContent='Copy hoyeche.'; }
 $('unlock').addEventListener('click',unlock);

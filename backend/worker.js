@@ -150,12 +150,12 @@ export default{async fetch(req,env){
  m=u.pathname.match(/^\/api\/card\/([a-z0-9]+)$/);
  if(m&&req.method==='GET'){const r=await db.prepare('SELECT package,data,photos FROM cards WHERE id=? AND paid=1').bind(m[1]).first();
   return r?J({ok:true,package:r.package,data:JSON.parse(r.data),photos:JSON.parse(r.photos)}):J({error:'card nai'},404)}
- // Guest RSVP (Luxury/Custom): guest link theke, edit/download khule na
+ // Guest RSVP (Custom only): guest link theke, edit/download khule na
  m=u.pathname.match(/^\/api\/card\/([a-z0-9]+)\/rsvp$/);
  if(m&&req.method==='POST'){const b=await req.json().catch(()=>({}));
   const card=await db.prepare('SELECT package FROM cards WHERE id=? AND paid=1').bind(m[1]).first();
   if(!card)return J({error:'card nai'},404);
-  if(!['luxury','custom'].includes(card.package))return J({error:'RSVP tracking sudhu Luxury/Custom'},403);
+  if(card.package!=='custom')return J({error:'RSVP guest list sudhu Custom package'},403);
   const name=String(b.name||'').trim().slice(0,80),phone=String(b.phone||'').replace(/[^0-9+]/g,'').slice(0,16);
   const attending=b.attending?1:0,guests=Math.max(1,Math.min(10,parseInt(b.guests)||1));
   if(name.length<2)return J({error:'naam din'},400);
@@ -178,7 +178,7 @@ export default{async fetch(req,env){
    if(ph.some(x=>typeof x!=='string'||!x.startsWith('data:image/')||x.length>350000))return J({error:'photo boro/vul, choto pic din'},400);
    await db.prepare('UPDATE cards SET photos=? WHERE id=?').bind(JSON.stringify(ph),m[1]).run();
    return J({ok:true,photos:ph.length})}
-  if(b.action==='rsvps'){
+  if(b.action==='rsvps'){if(r.package!=='custom')return J({error:'RSVP guest list sudhu Custom package'},403);
    const r2=await db.prepare('SELECT name,phone,attending,guests,created_at FROM rsvps WHERE card_id=? ORDER BY created_at DESC LIMIT 500').bind(m[1]).all();
    const list=r2.results||[];
    return J({ok:true,rsvps:list,attending_guests:list.filter(x=>x.attending).reduce((a,x)=>a+(x.guests||1),0),

@@ -13,7 +13,8 @@ async function init(db){
  await db.batch([
   db.prepare(`CREATE TABLE IF NOT EXISTS cards(id TEXT PRIMARY KEY,secret_hash TEXT,package TEXT,data TEXT,photos TEXT DEFAULT '[]',paid INTEGER DEFAULT 1,created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
   db.prepare(`CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,package TEXT,phone TEXT,trx TEXT,status TEXT DEFAULT 'pending',created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
-  db.prepare(`CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY,v TEXT)`)]);
+  db.prepare(`CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY,v TEXT)`),
+  db.prepare(`CREATE TABLE IF NOT EXISTS rsvps(id TEXT PRIMARY KEY,card_id TEXT,name TEXT,phone TEXT,attending INTEGER,guests INTEGER,created_at TEXT DEFAULT CURRENT_TIMESTAMP)`)]);
  const cols=(await db.prepare(`PRAGMA table_info(orders)`).all()).results.map(r=>r.name);
  for(const [c,t] of [['name','TEXT'],['amount','INTEGER'],['data','TEXT'],['token_hash','TEXT'],['card_id','TEXT'],['decided_at','TEXT']])
   if(!cols.includes(c))await db.prepare(`ALTER TABLE orders ADD COLUMN ${c} ${t}`).run();
@@ -149,6 +150,23 @@ export default{async fetch(req,env){
  m=u.pathname.match(/^\/api\/card\/([a-z0-9]+)$/);
  if(m&&req.method==='GET'){const r=await db.prepare('SELECT package,data,photos FROM cards WHERE id=? AND paid=1').bind(m[1]).first();
   return r?J({ok:true,package:r.package,data:JSON.parse(r.data),photos:JSON.parse(r.photos)}):J({error:'card nai'},404)}
+ // Guest RSVP (Luxury/Custom): guest link theke, edit/download khule na
+ m=u.pathname.match(/^\/api\/card\/([a-z0-9]+)\/rsvp$/);
+ if(m&&req.method==='POST'){const b=await req.json().catch(()=>({}));
+  const card=await db.prepare('SELECT package FROM cards WHERE id=? AND paid=1').bind(m[1]).first();
+  if(!card)return J({error:'card nai'},404);
+  if(!['luxury','custom'].includes(card.package))return J({error:'RSVP tracking sudhu Luxury/Custom'},403);
+  const name=String(b.name||'').trim().slice(0,80),phone=String(b.phone||'').replace(/[^0-9+]/g,'').slice(0,16);
+  const attending=b.attending?1:0,guests=Math.max(1,Math.min(10,parseInt(b.guests)||1));
+  if(name.length<2)return J({error:'naam din'},400);
+  const cnt=await db.prepare('SELECT COUNT(*) c FROM rsvps WHERE card_id=?').bind(m[1]).first();
+  if(cnt&&cnt.c>=500)return J({error:'RSVP list full'},409);
+  if(phone){const old=await db.prepare('SELECT id FROM rsvps WHERE card_id=? AND phone=?').bind(m[1],phone).first();
+   if(old){await db.prepare('UPDATE rsvps SET name=?,attending=?,guests=? WHERE id=?').bind(name,attending,guests,old.id).run();
+    return J({ok:true,updated:true})}}
+  await db.prepare('INSERT INTO rsvps(id,card_id,name,phone,attending,guests) VALUES(?,?,?,?,?,?)')
+   .bind(uid().slice(0,16),m[1],name,phone,attending,guests).run();
+  return J({ok:true})}
  // Owner secret diye photo add/remove + data update
  m=u.pathname.match(/^\/api\/card\/([a-z0-9]+)\/owner$/);
  if(m&&req.method==='POST'){const b=await req.json().catch(()=>({}));
@@ -160,6 +178,11 @@ export default{async fetch(req,env){
    if(ph.some(x=>typeof x!=='string'||!x.startsWith('data:image/')||x.length>350000))return J({error:'photo boro/vul, choto pic din'},400);
    await db.prepare('UPDATE cards SET photos=? WHERE id=?').bind(JSON.stringify(ph),m[1]).run();
    return J({ok:true,photos:ph.length})}
+  if(b.action==='rsvps'){
+   const r2=await db.prepare('SELECT name,phone,attending,guests,created_at FROM rsvps WHERE card_id=? ORDER BY created_at DESC LIMIT 500').bind(m[1]).all();
+   const list=r2.results||[];
+   return J({ok:true,rsvps:list,attending_guests:list.filter(x=>x.attending).reduce((a,x)=>a+(x.guests||1),0),
+    declined:list.filter(x=>!x.attending).length})}
   if(b.action==='data'&&b.data){await db.prepare('UPDATE cards SET data=? WHERE id=?').bind(JSON.stringify(b.data).slice(0,200000),m[1]).run();return J({ok:true})}
   return J({ok:true,package:r.package,data:JSON.parse(r.data),photos:JSON.parse(r.photos)})}
  return J({error:'not found'},404)}};

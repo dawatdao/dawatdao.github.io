@@ -777,22 +777,8 @@ function renderTrust(){const el=$('trust');if(!el)return;const bn=LANG==='bn';
   ['No code to type','Submit your bKash TrxID. After verification this page unlocks automatically. Copy the order tracker link to check status later.'],
   ['Easy for guests','Guests only open the guest link — no app, no editing. A small DawatDao brand line stays at the card footer.'],
   ['Usually 2–5 minutes','Payment verification usually takes 2–5 minutes. It may take a little longer at night or busy times; WhatsApp us for help.']];
- const faq=bn?[
-  ['কীভাবে কাজ করে?','১) Occasion ও design বেছে ডেমো দেখুন। ২) Package বেছে নিচের বিকাশ পার্সোনাল নম্বর 01689338903-এ Send Money করুন। ৩) TrxID জমা দিন। ৪) Verify হলেই কার্ড unlock — নিজের নাম, তারিখ, venue বসিয়ে guest link share করুন।'],
-  ['Payment কীভাবে verify হয়?','আপনার TrxID আমাদের bKash record-এর সঙ্গে মিলিয়ে দেখা হয়। একই TrxID দুইবার ব্যবহার করা যায় না।'],
-  ['কত সময় লাগে?','সাধারণত ২–৫ মিনিট। Approve হলেই খোলা পেজ নিজে unlock হবে; tracker link দিয়েও পরে status দেখা যাবে।'],
-  ['Screenshot নিলে কি ফ্রি হয়ে যাবে?','ডেমোতে demo নাম/তারিখ ও PREVIEW watermark থাকে। নিজের তথ্যসহ clean card, animation link, share/download পেমেন্ট ছাড়া খোলে না।'],
-  ['কোন package নেব?','একটা অনুষ্ঠান হলে Basic ৳99। হলুদ+নিকাহ+বৌভাত ও full 3D animation চাইলে Premium ৳299। Memory ছবি চাইলে Luxury ৳499। RSVP guest list শুধু Custom ৳999+ এ, নিজের মতো design সহ।'],
-  ['ভুল TrxID দিলে কী হবে?','Order reject হলে সঠিক TrxID দিয়ে আবার জমা দিন, অথবা WhatsApp-এ message করুন। টাকা পৌঁছালে unlock করে দেওয়া হবে।']]
- :[['How does it work?','1) Choose occasion and design, see the demo. 2) Choose a package and Send Money to the bKash personal number 01689338903 below. 3) Submit the TrxID. 4) After verification the card unlocks — add your names, date and venue, then share the guest link.'],
-  ['How is payment verified?','Your TrxID is matched with our bKash record. The same TrxID cannot be used twice.'],
-  ['How long does it take?','Usually 2–5 minutes. The open page unlocks automatically after approval; the tracker link also shows status later.'],
-  ['Can a screenshot make it free?','The demo has demo names/date and a PREVIEW watermark. A clean card with your details, animation link, share/download does not open without payment.'],
-  ['Which package should I choose?','Basic ৳99 for one event. Premium ৳299 for Holud+Nikah+Reception with full 3D animation. Luxury ৳499 for memory photos. RSVP guest list is Custom ৳999+ only, with a design made exactly your way.'],
-  ['What if I enter a wrong TrxID?','If the order is rejected, submit again with the correct TrxID or message on WhatsApp. Once payment is found, it will be unlocked.']];
  el.innerHTML='<h2>'+(bn?'কেন DawatDao-তে ভরসা রাখবেন':'Why trust DawatDao')+'</h2><p class="sub">'+(bn?'দাম আগেই পরিষ্কার, ডেমো আগেই দেখা যায়, পেমেন্টের পর clean card — কোনো লুকানো charge নেই।':'Clear price first, demo first, clean card after payment — no hidden charge.')+'</p>'
- +'<div class="tgrid">'+cards.map(c=>'<div class="tcard"><b>'+c[0]+'</b><p>'+c[1]+'</p></div>').join('')+'</div>'
- +'<h2>'+(bn?'সাধারণ প্রশ্ন (FAQ)':'Frequently asked questions')+'</h2><div class="faq">'+faq.map(q=>'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join('')+'</div>'}
+ +'<div class="tgrid">'+cards.map(c=>'<div class="tcard"><b>'+c[0]+'</b><p>'+c[1]+'</p></div>').join('')+'</div>'}
 let MUSIC=null;
 /* Occasion theme music: generated original tones, copyright-free. Per theme scale/tempo/wave. */
 const MUSIC_THEMES={

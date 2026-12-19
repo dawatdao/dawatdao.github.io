@@ -735,12 +735,12 @@ if(location.hash.startsWith('#view='))loadCard(location.hash.slice(6),'');
 
 // Order form + auto-unlock polling
 let ORDER_POLL=null;
-function orderStatus(txt,links){const el=$('o-status');if(!el)return;let sv=null;try{sv=JSON.parse(localStorage.getItem('wi-order')||'null')}catch(e){}const tr=window._tracker||(sv?location.href.split('#')[0]+'#order='+sv.id+'.'+sv.token:'');el.innerHTML=esc(txt)+(sv&&!links?'<br>Order ID: <b>'+esc(sv.id)+'</b> <button type="button" class="btn ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+tr+'\');this.textContent=\'Copied ✓\'">'+(LANG==='bn'?'Order tracker link copy করুন':'Copy order tracker link')+'</button>':'')+(links?'<br><a href="'+links.secret_link+'">'+(LANG==='bn'?'আমার কার্ড খুলুন':'Open my card')+'</a> · <a href="'+links.guest_link+'">'+(LANG==='bn'?'অতিথির লিংক':'Guest link')+'</a>':'')}
+function orderStatus(txt,links){const el=$('o-status');if(!el)return;let sv=null;try{sv=JSON.parse(localStorage.getItem('wi-order')||'null')}catch(e){}const tr=window._tracker||(sv?location.href.split('#')[0]+'#order='+sv.id+'.'+sv.token:'');el.innerHTML=esc(txt)+(sv&&!links?'<br>Order ID: <b>'+esc(sv.id)+'</b> <button type="button" class="btn ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+tr+'\');this.textContent=\'Copied ✓\'">'+(LANG==='bn'?'Order tracker link copy করুন':'Copy order tracker link')+'</button>':'')+(links?'<br><a href="'+links.secret_link+'">'+(LANG==='bn'?'আমার কার্ড খুলুন':'Open my card')+'</a>':'')}
 async function pollOrder(){let saved;try{saved=JSON.parse(localStorage.getItem('wi-order')||'null')}catch(e){}
  if(!saved||!saved.id||!saved.token)return;
  try{const r=await fetch(API+'/api/order/'+saved.id+'/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:saved.token})});
   const d=await r.json().catch(()=>({}));
-  if(d.status==='approved'&&d.secret_link){clearInterval(ORDER_POLL);
+  if(d.status==='approved'&&d.secret_link){if(window._approved)return;window._approved=1;clearInterval(ORDER_POLL);localStorage.removeItem('wi-order');
    orderStatus(LANG==='bn'?'✅ পেমেন্ট যাচাই হয়েছে! কার্ড unlock হয়েছে।':'✅ Payment verified! Your card is unlocked.',d);
    const h=d.secret_link.split('#card=')[1];if(h){const[a,b]=h.split('-');history.replaceState(null,'','#card='+h);loadCard(a,b)}return}
   if(d.status==='rejected'){clearInterval(ORDER_POLL);localStorage.removeItem('wi-order');

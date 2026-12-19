@@ -7,6 +7,8 @@
 
 <div class="box"><h2 style="margin-top:0">Pending order</h2>
 <button type="button" onclick="loadOrders()">Order list load koro</button>
+<button type="button" class="ghost" onclick="tgSetup()">Telegram bot setup (ekbar)</button>
+<p><small>Telegram: age bot e /start dao, Cloudflare e TELEGRAM_BOT_TOKEN bosao, tarpor ADMIN_KEY diye ei button chapao. New order Telegram e Approve/Reject button shoho ashbe — admin page e bose thaka lagbe na.</small></p>
 <p class="msg" id="omsg" role="status"></p><div id="orders"></div></div>
 <h2 style="margin-top:28px">Manual unlock (fallback)</h2>
 <p><small>Order form chara WhatsApp e card data code ashle sudhu tokhon eta use koro.</small></p>
@@ -27,6 +29,12 @@
 const API=window.DAWATDAO_API||'https://dawatdao-api.ashcreations-global.workers.dev';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function tgSetup(){const m=$('omsg');m.className='msg show';m.textContent='Telegram setup hocche...';
+ try{const key=$('key').value.trim();if(!key)throw new Error('Age ADMIN_KEY dao');
+  const r=await fetch(API+'/api/admin/telegram-setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Setup holo na');
+  m.className='msg show ok';m.textContent=d.message||'Telegram ready.'}
+ catch(e){m.className='msg show err';m.textContent=e.message}}
 async function loadOrders(){const m=$('omsg');m.className='msg show';m.textContent='Load hocche...';
  try{const key=$('key').value.trim();if(!key)throw new Error('Age ADMIN_KEY dao');
   let r=await fetch(API+'/api/admin/orders?status=pending',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key}),cache:'no-store'}).catch(()=>null);

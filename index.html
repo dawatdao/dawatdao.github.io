@@ -386,6 +386,93 @@ body.guest .catfilter,body.guest .filterlabel{display:none}
 .theme-christian .motif svg,.theme-buddhist .motif svg,.theme-house .motif svg{animation:motifFloat 3.2s ease-in-out infinite}
 .theme-christmas .motif svg{animation:balloonBob 2.6s ease-in-out infinite}
 .pkg-basic.book.open .cover{transform:rotateY(-168deg)!important;transition-duration:.7s!important}
+
+/* PER-OCCASION OPENING — not book-only: envelope/arch/curtain/door/balloon/spotlight */
+.cover:before{display:none}
+.openfx{position:absolute;inset:0;z-index:22;pointer-events:none;overflow:hidden;perspective:1200px}
+.openfx i{position:absolute;top:0;bottom:0;width:50.5%;opacity:0;background:linear-gradient(160deg,var(--deep),var(--deep2));transition:transform 1.5s cubic-bezier(.7,0,.25,1),opacity .18s;will-change:transform}
+.openfx i:first-child{left:0}.openfx i:nth-child(2){right:0}
+.openfx b{position:absolute;left:50%;top:0;opacity:0;transform:translateX(-50%);transition:transform 1.5s cubic-bezier(.7,0,.25,1),opacity .18s;will-change:transform}
+.book.open .openfx i,.book.open .openfx b{opacity:1}
+/* wedding = envelope flap + letter slides down */
+.theme-wedding .openfx i{display:none}
+.theme-wedding .openfx b{width:100%;height:46%;background:linear-gradient(180deg,var(--deep2),var(--deep));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;z-index:2}
+.theme-wedding.book.open .openfx b{transform:translateX(-50%) rotateX(178deg)}
+.theme-wedding.book.open .cover{transform:translateY(104%);transition-delay:.35s}
+/* nikah + eid + aqiqah = arch double doors */
+.theme-nikah .openfx i,.theme-eid .openfx i,.theme-aqiqah .openfx i{border-radius:999px 999px 0 0;border:2px solid #e8cf9d88}
+.theme-nikah.book.open .openfx i:first-child,.theme-eid.book.open .openfx i:first-child,.theme-aqiqah.book.open .openfx i:first-child{transform:translateX(-104%)}
+.theme-nikah.book.open .openfx i:nth-child(2),.theme-eid.book.open .openfx i:nth-child(2),.theme-aqiqah.book.open .openfx i:nth-child(2){transform:translateX(104%)}
+.theme-nikah.book.open .cover,.theme-eid.book.open .cover,.theme-aqiqah.book.open .cover{transform:scale(1.07);opacity:0;transition:transform 1.4s,opacity 1s}
+.theme-eid .openfx i{transition-duration:1.9s}.theme-aqiqah .openfx i{border-radius:46% 46% 0 0}
+/* holud + puja = striped curtains gather to sides */
+.theme-holud .openfx i,.theme-puja .openfx i{background:repeating-linear-gradient(90deg,var(--deep) 0 16px,var(--deep2) 16px 32px,#f5b30155 32px 36px)}
+.theme-holud .openfx i:first-child,.theme-puja .openfx i:first-child{transform-origin:left center}
+.theme-holud .openfx i:nth-child(2),.theme-puja .openfx i:nth-child(2){transform-origin:right center}
+.theme-holud.book.open .openfx i,.theme-puja.book.open .openfx i{transform:scaleX(.07)}
+.theme-holud.book.open .cover,.theme-puja.book.open .cover{transform:translateY(-104%)}
+.theme-puja .openfx b{top:auto;bottom:8%;width:54px;height:74px;background:radial-gradient(circle at 50% 78%,#fff3da,#f5b301 45%,#c65d1d 75%,transparent 76%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%}
+.theme-puja.book.open .openfx b{transform:translateX(-50%) scale(2.6);opacity:0}
+/* reception = spotlight cones split */
+.theme-reception .openfx i{transition:transform 1.5s cubic-bezier(.7,0,.25,1),opacity 1.2s;background:linear-gradient(180deg,#ffe9a8cc,transparent 78%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);mix-blend-mode:screen}
+.theme-reception.book.open .openfx i:first-child{transform:rotate(-24deg) translateX(-32%);opacity:0}
+.theme-reception.book.open .openfx i:nth-child(2){transform:rotate(24deg) translateX(32%);opacity:0}
+.theme-reception.book.open .cover{transform:scale(1.16);opacity:0;transition:transform 1.3s,opacity 1.1s}
+/* hindu + christian = temple/church double doors swing 3D */
+.theme-hindu .openfx i,.theme-christian .openfx i{border:3px solid #e8cf9d66;background:repeating-linear-gradient(90deg,var(--deep) 0 42px,var(--deep2) 42px 84px)}
+.theme-hindu .openfx i:first-child,.theme-christian .openfx i:first-child{transform-origin:left center}
+.theme-hindu .openfx i:nth-child(2),.theme-christian .openfx i:nth-child(2){transform-origin:right center}
+.theme-hindu.book.open .openfx i:first-child,.theme-christian.book.open .openfx i:first-child{transform:rotateY(-96deg)}
+.theme-hindu.book.open .openfx i:nth-child(2),.theme-christian.book.open .openfx i:nth-child(2){transform:rotateY(96deg)}
+.theme-hindu.book.open .cover,.theme-christian.book.open .cover{transform:scale(.94);opacity:0;transition:transform 1.5s,opacity 1.1s}
+.theme-christian .openfx b{top:12%;width:14px;height:150px;background:#ffe9a8;box-shadow:0 0 34px #ffe9a8}
+.theme-christian .openfx b:after{content:"";position:absolute;left:-38px;top:42px;width:90px;height:14px;background:#ffe9a8;box-shadow:0 0 34px #ffe9a8}
+.theme-christian.book.open .openfx b{transform:translateX(-50%) scale(2.2);opacity:0}
+/* buddhist = lotus petals fold out */
+.theme-buddhist .openfx i{border-radius:50% 50% 12px 12px/72% 72% 12px 12px;background:linear-gradient(180deg,#f3c6cf,var(--deep))}
+.theme-buddhist .openfx i:first-child{transform-origin:bottom right}.theme-buddhist .openfx i:nth-child(2){transform-origin:bottom left}
+.theme-buddhist.book.open .openfx i:first-child{transform:rotate(-78deg) translateY(12%)}
+.theme-buddhist.book.open .openfx i:nth-child(2){transform:rotate(78deg) translateY(12%)}
+.theme-buddhist.book.open .cover{transform:translateY(-60%) scale(.9);opacity:0;transition:transform 1.7s,opacity 1.2s}
+/* christmas = gift lid lifts */
+.theme-christmas .openfx i{display:none}
+.theme-christmas .openfx b{width:100%;height:100%;background:linear-gradient(90deg,transparent 46%,#c2185b 46% 54%,transparent 54%),linear-gradient(180deg,transparent 40%,#c2185b 40% 47%,transparent 47%)}
+.theme-christmas.book.open .openfx b{transform:translateX(-50%) translateY(-104%) rotate(-7deg)}
+.theme-christmas.book.open .cover{transform:translateY(-104%) rotate(-4deg);transition-delay:.25s}
+/* birthday = balloon pop */
+.theme-birthday .openfx i{top:4%;bottom:auto;width:36%;height:38%;border-radius:50% 50% 50% 50%/56% 56% 44% 44%;opacity:.92}
+.theme-birthday .openfx i:first-child{left:4%;background:radial-gradient(circle at 34% 28%,#ffd6e0,#ff8fab 62%,#c2185b)}
+.theme-birthday .openfx i:nth-child(2){right:4%;background:radial-gradient(circle at 34% 28%,#d8f4ff,#4cc9f0 62%,#0e7c7b);transition-delay:.14s}
+.theme-birthday.book.open .openfx i{transform:scale(2.4);opacity:0;transition-duration:.55s}
+.theme-birthday.book.open .cover{transform:scale(1.22);opacity:0;transition:transform .8s cubic-bezier(.3,1.4,.4,1),opacity .7s}
+/* anniversary = rings part + circle reveal */
+.theme-anniversary .openfx i{transition:transform 1.9s cubic-bezier(.7,0,.25,1),opacity 1.6s;background:transparent;border:10px solid #d8b978;border-radius:50%;width:62%;height:42%;top:24%;bottom:auto}
+.theme-anniversary .openfx i:first-child{left:6%}.theme-anniversary .openfx i:nth-child(2){right:6%}
+.theme-anniversary.book.open .openfx i:first-child{transform:translateX(-72%) rotate(-40deg);opacity:0}
+.theme-anniversary.book.open .openfx i:nth-child(2){transform:translateX(72%) rotate(40deg);opacity:0}
+.theme-anniversary.book.open .cover{transform:scale(1.1);opacity:0;transition:transform 2s,opacity 1.6s}
+/* baby = clouds drift apart */
+.theme-baby .openfx i{top:auto;bottom:0;height:56%;border-radius:999px 999px 0 0;background:radial-gradient(circle at 30% 18%,#fff,#f6ddcf 70%)}
+.theme-baby.book.open .openfx i:first-child{transform:translateX(-106%)}
+.theme-baby.book.open .openfx i:nth-child(2){transform:translateX(106%)}
+.theme-baby.book.open .cover{transform:translateY(104%)}
+/* corporate = diagonal cube slide */
+.theme-corporate .openfx i{clip-path:polygon(0 0,100% 0,72% 100%,0 100%)}
+.theme-corporate .openfx i:nth-child(2){clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)}
+.theme-corporate.book.open .openfx i:first-child{transform:translate(-104%,-18%)}
+.theme-corporate.book.open .openfx i:nth-child(2){transform:translate(104%,18%)}
+.theme-corporate.book.open .cover{transform:translateX(-104%) rotateY(-16deg);transition-delay:.2s}
+/* house = front door swings */
+.theme-house .openfx i:nth-child(2){display:none}
+.theme-house .openfx i:first-child{width:100%;transform-origin:left center;background:repeating-linear-gradient(90deg,var(--deep) 0 58px,var(--deep2) 58px 116px);border-right:6px solid #d8b978}
+.theme-house .openfx b{top:50%;left:auto;right:9%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffe9a8,#a87f3d);transform:none}
+.theme-house.book.open .openfx i:first-child{transform:rotateY(-102deg)}
+.theme-house.book.open .openfx b{opacity:0}
+.theme-house.book.open .cover{opacity:0;transform:scale(.96);transition:opacity 1s,transform 1.4s}
+/* Basic package: simple fade only (limit) */
+.pkg-basic .openfx{display:none!important}
+.pkg-basic.book.open .cover{transform:none!important;opacity:0;transition:opacity .7s ease!important}
+@media(prefers-reduced-motion:reduce){.openfx i,.openfx b{transition-duration:.01ms!important}}
 </style></head><body>
 <div id="langGate"><div><h1>ASH Creations</h1><p>Choose your language · আপনার ভাষা বেছে নিন</p><div class="langChoice"><button onclick="chooseLang('en')">English</button><button onclick="chooseLang('bn')">বাংলা</button></div></div></div>
 <header><div class="logo">ASH CREATIONS<small id="t-tag"></small></div>
@@ -553,7 +640,7 @@ sc.innerHTML='<div class="book pkg-'+PKG+' theme-'+d.theme+(OPEN?' open':'')+'" 
 '<div class="footer"><div class="script">'+t.footer+'</div><div class="rule"></div><div class="kicker">ASH Creations</div></div>'+
 '</div>'+
 '<div class="cover" id="cover"><div class="cover-in"><div class="label">'+t.invite+'</div><div class="motif">'+MOTIFS[d.theme]+'</div>'+floral+(photoOK()&&S.photos&&S.photos[0]?'<img class="cover-photo" src="'+S.photos[0]+'" alt="">':'')+'<h2>'+esc(S.groom)+'</h2><div class="amp">&amp;</div><h2>'+esc(S.bride)+'</h2><div class="cdate">'+fmtDate(S.date,{day:'numeric',month:'long',year:'numeric'})+'</div><button class="seal" id="seal" aria-label="'+t.tap+'">'+initials()+'</button><div class="tap">'+t.tap+'</div></div></div>'+
-(UNLOCKED?'':'<div class="preview-veil"></div><div class="wm">PREVIEW</div><div class="wm-big">PREVIEW\nPREVIEW\nPREVIEW\nPREVIEW\nPREVIEW\nPREVIEW\nPREVIEW</div>')+'</div>';
+'<div class="openfx" aria-hidden="true"><i></i><i></i><b></b></div>'+(UNLOCKED?'':'<div class="preview-veil"></div><div class="wm">PREVIEW</div><div class="wm-big">PREVIEW\nPREVIEW\nPREVIEW\nPREVIEW\nPREVIEW\nPREVIEW\nPREVIEW</div>')+'</div>';
 $('seal').addEventListener('click',e=>{e.stopPropagation();if(!OPEN){OPEN=true;$('book').classList.add('open');burstTheme();setTimeout(sparkleNames,650)}});
 $('cover').addEventListener('click',()=>{if(!OPEN){OPEN=true;$('book').classList.add('open');burstTheme();setTimeout(sparkleNames,650)}});
 initTassel();initFlow();tick();startAmbient(d.theme);document.querySelectorAll('.rsvp-btn').forEach(b=>b.addEventListener('click',()=>burstTheme()))}

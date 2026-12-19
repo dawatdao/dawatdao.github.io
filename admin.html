@@ -29,13 +29,13 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function loadOrders(){const m=$('omsg');m.className='msg show';m.textContent='Load hocche...';
  try{const key=$('key').value.trim();if(!key)throw new Error('Age ADMIN_KEY dao');
-  const r=await fetch(API+'/api/admin/orders?status=pending',{headers:{'X-Admin-Key':key}});
+  const r=await fetch(API+'/api/admin/orders?status=pending',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key}),cache:'no-store'});
   const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||('Server error '+r.status));
   m.className='msg show ok';m.textContent=d.orders.length?d.orders.length+' ta pending order':'Pending order nai.';
   $('orders').innerHTML=d.orders.map(o=>'<div class="box"><b>'+esc(o.package)+' · ৳'+esc(o.amount)+'</b><br>Name: '+esc(o.name||'-')+'<br>Phone: '+esc(o.phone)+'<br>TrxID: <b>'+esc(o.trx)+'</b><br><small>'+esc(o.created_at)+' · Order '+esc(o.id)+'</small><br><button type="button" onclick="decide(\''+o.id+'\',\'approve\')">✅ Approve (auto-unlock)</button><button type="button" class="ghost" onclick="decide(\''+o.id+'\',\'reject\')">❌ Reject</button></div>').join('');
  }catch(e){m.className='msg show err';m.textContent='FAIL: '+e.message+' (worker update na hole ei list ashbe na, manual unlock niche ache)'}}
 async function decide(id,act){const m=$('omsg');m.className='msg show';m.textContent=act==='approve'?'Approve hocche...':'Reject hocche...';
- try{const r=await fetch(API+'/api/admin/orders/'+id+'/'+act,{method:'POST',headers:{'X-Admin-Key':$('key').value.trim()}});
+ try{const r=await fetch(API+'/api/admin/orders/'+id+'/'+act,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:$('key').value.trim()})});
   const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||('Server error '+r.status));
   m.className='msg show ok';m.textContent=act==='approve'?'✅ Approved. Customer page auto-unlock hobe. Guest link: '+d.guest_link:'❌ Rejected.';
   loadOrders();
@@ -57,7 +57,7 @@ async function unlock(){
  try{
   const key=$('key').value.trim(); if(!key) throw new Error('ADMIN_KEY dao');
   const data=parseData($('data').value);
-  const r=await fetch(API+'/api/admin/save',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify({package:$('pkg').value,data,phone:$('phone').value.trim(),trx:$('trx').value.trim()})});
+  const r=await fetch(API+'/api/admin/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,package:$('pkg').value,data,phone:$('phone').value.trim(),trx:$('trx').value.trim()})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.ok) throw new Error(d.error||('Server error '+r.status));
   $('secret').textContent=d.secret_link; $('guest').textContent=d.guest_link; $('result').hidden=false;

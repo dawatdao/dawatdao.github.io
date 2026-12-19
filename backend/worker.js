@@ -18,7 +18,7 @@ async function init(db){
   if(!cols.includes(c))await db.prepare(`ALTER TABLE orders ADD COLUMN ${c} ${t}`).run();
  try{await db.prepare(`CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_trx ON orders(trx) WHERE trx<>''`).run()}catch(e){}
 }
-const isAdmin=(req,env)=>!!env.ADMIN_KEY&&req.headers.get('X-Admin-Key')===env.ADMIN_KEY;
+const isAdmin=(req,env,bodyKey)=>!!env.ADMIN_KEY&&(req.headers.get('X-Admin-Key')===env.ADMIN_KEY||bodyKey===env.ADMIN_KEY);
 // Secret plaintext DB te na: ADMIN_KEY theke derive, tai polling e abar banano jay.
 const orderSecret=(env,orderId)=>hash('dawatdao-card:'+orderId+':'+env.ADMIN_KEY);
 async function notifyTelegram(env,o){
@@ -63,15 +63,17 @@ export default{async fetch(req,env){
     guest_link:`https://dawatdao.github.io/#view=${o.card_id}`})}
   return J({ok:true,status:o.status,package:o.package,amount:o.amount})}
  // Admin: pending order list
- if(u.pathname==='/api/admin/orders'&&req.method==='GET'){
-  if(!isAdmin(req,env))return J({error:'admin key vul'},403);
+ if(u.pathname==='/api/admin/orders'&&(req.method==='GET'||req.method==='POST')){
+  const ob=req.method==='POST'?await req.json().catch(()=>({})):{};
+  if(!isAdmin(req,env,ob.key))return J({error:'admin key vul'},403);
   const st=['pending','approved','rejected'].includes(u.searchParams.get('status'))?u.searchParams.get('status'):'pending';
   const r=await db.prepare('SELECT id,package,phone,trx,name,amount,status,card_id,created_at FROM orders WHERE status=? ORDER BY created_at DESC LIMIT 100').bind(st).all();
   return J({ok:true,orders:r.results})}
  // Admin: approve / reject
  m=u.pathname.match(/^\/api\/admin\/orders\/([a-z0-9]+)\/(approve|reject)$/);
  if(m&&req.method==='POST'){
-  if(!isAdmin(req,env))return J({error:'admin key vul'},403);
+  const ab=await req.json().catch(()=>({}));
+  if(!isAdmin(req,env,ab.key))return J({error:'admin key vul'},403);
   const o=await db.prepare('SELECT * FROM orders WHERE id=?').bind(m[1]).first();
   if(!o)return J({error:'order nai'},404);
   if(m[2]==='reject'){
@@ -92,8 +94,8 @@ export default{async fetch(req,env){
    guest_link:`https://dawatdao.github.io/#view=${cardId}`})}
  // Admin manual fallback: payment verify er por paid card save (purano flow)
  if(u.pathname==='/api/admin/save'&&req.method==='POST'){
-  if(!isAdmin(req,env))return J({error:'admin key vul'},403);
-  const b=await req.json().catch(()=>({}));if(!b.data||!PRICES[b.package])return J({error:'data/package lagbe'},400);
+  const b=await req.json().catch(()=>({}));
+  if(!isAdmin(req,env,b.key))return J({error:'admin key vul'},403);if(!b.data||!PRICES[b.package])return J({error:'data/package lagbe'},400);
   const id=uid().slice(0,16),secret=uid()+uid();
   await db.prepare('INSERT INTO cards(id,secret_hash,package,data,photos) VALUES(?,?,?,?,?)')
    .bind(id,await hash(secret),b.package,JSON.stringify(b.data).slice(0,200000),'[]').run();

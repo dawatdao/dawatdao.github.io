@@ -777,8 +777,22 @@ function renderTrust(){const el=$('trust');if(!el)return;const bn=LANG==='bn';
   ['No code to type','Submit your bKash TrxID. After verification this page unlocks automatically. Copy the order tracker link to check status later.'],
   ['Easy for guests','Guests only open the guest link — no app, no editing. A small DawatDao brand line stays at the card footer.'],
   ['Usually 2–5 minutes','Payment verification usually takes 2–5 minutes. It may take a little longer at night or busy times; WhatsApp us for help.']];
+ const faq=bn?[
+  ['কীভাবে কাজ করে?','ডিজাইন পছন্দ করুন, package বেছে নিন, bKash-এ Send Money করে TrxID জমা দিন। যাচাই হলেই নিজের নাম/তারিখ বসানো, share ও download খুলে যাবে।'],
+  ['পেমেন্ট যাচাই হতে কতক্ষণ লাগে?','সাধারণত ২–৫ মিনিট। রাতে বা ব্যস্ত সময়ে একটু বেশি লাগতে পারে। পেজ খোলা রাখুন, unlock নিজে নিজে হবে।'],
+  ['কোন package নেব?','Basic ৳99: 40টি design, simple animation। Premium ৳299: সব 100 design, full 3D ও theme music। Luxury ৳499: Premium-এর সব + gold frame/seal + ৫টি memory ছবি। Custom ৳999+: আলাদা design, RSVP guest list শুধু Custom-এ।'],
+  ['ভুল TrxID দিলে কী হবে?','চিন্তা নেই। সঠিক TrxID দিয়ে আবার জমা দিন, অথবা WhatsApp-এ জানান। একই TrxID দুইবার ব্যবহার করা যাবে না।'],
+  ['অতিথিরা কীভাবে কার্ড দেখবেন?','Guest link পাঠিয়ে দিন। অতিথি ফোনে link খুললেই কার্ড দেখবেন, app লাগবে না, edit করতে পারবেন না।'],
+  ['ছবি যোগ করা যাবে?','Luxury ও Custom package-এ অনুষ্ঠানের পর ৫টি পর্যন্ত memory ছবি যোগ করা যাবে। Basic/Premium-এ ছবির option নেই।']]
+ :[['How does it work?','Pick a design, choose a package, Send Money by bKash and submit the TrxID. After verification your names/date editing, share and download open.'],
+  ['How long does payment verification take?','Usually 2–5 minutes. It may take a little longer at night or busy times. Keep the page open, it unlocks automatically.'],
+  ['Which package should I choose?','Basic ৳99: 40 designs, simple animation. Premium ৳299: all 100 designs, full 3D and theme music. Luxury ৳499: everything in Premium + gold frame/seal + 5 memory photos. Custom ৳999+: separate design, RSVP guest list is Custom-only.'],
+  ['What if I enter a wrong TrxID?','No worry. Submit again with the correct TrxID, or message us on WhatsApp. The same TrxID cannot be used twice.'],
+  ['How do guests see the card?','Send them the guest link. Guests open it on their phone, no app needed, and they cannot edit it.'],
+  ['Can I add photos?','Luxury and Custom packages can add up to 5 memory photos after the event. Basic/Premium have no photo option.']];
  el.innerHTML='<h2>'+(bn?'কেন DawatDao-তে ভরসা রাখবেন':'Why trust DawatDao')+'</h2><p class="sub">'+(bn?'দাম আগেই পরিষ্কার, ডেমো আগেই দেখা যায়, পেমেন্টের পর clean card — কোনো লুকানো charge নেই।':'Clear price first, demo first, clean card after payment — no hidden charge.')+'</p>'
- +'<div class="tgrid">'+cards.map(c=>'<div class="tcard"><b>'+c[0]+'</b><p>'+c[1]+'</p></div>').join('')+'</div>'}
+ +'<div class="tgrid">'+cards.map(c=>'<div class="tcard"><b>'+c[0]+'</b><p>'+c[1]+'</p></div>').join('')+'</div>'
+ +'<div class="faq"><h2>'+(bn?'সাধারণ জিজ্ঞাসা':'FAQ')+'</h2>'+faq.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('')+'</div>'}
 let MUSIC=null;
 /* Occasion theme music: generated original tones, copyright-free. Per theme scale/tempo/wave. */
 const MUSIC_THEMES={

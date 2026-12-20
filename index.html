@@ -1027,4 +1027,100 @@ const oldCards=window.renderCards;window.renderCards=function(){oldCards();enhan
 const oldAll=window.renderAll;window.renderAll=function(){oldAll();renderDY()};
 renderDY();
 })();
-</script></body></html>
+</script><style id="proper-3d-v1">
+/* Proper 3D layer: transform/opacity only, mobile smooth */
+.hero{perspective:1400px;overflow:visible}
+.herostage{position:relative;transform-style:preserve-3d;justify-self:center;padding:34px 30px 46px}
+.herostage:before,.herostage:after{content:"";position:absolute;inset:34px 30px 46px;border-radius:38px;background-size:cover;background-position:center;box-shadow:0 34px 70px #4a241640;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.herostage:before{background-image:var(--art-holud);transform:translate3d(-46px,18px,-90px) rotateY(16deg) rotate(-7deg);opacity:.92}
+.herostage:after{background-image:var(--art-reception);transform:translate3d(46px,18px,-90px) rotateY(-16deg) rotate(7deg);opacity:.92}
+.herophone{position:relative;z-index:3;transform-style:preserve-3d;animation:heroFloat3d 7s ease-in-out infinite;will-change:transform}
+.herophone .hslide{backface-visibility:hidden}
+.heroshine{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,#ffffff38 46%,transparent 62%);background-size:250% 100%;animation:shineSweep 5.5s ease-in-out infinite}
+.heroseal{position:absolute;z-index:8;right:-16px;bottom:70px;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;color:#f8e7c8;font-family:'Great Vibes',cursive;font-size:25px;line-height:.95;background:radial-gradient(circle at 34% 28%,#c65d6d,#7e2438 58%,#571625);box-shadow:0 22px 40px #0007,inset 0 0 0 3px #ffffff22,inset 0 0 0 9px #00000018;transform:translateZ(70px);animation:sealFloat3d 4.5s ease-in-out infinite}
+.heroseal:after{content:"";position:absolute;inset:9px;border:1px solid #e9c98a88;border-radius:50%}
+.heroshadow{position:absolute;z-index:0;left:12%;right:12%;bottom:8px;height:34px;border-radius:50%;background:radial-gradient(ellipse,#4a241655,transparent 70%);filter:blur(6px);animation:shadowPulse 7s ease-in-out infinite}
+.heropetals{position:absolute;inset:-10px -30px;z-index:7;pointer-events:none;overflow:visible}
+.hpetal{position:absolute;top:-24px;width:13px;height:18px;border-radius:80% 4px 80% 4px;background:linear-gradient(145deg,#e8a7b4,#a44a5e);opacity:0;will-change:transform,opacity;animation:petalFall3d linear infinite}
+.hpetal:nth-child(3n){background:linear-gradient(145deg,#f6d488,#c9963c)}
+.hpetal:nth-child(4n){background:linear-gradient(145deg,#fff3da,#e5c9a0)}
+@keyframes heroFloat3d{0%,100%{transform:rotateY(-9deg) rotateX(3deg) translateY(0)}50%{transform:rotateY(7deg) rotateX(-2deg) translateY(-16px)}}
+@keyframes sealFloat3d{0%,100%{transform:translateZ(70px) rotate(-4deg) translateY(0)}50%{transform:translateZ(86px) rotate(3deg) translateY(-10px)}}
+@keyframes shadowPulse{50%{transform:scaleX(.82);opacity:.65}}
+@keyframes shineSweep{0%,55%{background-position:120% 0}85%,100%{background-position:-120% 0}}
+@keyframes petalFall3d{0%{opacity:0;transform:translate3d(0,-24px,40px) rotateX(0) rotateY(0)}12%{opacity:.95}50%{transform:translate3d(34px,300px,70px) rotateX(220deg) rotateY(160deg)}88%{opacity:.9}100%{opacity:0;transform:translate3d(-22px,560px,30px) rotateX(430deg) rotateY(330deg)}}
+.herostage.tilting .herophone{animation:none;transform:rotateY(var(--hry,0deg)) rotateX(var(--hrx,0deg)) translateY(-8px);transition:transform .12s ease-out}
+.herostage.tilting:before{transform:translate3d(calc(-46px + var(--hlx,0px)),18px,-90px) rotateY(20deg) rotate(-8deg)}
+.herostage.tilting:after{transform:translate3d(calc(46px - var(--hlx,0px)),18px,-90px) rotateY(-20deg) rotate(8deg)}
+/* Cards: real perspective tilt, depth layers */
+.grid{perspective:1200px}
+.card{transform-style:preserve-3d}
+.card:hover,.card.tilting{transform:perspective(900px) rotateX(calc(var(--rx,0deg)*7)) rotateY(calc(var(--ry,0deg)*7)) translateY(-8px) scale(1.02)!important;box-shadow:calc(var(--px,0px)*-3) 34px 54px #5c1f2e38,8px 10px 0 #76021424;z-index:4}
+.card .frame{transform:translateZ(26px);transform-style:preserve-3d}
+.card .mono{transform:translateZ(44px)}
+.card b,.card small,.card .orn{transform:translateZ(34px)}
+.artgrid{perspective:1300px}
+.artcard{transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.artcard i{transform:translateZ(24px) scale(1.02)}
+.artcard b,.artcard span{transform:translateZ(38px)}
+.artcard.tilting{transition:transform .12s ease-out;box-shadow:0 40px 70px #4a241640}
+.artcustom{perspective:1400px}
+.artcustom .artbig{transform-style:preserve-3d;animation:customFloat3d 8s ease-in-out infinite;will-change:transform}
+.artcustom .artbig:after{transform:translateZ(56px)}
+@keyframes customFloat3d{0%,100%{transform:rotateY(-5deg) rotateX(2deg) translateY(0)}50%{transform:rotateY(4deg) rotateX(-1deg) translateY(-12px)}}
+/* Seal opening depth */
+.book{perspective:1800px}
+.cover{transform-style:preserve-3d;backface-visibility:hidden}
+.cover-in{transform:translateZ(46px)}
+.seal{transform-style:preserve-3d;animation:sealPulse3d 2.6s ease-in-out infinite}
+@keyframes sealPulse3d{50%{transform:translateZ(30px) scale(1.07) rotate(-2deg);box-shadow:0 26px 44px #0008,inset 0 0 0 3px #ffffff22,inset 0 0 0 9px #00000018}}
+.book.open .cover{transform:rotateY(-172deg)}
+@media(max-width:800px){
+ .herostage{padding:24px 18px 38px;max-width:100vw}
+ .herostage:before{transform:translate3d(-26px,14px,-80px) rotateY(14deg) rotate(-6deg)}
+ .herostage:after{transform:translate3d(26px,14px,-80px) rotateY(-14deg) rotate(6deg)}
+ .heroseal{width:76px;height:76px;font-size:21px;right:-4px;bottom:58px}
+ .card:hover,.card.tilting{transform:perspective(900px) rotateX(calc(var(--rx,0deg)*5)) rotateY(calc(var(--ry,0deg)*5)) translateY(-5px) scale(1.012)!important}
+}
+body.guest .heropetals{display:none}
+@media print{.heropetals,.heroshine,.heroseal{display:none!important}}
+@media(prefers-reduced-motion:reduce){.herophone,.heroseal,.heroshadow,.hpetal,.artcustom .artbig,.seal,.heroshine{animation:none!important}.hpetal{display:none}.card:hover,.card.tilting{transform:none!important}}
+</style><script>
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var phone=document.querySelector('.herophone');
+ if(phone&&!phone.parentElement.classList.contains('herostage')){
+  var stage=document.createElement('div');stage.className='herostage';
+  phone.parentNode.insertBefore(stage,phone);stage.appendChild(phone);
+  var shadow=document.createElement('div');shadow.className='heroshadow';stage.appendChild(shadow);
+  var shine=document.createElement('div');shine.className='heroshine';phone.appendChild(shine);
+  var seal=document.createElement('div');seal.className='heroseal';seal.innerHTML='Dawat<br>Dao';stage.appendChild(seal);
+  var petals=document.createElement('div');petals.className='heropetals';petals.setAttribute('aria-hidden','true');
+  for(var i=0;i<14;i++){var p=document.createElement('i');p.className='hpetal';
+   p.style.left=(4+((i*67)%92))+'%';p.style.animationDuration=(6.5+(i%5)*1.3)+'s';
+   p.style.animationDelay=(-(i*1.17))+'s';p.style.scale=(0.7+(i%4)*0.18);petals.appendChild(p)}
+  stage.appendChild(petals);
+  var raf=0;
+  stage.addEventListener('pointermove',function(e){
+   cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){
+    var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    stage.classList.add('tilting');
+    stage.style.setProperty('--hry',(x*18).toFixed(2)+'deg');
+    stage.style.setProperty('--hrx',(-y*12).toFixed(2)+'deg');
+    stage.style.setProperty('--hlx',(x*22).toFixed(1)+'px')})},{passive:true});
+  ['pointerleave','pointercancel'].forEach(function(ev){stage.addEventListener(ev,function(){stage.classList.remove('tilting')},{passive:true})});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){
+   stage.querySelectorAll('.hpetal,.herophone,.heroseal').forEach(function(el){el.style.animationPlayState=en[0].isIntersecting?'running':'paused'});
+  },{threshold:.05}).observe(stage)}
+ }
+ /* Art cards tilt */
+ document.querySelectorAll('.artcard').forEach(function(c){
+  c.addEventListener('pointermove',function(e){
+   var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   c.classList.add('tilting');
+   c.style.transform='perspective(950px) rotateY('+(x*14).toFixed(2)+'deg) rotateX('+(-y*10).toFixed(2)+'deg) translateY(-8px)'},{passive:true});
+  ['pointerleave','pointercancel'].forEach(function(ev){c.addEventListener(ev,function(){c.classList.remove('tilting');c.style.transform=''},{passive:true})});
+ });
+})();
+</script>
+</body></html>

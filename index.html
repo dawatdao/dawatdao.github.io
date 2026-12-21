@@ -616,7 +616,16 @@ body{background:#fbf4e8}
 body.guest .artcollection,body.guest .artcustom{display:none}
 @media(max-width:800px){.artgrid{grid-template-columns:1fr 1fr}.artcustom{grid-template-columns:1fr;padding-inline:16px}.artcollection{padding-inline:16px}.artcustom .artbig{min-height:440px}}
 @media print{.artcollection,.artcustom{display:none!important}}
-</style></head><body>
+</style>
+<style id="hero-fill-v1">
+.hero{max-width:none!important;width:100%;margin:0!important;padding:64px max(24px,calc((100vw - 1240px)/2)) 44px!important;grid-template-columns:1.05fr .95fr!important;gap:48px!important;align-items:center!important;background:linear-gradient(90deg,#fbf4e8f2 0%,#fbf4e8d9 46%,#fbf4e880 72%,#fbf4e84d 100%),var(--art-nikah) right center/58% auto no-repeat,radial-gradient(circle at 8% 18%,#c9a15c33,transparent 34%),radial-gradient(circle at 92% 88%,#76021426,transparent 36%),linear-gradient(135deg,#fff8ec,#f3e3c8)!important;border-bottom:1px solid #7602142b}
+.hero:before{content:"✦";position:absolute;left:max(18px,calc((100vw - 1240px)/2 - 70px));top:44px;font-size:54px;color:#c9a15c55}
+.hero .steps{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.hero .steps>*{background:#fffdf8cc;border:1px solid #c9a15c55;border-radius:18px;padding:16px 18px!important;box-shadow:0 14px 34px #4a24161a;backdrop-filter:blur(6px)}
+.hero h1{max-width:680px}.hero p{max-width:620px}
+@media(max-width:900px){.hero{grid-template-columns:1fr!important;padding:44px 20px 34px!important;background:linear-gradient(#fbf4e8e8,#fbf4e8d9),var(--art-nikah) center/cover!important}.hero .steps{grid-template-columns:1fr}}
+</style>
+</head><body>
 <div id="langGate"><div><h1>ASH Creations</h1><p>Choose your language · আপনার ভাষা বেছে নিন</p><div class="langChoice"><button onclick="chooseLang('en')">English</button><button onclick="chooseLang('bn')">বাংলা</button></div></div></div>
 <header><div class="logo">ASH CREATIONS<small id="t-tag"></small></div>
 <div class="lang"><button id="lang-en" onclick="setLang('en')">English</button><button id="lang-bn" onclick="setLang('bn')">বাংলা</button></div></header>

@@ -709,7 +709,7 @@ house:{bn:{k:'নতুন ঘরের পাতা',t:'নতুন ঠিক�
 function designOK(i,k){k=k||PKG;return k!=='basic'||DESIGNS[i].tier==='basic'}
 function pkgOK(){return designOK(SEL)}
 function pickCardPkg(ev,i,k){ev.stopPropagation();stopMusic();if(!designOK(i,k)){$('msg').textContent=LANG==='bn'?'এই design Basic-এ নেই। Premium নিন।':'This design is not in Basic. Choose Premium.';return}SEL=i;PKG=k;localStorage.setItem('wi-pkg',k);renderAll();document.querySelector('.studio').scrollIntoView({behavior:'smooth'})}
-function renderPkgs(){const P=PKGS[LANG];const pl=$('pkglabel');if(pl)pl.textContent=LANG==='bn'?'২) Package (প্যাকেজ) — দাম ও সুবিধা অনুযায়ী বেছে নিন (occasion থেকে আলাদা)':'2) Package — choose by price & features (separate from occasion)';$('t-howpay').textContent=P.how;const PR={basic:99,premium:299,luxury:499,custom:999};const pb=$('t-paybtn');if(pb){pb.href='https://wa.me/8801918151918?text='+encodeURIComponent((LANG==='bn'?'আমি ':'I want ')+P[PKG].n+' invitation (৳'+PR[PKG]+(PKG==='custom'?'+':'')+'). '+(LANG==='bn'?'Payment niye help lagbe.':'I need help with payment.'));}
+function renderPkgs(){const P=PKGS[LANG];const pl=$('pkglabel');if(pl)pl.textContent=LANG==='bn'?'Package (প্যাকেজ) — দাম ও সুবিধা অনুযায়ী বেছে নিন (occasion থেকে আলাদা)':'Package — choose by price & features (separate from occasion)';$('t-howpay').textContent=P.how;const PR={basic:99,premium:299,luxury:499,custom:999};const pb=$('t-paybtn');if(pb){pb.href='https://wa.me/8801918151918?text='+encodeURIComponent((LANG==='bn'?'আমি ':'I want ')+P[PKG].n+' invitation (৳'+PR[PKG]+(PKG==='custom'?'+':'')+'). '+(LANG==='bn'?'Payment niye help lagbe.':'I need help with payment.'));}
 $('pkgs').innerHTML=[['basic','৳99'],['premium','৳299'],['luxury','৳499'],['custom','৳999+']].map(x=>'<div class="pkg'+(PKG===x[0]?' sel':'')+'" onclick="pickPkg(\''+x[0]+'\')"><div class="top"><h3>'+P[x[0]].n+'</h3><b>'+x[1]+'</b></div><div class="who">'+P[x[0]].who+'</div><ul>'+P[x[0]].f.map(f=>'<li>'+f+'</li>').join('')+'</ul></div>').join('')}
 function photoOK(){return PKG==='luxury'||PKG==='custom'} function rsvpOK(){return PKG==='custom'} function pickPkg(k){PKG=k;localStorage.setItem('wi-pkg',k);if(k==='basic'&&!designOK(SEL,k)){const f=DESIGNS.findIndex(d=>d.tier==='basic'&&d.cat===DESIGNS[SEL].cat);SEL=f>=0?f:0;OPEN=false;UNROLLED=false}renderAll();if(k==='custom')window.open('https://wa.me/8801918151918?text='+encodeURIComponent(LANG==='bn'?'আমি Custom Special invitation চাই। স্পেশাল মানুষ/occasion এর জন্য যেভাবে চাই বানিয়ে দিতে হবে।':'I want a Custom Special invitation, made exactly how I want for a special person/occasion.'),'_blank')}
 function themeLayer(theme){if(theme==='reception')return '<div class="theme-layer"><div class="spot" style="left:8%"></div><div class="spot" style="right:8%;animation-delay:.7s"></div></div>';
@@ -735,7 +735,7 @@ $('t-studio').textContent=t.studio;$('t-edit').textContent=t.edit;$('t-pay').tex
 $('t-dl').textContent=t.dl;$('t-share').textContent=t.share;$('t-note').textContent=t.note;$('q').placeholder=t.search;
 renderPkgs();renderTrust();
 const cur=$('cat').value;$('cat').innerHTML='<option value="">'+t.all+'</option>'+CATS[LANG].map((c,i)=>'<option value="'+i+'">'+c+' · '+CATS[LANG==='bn'?'en':'bn'][i]+'</option>').join('');$('cat').value=cur;
-$('filterlabel').textContent=LANG==='bn'?'১) Occasion (অনুষ্ঠান) — কোন অনুষ্ঠানের কার্ড খুঁজছেন?':'1) Occasion — which occasion card are you looking for?';
+$('filterlabel').textContent=LANG==='bn'?'Occasion (অনুষ্ঠান) — কোন অনুষ্ঠানের কার্ড খুঁজছেন?':'Occasion — which occasion card are you looking for?';
 $('catfilter').innerHTML='<button class="'+(cur===''?'on':'')+'" onclick="setCat(\'\')">'+t.all+' <small>100</small></button>'+CATS[LANG].map((c,i)=>'<button class="'+(String(cur)===String(i)?'on':'')+'" onclick="setCat('+i+')">'+c+' <small>'+CATS[LANG==='bn'?'en':'bn'][i]+' · '+DESIGNS.filter(d=>d.cat===i).length+'</small></button>').join('');
 const fields=['groom','bride','gparents','bparents','date','place','holud','holuddress','nikah','nikahdress','reception','recdress','rsvp'];
 const ph=Array.isArray(S.photos)?S.photos:(S.photos=S.photo?[S.photo]:[]);const photoBox=(UNLOCKED&&photoOK())?'<div class="photobox"><label>'+(LANG==='bn'?'Memory ছবি যোগ করুন (সর্বোচ্চ ৫টি)':'Add memory photos (up to 5)')+'</label><p>'+(LANG==='bn'?'অনুষ্ঠানের পর পছন্দের ৫টি ছবি কার্ডের memory gallery-তে রাখুন। ('+ph.length+'/৫)':'After the event, keep up to 5 favourite photos in the card memory gallery. ('+ph.length+'/5)')+'</p><input type="file" accept="image/*" multiple '+(ph.length>=5?'disabled ':'')+'onchange="addPhotos(this)"><div class="photo-thumbs">'+ph.map((x,i)=>'<figure><img src="'+x+'" alt=""><button type="button" aria-label="Remove" onclick="removePhoto('+i+')">×</button></figure>').join('')+'</div></div>':'<div class="photobox locked"><label>'+(LANG==='bn'?'🔒 Memory ছবি — শুধু Luxury / Custom':'🔒 Memory photos — Luxury / Custom only')+'</label><p>'+(LANG==='bn'?'Basic ও Premium প্যাকেজে ছবি যোগ করার অপশন খুলবে না। Luxury বা Custom নিলে সর্বোচ্চ ৫টি ছবি রাখা যাবে।':'Photo upload does not open on Basic or Premium. Choose Luxury or Custom to add up to 5 photos.')+'</p></div>';
@@ -1122,9 +1122,39 @@ body.guest .heropetals{display:none}
   c.addEventListener('pointermove',function(e){
    var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
    c.classList.add('tilting');
-   c.style.transform='perspective(950px) rotateY('+(x*14).toFixed(2)+'deg) rotateX('+(-y*10).toFixed(2)+'deg) translateY(-8px)'},{passive:true});
+   c.style.transform=''},{passive:true});
   ['pointerleave','pointercancel'].forEach(function(ev){c.addEventListener(ev,function(){c.classList.remove('tilting');c.style.transform=''},{passive:true})});
  });
 })();
+</script>
+
+<style>
+/* ASH 21Dec: moments premium 3D + smooth hover/touch zoom, jerky tilt off */
+.scenerow{perspective:1400px;scrollbar-width:none;padding:26px 6px 34px}
+.scenerow::-webkit-scrollbar{display:none}
+.scene{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s;animation:sceneFloat 6s ease-in-out infinite;will-change:transform}
+.scene:nth-child(odd){transform:rotateY(-7deg) rotateX(2deg)}
+.scene:nth-child(even){transform:rotateY(7deg) rotateX(-2deg) translateY(10px)}
+.scene:nth-child(2){animation-delay:-.8s}.scene:nth-child(3){animation-delay:-1.6s}.scene:nth-child(4){animation-delay:-2.4s}
+.scene:nth-child(5){animation-delay:-3.2s}.scene:nth-child(6){animation-delay:-4s}.scene:nth-child(7){animation-delay:-4.8s}.scene:nth-child(8){animation-delay:-5.6s}
+.scene:before{content:"✦";position:absolute;right:16px;top:12px;font-size:44px;color:#f3d9a455;transform:translateZ(40px)}
+.scene:nth-child(2):before{content:"❀"}.scene:nth-child(3):before{content:"◉"}.scene:nth-child(4):before{content:"⇄"}
+.scene:nth-child(5):before{content:"♥"}.scene:nth-child(6):before{content:"⌖"}.scene:nth-child(7):before{content:"♪"}.scene:nth-child(8):before{content:"✉"}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,#ffffff30 48%,transparent 64%);background-size:260% 100%;animation:shineSweep 5s ease-in-out infinite;pointer-events:none}
+.scene small,.scene b,.scene p{position:relative;z-index:2;transform:translateZ(34px)}
+.scene:hover,.scene:active,.scene.zoom{animation-play-state:paused;transform:rotateY(0) rotateX(0) translateY(-10px) scale(1.07);box-shadow:0 34px 64px #5c1f2e45;z-index:5}
+@keyframes sceneFloat{0%,100%{margin-top:0}50%{margin-top:-8px}}
+.card,.card.tilting,.artcard,.artcard.tilting{transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1)!important}
+.card:hover,.card.tilting,.card:active,.card.zoom{transform:translateY(-7px) scale(1.045)!important;box-shadow:0 30px 54px #5c1f2e38,8px 10px 0 #76021424;z-index:6}
+.artcard:hover,.artcard.tilting,.artcard:active{transform:translateY(-7px) scale(1.035)!important;box-shadow:0 36px 66px #4a241640}
+.card .frame,.card .mono,.card b,.card small,.card .orn{transform:none!important}
+@media(max-width:640px){.scene{min-height:210px}.card:hover,.card:active,.card.zoom{transform:translateY(-4px) scale(1.03)!important}}
+@media(prefers-reduced-motion:reduce){.scene{animation:none}.scene:after{display:none}.scene:hover,.card:hover,.card:active{transform:none!important}}
+</style>
+<script>
+(function(){document.querySelectorAll('.scene,.card').forEach(function(el){
+ el.addEventListener('pointerdown',function(){el.classList.add('zoom')},{passive:true});
+ ['pointerup','pointerleave','pointercancel'].forEach(function(ev){el.addEventListener(ev,function(){el.classList.remove('zoom')},{passive:true})});
+});})();
 </script>
 </body></html>

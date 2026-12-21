@@ -1369,4 +1369,79 @@ var plus=document.getElementById('cPlus'),minus=document.getElementById('cMinus'
 if(plus)plus.onclick=function(e){e.stopPropagation();guests=Math.min(10,guests+1);tick()};
 if(minus)minus.onclick=function(e){e.stopPropagation();guests=Math.max(1,guests-1);tick()};
 if(yes)yes.onclick=function(e){e.stopPropagation();var isBn=localStorage.getItem('wi-lang')==='bn';thanks.textContent=isBn?'ধন্যবাদ! আপনার আসা নিশ্চিত হলো।':'Thank you! Your seat is saved.'};
-})();</script></body></html>
+})();</script>
+<style id="moments-globe-v1">
+/* ASH 21Dec: 8 moments globe — transparent sphere, sob card visible, drag/auto rotate */
+.scenes{overflow:hidden}
+.scenerow.globe{display:block;position:relative;height:580px;overflow:visible;padding:0;perspective:1200px;cursor:grab;touch-action:pan-y;outline:none}
+.scenerow.globe:active{cursor:grabbing}
+.scenerow.globe:focus-visible{box-shadow:0 0 0 3px #b08a45;border-radius:28px}
+.globe-sphere{position:absolute;left:50%;top:46%;width:min(540px,94%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 32% 26%,#ffffff70,transparent 34%),radial-gradient(circle at 50% 50%,transparent 58%,#b08a4526 82%,#76021430);
+ border:1.5px solid #b08a4573;box-shadow:inset -34px -28px 70px #76021422,inset 22px 18px 50px #ffffff66,0 34px 70px #5c1f2e26}
+.globe-sphere i{position:absolute;inset:0;border-radius:50%;border:1px solid #b08a4552}
+.globe-sphere i:nth-child(1){transform:scaleY(.30) rotate(-10deg)}
+.globe-sphere i:nth-child(2){transform:scaleY(.30) rotate(24deg);opacity:.65}
+.globe-sphere i:nth-child(3){transform:scaleX(.34);animation:globeMeridian 26s linear infinite}
+.globe-sphere i:nth-child(4){transform:scaleX(.68);opacity:.55;animation:globeMeridian 26s linear infinite reverse}
+.globe-sphere i:nth-child(5){inset:17% 4%;transform:scaleY(.42);opacity:.5}
+@keyframes globeMeridian{from{transform:scaleX(.08)}50%{transform:scaleX(.92)}to{transform:scaleX(.08)}}
+.globe-hint{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:.04em;color:#760214;background:#fffaf1cc;border:1px solid #b08a4566;border-radius:999px;padding:8px 16px;pointer-events:none;z-index:40}
+.scenerow.globe .scene{position:absolute;left:50%;top:46%;width:212px;min-height:252px;margin:0;transform:var(--gt,translate(-50%,-50%))!important;transition:none!important;will-change:transform,opacity;box-shadow:0 24px 48px #5c1f2e38}
+.scenerow.globe .scene b{margin-top:44px}
+@media(max-width:640px){.scenerow.globe{height:500px}.scenerow.globe .scene{width:152px;min-height:216px;padding:15px}.scenerow.globe .scene b{font-size:19px;margin-top:34px}.scenerow.globe .scene p{font-size:13px;line-height:1.5}.globe-sphere{width:min(390px,98%)}}
+@media(prefers-reduced-motion:reduce){.globe-sphere i{animation:none!important}}
+</style>
+<script id="moments-globe-js">
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function init(){
+ var row=document.querySelector('#scenes .scenerow');if(!row||row.dataset.globe)return;
+ var cards=[].slice.call(row.querySelectorAll('.scene'));if(cards.length!==8)return;
+ row.dataset.globe='1';row.classList.add('globe');row.tabIndex=0;
+ row.setAttribute('role','group');
+ var bn=(document.documentElement.lang==='bn');
+ row.setAttribute('aria-label',bn?'আটটি মুহূর্ত — টেনে ঘোরান':'Eight moments — drag to rotate');
+ var sph=document.createElement('div');sph.className='globe-sphere';sph.setAttribute('aria-hidden','true');
+ sph.innerHTML='<i></i><i></i><i></i><i></i><i></i>';row.insertBefore(sph,row.firstChild);
+ var hint=document.createElement('div');hint.className='globe-hint';
+ hint.textContent=bn?'⟲ টেনে ঘোরান · কার্ডে ট্যাপ করুন':'⟲ Drag to rotate · tap a card';row.appendChild(hint);
+ var angle=0,target=null,vel=0,drag=null,hover=false,boost=-1,visible=true,last=performance.now();
+ function draw(){
+  var W=row.clientWidth,cw=cards[0].offsetWidth;
+  var R=Math.max(96,Math.min(430,W/2-cw/2-8)),lift=W<640?34:46;
+  cards.forEach(function(c,i){
+   var a=(angle+i*45)*Math.PI/180,x=Math.sin(a)*R,d=Math.cos(a),y=d*lift;
+   var t=(d+1)/2,sc=.60+.40*t;if(i===boost)sc*=1.06;
+   c.style.setProperty('--gt','translate(-50%,-50%) translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+sc.toFixed(3)+')');
+   c.style.opacity=(.34+.66*t).toFixed(3);
+   c.style.zIndex=String(10+Math.round(t*20));
+   c.style.filter='saturate('+(0.72+0.28*t).toFixed(2)+')';
+  });
+ }
+ function frame(now){
+  var dt=Math.min(50,now-last);last=now;
+  if(target!==null){var diff=((target-angle+540)%360)-180;angle+=diff*Math.min(1,dt/180);if(Math.abs(diff)<.15){angle=target;target=null}}
+  else if(!drag&&!hover&&visible&&!reduce){angle=(angle+dt*0.0075)%360}
+  if(vel&&!drag){angle+=vel*dt/16;vel*=0.94;if(Math.abs(vel)<.01)vel=0}
+  draw();requestAnimationFrame(frame);
+ }
+ row.addEventListener('pointerdown',function(e){drag={x:e.clientX,a:angle,moved:0};vel=0;target=null;row.setPointerCapture&&row.setPointerCapture(e.pointerId)});
+ row.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx));angle=drag.a+dx*0.35;vel=dx*0.02});
+ ['pointerup','pointercancel'].forEach(function(ev){row.addEventListener(ev,function(e){
+   if(drag&&drag.moved<8){var c=e.target.closest?e.target.closest('.scene'):null;
+     if(c){var i=cards.indexOf(c);target=-i*45}}
+   drag=null})});
+ row.addEventListener('pointerenter',function(){hover=true});
+ row.addEventListener('pointerleave',function(){hover=false;boost=-1});
+ cards.forEach(function(c,i){c.addEventListener('pointerenter',function(){boost=i});c.addEventListener('pointerleave',function(){if(boost===i)boost=-1})});
+ row.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){target=(target===null?angle:target)-45;e.preventDefault()}if(e.key==='ArrowLeft'){target=(target===null?angle:target)+45;e.preventDefault()}});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(en){visible=en[0].isIntersecting}).observe(row);
+ draw();requestAnimationFrame(frame);
+}
+init();
+var host=document.getElementById('scenes');
+if(host&&'MutationObserver' in window)new MutationObserver(function(){init()}).observe(host,{childList:true});
+})();
+</script>
+</body></html>

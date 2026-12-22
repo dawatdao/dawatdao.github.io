@@ -490,6 +490,9 @@ body.guest .catfilter,body.guest .filterlabel{display:none}
 .faq details{background:#fff;border:1px solid #76021430;border-radius:14px;padding:16px 18px;margin:10px 0}.faq summary{cursor:pointer;font-weight:900;color:#5c1f2e;font-size:17px}.faq p{color:#6b454c;line-height:1.7}
 body.guest .trust{display:none}.rsvpform{display:grid;gap:10px;max-width:330px;margin:16px auto;text-align:left}.rsvpform input,.rsvpform select{width:100%;padding:13px;border:1px solid #d9bd96;border-radius:12px;background:#fff;font-size:16px}
 .musicbtn{margin-top:14px}
+.closebtn{position:absolute;top:14px;right:14px;z-index:30;border:1px solid #b08a4588;background:#fff8ecdd;color:#571625;border-radius:999px;padding:9px 15px;font-weight:900;font-size:13px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+.book.open .closebtn{opacity:1;pointer-events:auto}
+@media print{.closebtn{display:none!important}}
 @media(max-width:640px){.trust{padding:10px 16px 70px}.tcard{padding:16px}}
 
 /* DawatDao own premium touch: tassel-seal motif, no copied assets */
@@ -755,13 +758,13 @@ DESIGNS.forEach((d,i)=>{d.theme=THEMES[d.cat]}) /* sob design sob package; featu
 const PKGS={
 en:{how:'How to buy: choose a package, copy the bKash personal number below and Send Money, then submit the TrxID in the order form below. We verify and this page auto-unlocks. Preview is free with watermark; paid unlock removes watermark and opens edit + share + download.',
 basic:{n:'Basic',who:'For one simple event',f:['1 occasion / 1 event card','All 100 designs — every design, every package','Simple animation (no full 3D theme)','Countdown, venue map, WhatsApp RSVP','Share link + download after payment','No watermark after payment']},
-premium:{n:'Premium',who:'Best for a full wedding',f:['Up to 3 events: Holud + Nikah + Reception','All 100 designs — every design, every package','Full occasion theme 3D animation + soft music button','Countdown, venue map, WhatsApp RSVP','Share link + download, no watermark after payment']},
+premium:{n:'Premium',who:'Best for a full wedding',f:['Up to 3 events: Holud + Nikah + Reception','All 100 designs — every design, every package','Full occasion theme 3D animation + music auto-plays when the card opens','Countdown, venue map, WhatsApp RSVP','Share link + download, no watermark after payment']},
 luxury:{n:'Luxury',who:'For a custom premium feel',f:['Everything in Premium','All 100 designs + every occasion layout','Custom colour / monogram tweak by WhatsApp help','Up to 5 memory photos in the card gallery','Priority support and setup help','Share link + download, no watermark after payment']},
 custom:{n:'Custom Special',who:'Special person / occasion, exactly how you want',f:['Tell us on WhatsApp what you imagine','We design it specially for that person','Any occasion, theme, colours, story','Up to 5 memory photos, styled your way','RSVP guest list + attending count (Custom only)','Price from ৳999, quote on WhatsApp','Share + download, no watermark']},
 need:'This design needs the ',upgrade:' package. Choose it above, or pick a Basic design.'},
 bn:{how:'কীভাবে কিনবেন: প্যাকেজ বেছে নিচের বিকাশ পার্সোনাল নম্বরে টাকা পাঠান, তারপর নিচের অর্ডার ফর্মে লেনদেন আইডি জমা দিন। যাচাই হলেই এই পেজ নিজে নিজে খুলে যাবে। প্রিভিউ ফ্রি, ওয়াটারমার্কসহ; পেমেন্টের পর সম্পাদনা, শেয়ার ও ডাউনলোড খুলবে, ওয়াটারমার্ক উঠবে।',
 basic:{n:'বেসিক',who:'একটি সাধারণ অনুষ্ঠানের জন্য',f:['১টি অনুষ্ঠান / ১টি অনুষ্ঠানের কার্ড','সব ১০০টি ডিজাইন — প্রতিটি ডিজাইন, প্রতিটি প্যাকেজে','সাধারণ অ্যানিমেশন (পূর্ণ ত্রিমাত্রিক থিম নেই)','কাউন্টডাউন, ভেন্যুর ম্যাপ, হোয়াটসঅ্যাপে আরএসভিপি','পেমেন্টের পর শেয়ার লিংক ও ডাউনলোড','পেমেন্টের পর ওয়াটারমার্ক থাকবে না']},
-premium:{n:'প্রিমিয়াম',who:'পুরো বিয়ের জন্য সেরা',f:['সর্বোচ্চ ৩টি অনুষ্ঠান: হলুদ, নিকাহ ও বৌভাত','সব ১০০টি ডিজাইন','অনুষ্ঠান অনুযায়ী পূর্ণ থিমের ত্রিমাত্রিক অ্যানিমেশন ও হালকা গানের বোতাম','কাউন্টডাউন, ভেন্যুর ম্যাপ, হোয়াটসঅ্যাপে আরএসভিপি','পেমেন্টের পর শেয়ার ও ডাউনলোড, ওয়াটারমার্ক নেই']},
+premium:{n:'প্রিমিয়াম',who:'পুরো বিয়ের জন্য সেরা',f:['সর্বোচ্চ ৩টি অনুষ্ঠান: হলুদ, নিকাহ ও বৌভাত','সব ১০০টি ডিজাইন','অনুষ্ঠান অনুযায়ী পূর্ণ থিমের ত্রিমাত্রিক অ্যানিমেশন ও কার্ড খুললেই নিজে নিজে হালকা গান','কাউন্টডাউন, ভেন্যুর ম্যাপ, হোয়াটসঅ্যাপে আরএসভিপি','পেমেন্টের পর শেয়ার ও ডাউনলোড, ওয়াটারমার্ক নেই']},
 luxury:{n:'লাক্সারি',who:'কাস্টম প্রিমিয়াম অনুভূতির জন্য',f:['প্রিমিয়ামের সবকিছু','সব ১০০ ডিজাইন ও সব অনুষ্ঠানের সাজ','হোয়াটসঅ্যাপ সাহায্যে নিজের রঙ ও মনোগ্রাম বদল','কার্ডে সর্বোচ্চ ৫টি স্মৃতির ছবির গ্যালারি','অগ্রাধিকার সহায়তা ও সেটআপ সাহায্য','পেমেন্টের পর শেয়ার ও ডাউনলোড, ওয়াটারমার্ক নেই']},
 custom:{n:'কাস্টম স্পেশাল',who:'বিশেষ মানুষ বা অনুষ্ঠান, ঠিক যেভাবে চান',f:['হোয়াটসঅ্যাপে বলুন কী কল্পনা করছেন','সেই মানুষের জন্য বিশেষভাবে বানিয়ে দেব','যেকোনো অনুষ্ঠান, থিম, রং ও গল্প','সর্বোচ্চ ৫টি স্মৃতির ছবি, নিজের মতো সাজানো','আরএসভিপি অতিথির তালিকা ও আসার সংখ্যা (শুধু কাস্টমে)','দাম ৳৯৯৯ থেকে, হোয়াটসঅ্যাপে দাম জানুন','শেয়ার ও ডাউনলোড, ওয়াটারমার্ক নেই']},
 need:'এই ডিজাইনের জন্য ',upgrade:' প্যাকেজ লাগবে। উপরে সেটা বেছে নিন, অথবা বেসিক ডিজাইন নিন।'}};
@@ -808,7 +811,7 @@ function pkgOK(){return designOK(SEL)}
 function pickCardPkg(ev,i,k){ev.stopPropagation();stopMusic();SEL=i;PKG=k;localStorage.setItem('wi-pkg',k);OPEN=false;UNROLLED=false;renderAll();document.querySelector('.studio').scrollIntoView({behavior:'smooth'})}
 function renderPkgs(){const P=PKGS[LANG];const pl=$('pkglabel');if(pl)pl.textContent=LANG==='bn'?'প্যাকেজ — দাম ও সুবিধা অনুযায়ী বেছে নিন (অনুষ্ঠান থেকে আলাদা)':'Package — choose by price & features (separate from occasion)';$('t-howpay').textContent=P.how;const PR={basic:99,premium:299,luxury:499,custom:999};const pb=$('t-paybtn');if(pb){pb.href='https://wa.me/8801918151918?text='+encodeURIComponent((LANG==='bn'?'আমি ':'I want ')+P[PKG].n+' invitation (৳'+PR[PKG]+(PKG==='custom'?'+':'')+'). '+(LANG==='bn'?'পেমেন্ট নিয়ে সাহায্য লাগবে।':'I need help with payment.'));}
 $('pkgs').innerHTML=[['basic','৳'+bnNum(99)],['premium','৳'+bnNum(299)],['luxury','৳'+bnNum(499)],['custom','৳'+bnNum(999)+'+']].map(x=>'<div class="pkg'+(PKG===x[0]?' sel':'')+'" onclick="pickPkg(\''+x[0]+'\')"><div class="top"><h3>'+P[x[0]].n+'</h3><b>'+x[1]+'</b></div><div class="who">'+P[x[0]].who+'</div><ul>'+P[x[0]].f.map(f=>'<li>'+f+'</li>').join('')+'</ul></div>').join('')}
-function photoOK(){return PKG==='luxury'||PKG==='custom'} function rsvpOK(){return PKG==='custom'} function pickPkg(k){PKG=k;localStorage.setItem('wi-pkg',k);/* package bodlale design bodlay na, sudhu feature open/bondho hoy */renderAll();if(k==='custom')window.open('https://wa.me/8801918151918?text='+encodeURIComponent(LANG==='bn'?'আমি কাস্টম স্পেশাল নিমন্ত্রণ চাই। বিশেষ মানুষ বা অনুষ্ঠানের জন্য যেভাবে চাই বানিয়ে দিতে হবে।':'I want a Custom Special invitation, made exactly how I want for a special person/occasion.'),'_blank')}
+function photoOK(){return PKG==='luxury'||PKG==='custom'} function rsvpOK(){return PKG==='custom'} function pickPkg(k){PKG=k;localStorage.setItem('wi-pkg',k);/* package bodlale design bodlay na, sudhu feature open/bondho hoy */renderAll();if(k==='basic')stopMusic();else if(OPEN)autoMusic();syncMusicBtn();if(k==='custom')window.open('https://wa.me/8801918151918?text='+encodeURIComponent(LANG==='bn'?'আমি কাস্টম স্পেশাল নিমন্ত্রণ চাই। বিশেষ মানুষ বা অনুষ্ঠানের জন্য যেভাবে চাই বানিয়ে দিতে হবে।':'I want a Custom Special invitation, made exactly how I want for a special person/occasion.'),'_blank')}
 function themeLayer(theme){if(theme==='reception')return '<div class="theme-layer"><div class="spot" style="left:8%"></div><div class="spot" style="right:8%;animation-delay:.7s"></div></div>';
 if(theme==='baby')return '<div class="theme-layer"><div class="cloud" style="left:-30px;top:12%"></div><div class="cloud" style="right:-40px;top:62%;animation-delay:1.4s"></div></div>';
 if(theme==='corporate')return '<div class="theme-layer"><div class="geo" style="width:70px;height:70px;left:8%;top:10%"></div><div class="geo" style="width:44px;height:44px;right:10%;bottom:14%;animation-direction:reverse"></div></div>';
@@ -892,7 +895,7 @@ const ph=Array.isArray(S.photos)?S.photos:(S.photos=S.photo?[S.photo]:[]);const 
 const lockNote=UNLOCKED?'':'<div class="edit-locked-note">'+(LANG==='bn'?'🔒 এটা ডেমো কার্ড — নাম/তারিখ পরিষ্কার দেখা যাচ্ছে। নিজের নাম, তারিখ, ভেন্যু বসানো পেমেন্টের পর খুলবে।':'🔒 This is a demo card — names/date are clear to see. Editing your own names, date and venue opens after payment.')+'</div>';
 $('form').innerHTML=lockNote+photoBox+(UNLOCKED&&rsvpOK()&&CARD_SECRET?'<div class="photobox"><label>'+(LANG==='bn'?'আরএসভিপি অতিথির তালিকা':'RSVP guest list')+'</label><p id="rsvp-list">'+(LANG==='bn'?'লোড হচ্ছে…':'Loading…')+'</p><button type="button" onclick="loadRsvps()">'+(LANG==='bn'?'আবার লোড করুন':'Reload')+'</button></div>':'')+fields.map(f=>'<label>'+f[1]+'</label><input '+(UNLOCKED?'':'disabled ')+'type="'+f[2]+'" value="'+esc(S[f[0]])+'" oninput="S.'+f[0]+'=this.value;renderBook()">').join('');
 renderCards();renderBook()}
-function setCat(v){$('cat').value=v;if(v!==''){const f=DESIGNS.findIndex((d,i)=>d.cat==v&&designOK(i));if(f>=0){SEL=f;OPEN=false;UNROLLED=false}}renderAll()}
+function setCat(v){stopMusic();$('cat').value=v;if(v!==''){const f=DESIGNS.findIndex((d,i)=>d.cat==v&&designOK(i));if(f>=0){SEL=f;OPEN=false;UNROLLED=false}}renderAll()}
 function renderCards(){const t=T[LANG],q=($('q').value||'').toLowerCase(),c=$('cat').value;
 const list=DESIGNS.map((d,i)=>({d,i})).filter(x=>(c===''||x.d.cat==c)&&(x.d.name.toLowerCase().includes(q)||designName(x.d,x.i).toLowerCase().includes(q)));
 $('count').textContent=bnNum(list.length)+' '+t.designs;
@@ -917,11 +920,12 @@ sc.innerHTML='<div class="book pkg-'+PKG+' theme-'+d.theme+(OPEN?' open':'')+'" 
 (photoOK()&&Array.isArray(S.photos)&&S.photos.length?'<section class="sec"><div class="kicker">'+(LANG==='bn'?'স্মৃতি':'Memories')+'</div><h3 class="script" style="font-size:44px">'+(LANG==='bn'?'আমাদের মুহূর্ত':'Our Moments')+'</h3><div class="memory-gallery">'+S.photos.slice(0,5).map(x=>'<img src="'+x+'" alt="">').join('')+'</div></section>':'')+
 '<div class="footer"><div class="script">'+t.footer+'</div><div class="rule"></div><a class="brandline" href="https://dawatdao.github.io/" target="_blank" rel="noopener" aria-label="DawatDao — '+(LANG==='bn'?'নিজের কার্ড বানান':'Create your own card')+'"><svg class="bmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M4 8l8 6 8-6"/></svg><span class="bname">DawatDao</span><span class="bsep"></span><span class="bcta">'+(LANG==='bn'?'নিজের কার্ড বানান':'Create yours')+' →</span></a></div>'+
 '</div>'+
+'<button class="closebtn" type="button" onclick="closeCard()">✕ '+(LANG==='bn'?'কার্ড বন্ধ করুন':'Close card')+'</button>'+
 '<div class="cover" id="cover"><div class="cover-in"><div class="label">'+CATS[LANG][d.cat]+'</div><div class="motif">'+MOTIFS[d.theme]+'</div>'+floral+(photoOK()&&S.photos&&S.photos[0]?'<img class="cover-photo" src="'+S.photos[0]+'" alt="">':'')+'<h2>'+esc(S.groom)+'</h2>'+(occHasSecond()&&S.bride?'<div class="amp">'+esc(occJoin().trim())+'</div><h2>'+esc(S.bride)+'</h2>':'')+'<div class="cdate">'+fmtDate(S.date,{day:'numeric',month:'long',year:'numeric'})+'</div><button class="seal" id="seal" aria-label="'+t.tap+'">'+initials()+'</button><div class="tap">'+t.tap+'</div><div class="coverbrand">✦ <b>DawatDao</b> · dawatdao.github.io</div></div></div>'+
 '<div class="openfx" aria-hidden="true"><i></i><i></i><b></b></div>'+(UNLOCKED?'':'<div class="preview-veil"></div><div class="wm">'+(LANG==='bn'?'প্রিভিউ':'PREVIEW')+'</div><div class="wm-big">'+Array(7).fill(LANG==='bn'?'প্রিভিউ':'PREVIEW').join('\n')+'</div>')+'</div>';
-$('seal').addEventListener('click',e=>{e.stopPropagation();if(!OPEN){OPEN=true;$('book').classList.add('open');burstTheme();setTimeout(sparkleNames,650)}});
-$('cover').addEventListener('click',()=>{if(!OPEN){OPEN=true;$('book').classList.add('open');burstTheme();setTimeout(sparkleNames,650)}});
-initTassel();initFlow();tick();startAmbient(d.theme);document.querySelectorAll('.rsvp-btn').forEach(b=>b.addEventListener('click',()=>burstTheme()))}
+$('seal').addEventListener('click',e=>{e.stopPropagation();if(!OPEN){OPEN=true;$('book').classList.add('open');autoMusic();burstTheme();setTimeout(sparkleNames,650)}});
+$('cover').addEventListener('click',()=>{if(!OPEN){OPEN=true;$('book').classList.add('open');autoMusic();burstTheme();setTimeout(sparkleNames,650)}});
+initTassel();initFlow();tick();startAmbient(d.theme);syncMusicBtn();document.querySelectorAll('.rsvp-btn').forEach(b=>b.addEventListener('click',()=>burstTheme()))}
 
 
 
@@ -1066,19 +1070,23 @@ aqiqah:{bn:'আকিকার শান্ত সুর',en:'Calm Aqiqah melody
 corporate:{bn:'কর্পোরেট হালকা ব্যাকগ্রাউন্ড',en:'Light corporate background',wave:'sine',tempo:900,notes:[220,261.63,329.63,261.63,246.94,220],bass:110},
 house:{bn:'গৃহপ্রবেশের উষ্ণ সুর',en:'Warm housewarming melody',wave:'triangle',tempo:800,notes:[261.63,392,440,523.25,440,392,261.63],bass:130.81}};
 function musicTheme(){return MUSIC_THEMES[DESIGNS[SEL].theme]||MUSIC_THEMES.wedding}
-function stopMusic(){if(MUSIC){clearTimeout(MUSIC.t);try{MUSIC.ctx.close()}catch(e){}MUSIC=null}}
-function toggleMusic(btn){try{
- if(MUSIC){stopMusic();if(btn)btn.textContent='♪ '+(LANG==='bn'?'মিউজিক চালু করুন':'Play music');return}
+function syncMusicBtn(){const b=document.querySelector('.musicbtn');if(!b)return;b.textContent=MUSIC?'♪ '+(LANG==='bn'?'বন্ধ করুন — '+musicTheme().bn:'Stop — '+musicTheme().en):'♪ '+(LANG==='bn'?'মিউজিক চালু করুন':'Play music')}
+function stopMusic(){if(MUSIC){clearTimeout(MUSIC.t);try{MUSIC.ctx.close()}catch(e){}MUSIC=null}syncMusicBtn()}
+function startMusic(){if(PKG==='basic'||MUSIC)return;try{
  const th=musicTheme(),ctx=new (window.AudioContext||window.webkitAudioContext)(),g=ctx.createGain();
+ if(ctx.resume)ctx.resume();
  g.gain.value=.04;g.connect(ctx.destination);let i=0;
  const tone=(freq,vol,dur)=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=th.wave;o.frequency.value=freq;
   og.gain.setValueAtTime(0,ctx.currentTime);og.gain.linearRampToValueAtTime(vol,ctx.currentTime+.12);
   og.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);o.connect(og);og.connect(g);o.start();o.stop(ctx.currentTime+dur+.1)};
  const play=()=>{if(!MUSIC)return;tone(th.notes[i%th.notes.length],1,Math.max(1.2,th.tempo/520));
   if(i%4===0)tone(th.bass,.55,2.2);i++;MUSIC.t=setTimeout(play,th.tempo)};
- MUSIC={ctx,t:null,theme:DESIGNS[SEL].theme};play();
- if(btn)btn.textContent='♪ '+(LANG==='bn'?'বন্ধ করুন — ':'Stop — ')+(LANG==='bn'?th.bn:th.en);
+ MUSIC={ctx,t:null,theme:DESIGNS[SEL].theme};play();syncMusicBtn();
 }catch(e){}}
+/* ASH rule 2026-12-22: Basic baade card open hole music auto on, close hole auto off */
+function autoMusic(){if(PKG!=='basic')startMusic()}
+function toggleMusic(btn){if(MUSIC){stopMusic();return}startMusic()}
+function closeCard(){OPEN=false;stopMusic();const b=$('book');if(b)b.classList.remove('open')}
 async function submitRsvp(ev){ev.preventDefault();const msg=$('rsvp-msg');
  if(!CARD_ID){msg.textContent=LANG==='bn'?'এটা ডেমো — পেমেন্ট করা অতিথির লিংকে আরএসভিপি জমা হবে।':'This is a demo — RSVP submits on the paid guest link.';return false}
  try{const r=await fetch(API+'/api/card/'+CARD_ID+'/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('rsvp-name').value.trim(),phone:$('rsvp-phone').value.trim(),attending:$('rsvp-att').value==='1',guests:+$('rsvp-count').value})});

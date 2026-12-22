@@ -302,6 +302,7 @@ input,select,textarea{font-size:16px!important;min-height:48px}button,a.btn{min-
 .photobox label{letter-spacing:0!important;font-size:17px;font-weight:800;color:#760214}
 .photobox p{margin:6px 0 12px;color:#5A4250;font-size:14px}
 .photobox input[type=file]{width:100%;padding:12px;background:#fff;border:1px solid #76021440;border-radius:10px}
+.photobox input[type=url]{width:100%;padding:12px;background:#fff;border:1px solid #76021440;border-radius:10px;font-size:15px;box-sizing:border-box}
 .photobox img{width:120px;height:120px;object-fit:cover;border-radius:50%;border:4px solid #b08a45;margin:12px auto 4px;display:block}
 .photobox button{margin-top:8px;border:1px solid #760214;background:#fff;color:#760214;border-radius:999px;padding:10px 18px;font-weight:800}
 .couple-photo{width:150px;height:150px;object-fit:cover;border-radius:50%;border:5px solid var(--gold);box-shadow:0 14px 30px #5c1f2e33;margin:18px auto 4px;display:block}
@@ -758,13 +759,13 @@ DESIGNS.forEach((d,i)=>{d.theme=THEMES[d.cat]}) /* sob design sob package; featu
 const PKGS={
 en:{how:'How to buy: choose a package, copy the bKash personal number below and Send Money, then submit the TrxID in the order form below. We verify and this page auto-unlocks. Preview is free with watermark; paid unlock removes watermark and opens edit + share + download.',
 basic:{n:'Basic',who:'For one simple event',f:['1 occasion / 1 event card','All 100 designs — every design, every package','Simple animation (no full 3D theme)','Countdown, venue map, WhatsApp RSVP','Share link + download after payment','No watermark after payment']},
-premium:{n:'Premium',who:'Best for a full wedding',f:['Up to 3 events: Holud + Nikah + Reception','All 100 designs — every design, every package','Full occasion theme 3D animation + music auto-plays when the card opens','Countdown, venue map, WhatsApp RSVP','Share link + download, no watermark after payment']},
+premium:{n:'Premium',who:'Best for a full wedding',f:['Up to 3 events: Holud + Nikah + Reception','All 100 designs — every design, every package','Full occasion theme 3D animation + soft long violin music auto-plays when the card opens','Add your own song link (MP3 or YouTube) — or keep our violin','Countdown, venue map, WhatsApp RSVP','Share link + download, no watermark after payment']},
 luxury:{n:'Luxury',who:'For a custom premium feel',f:['Everything in Premium','All 100 designs + every occasion layout','Custom colour / monogram tweak by WhatsApp help','Up to 5 memory photos in the card gallery','Priority support and setup help','Share link + download, no watermark after payment']},
 custom:{n:'Custom Special',who:'Special person / occasion, exactly how you want',f:['Tell us on WhatsApp what you imagine','We design it specially for that person','Any occasion, theme, colours, story','Up to 5 memory photos, styled your way','RSVP guest list + attending count (Custom only)','Price from ৳999, quote on WhatsApp','Share + download, no watermark']},
 need:'This design needs the ',upgrade:' package. Choose it above, or pick a Basic design.'},
 bn:{how:'কীভাবে কিনবেন: প্যাকেজ বেছে নিচের বিকাশ পার্সোনাল নম্বরে টাকা পাঠান, তারপর নিচের অর্ডার ফর্মে লেনদেন আইডি জমা দিন। যাচাই হলেই এই পেজ নিজে নিজে খুলে যাবে। প্রিভিউ ফ্রি, ওয়াটারমার্কসহ; পেমেন্টের পর সম্পাদনা, শেয়ার ও ডাউনলোড খুলবে, ওয়াটারমার্ক উঠবে।',
 basic:{n:'বেসিক',who:'একটি সাধারণ অনুষ্ঠানের জন্য',f:['১টি অনুষ্ঠান / ১টি অনুষ্ঠানের কার্ড','সব ১০০টি ডিজাইন — প্রতিটি ডিজাইন, প্রতিটি প্যাকেজে','সাধারণ অ্যানিমেশন (পূর্ণ ত্রিমাত্রিক থিম নেই)','কাউন্টডাউন, ভেন্যুর ম্যাপ, হোয়াটসঅ্যাপে আরএসভিপি','পেমেন্টের পর শেয়ার লিংক ও ডাউনলোড','পেমেন্টের পর ওয়াটারমার্ক থাকবে না']},
-premium:{n:'প্রিমিয়াম',who:'পুরো বিয়ের জন্য সেরা',f:['সর্বোচ্চ ৩টি অনুষ্ঠান: হলুদ, নিকাহ ও বৌভাত','সব ১০০টি ডিজাইন','অনুষ্ঠান অনুযায়ী পূর্ণ থিমের ত্রিমাত্রিক অ্যানিমেশন ও কার্ড খুললেই নিজে নিজে হালকা গান','কাউন্টডাউন, ভেন্যুর ম্যাপ, হোয়াটসঅ্যাপে আরএসভিপি','পেমেন্টের পর শেয়ার ও ডাউনলোড, ওয়াটারমার্ক নেই']},
+premium:{n:'প্রিমিয়াম',who:'পুরো বিয়ের জন্য সেরা',f:['সর্বোচ্চ ৩টি অনুষ্ঠান: হলুদ, নিকাহ ও বৌভাত','সব ১০০টি ডিজাইন','অনুষ্ঠান অনুযায়ী পূর্ণ থিমের ত্রিমাত্রিক অ্যানিমেশন ও কার্ড খুললেই নিজে নিজে নরম লম্বা ভায়োলিনের সুর','নিজের গানের লিংক যোগ করুন (এমপিথ্রি বা ইউটিউব) — অথবা আমাদের ভায়োলিনই থাকুক','কাউন্টডাউন, ভেন্যুর ম্যাপ, হোয়াটসঅ্যাপে আরএসভিপি','পেমেন্টের পর শেয়ার ও ডাউনলোড, ওয়াটারমার্ক নেই']},
 luxury:{n:'লাক্সারি',who:'কাস্টম প্রিমিয়াম অনুভূতির জন্য',f:['প্রিমিয়ামের সবকিছু','সব ১০০ ডিজাইন ও সব অনুষ্ঠানের সাজ','হোয়াটসঅ্যাপ সাহায্যে নিজের রঙ ও মনোগ্রাম বদল','কার্ডে সর্বোচ্চ ৫টি স্মৃতির ছবির গ্যালারি','অগ্রাধিকার সহায়তা ও সেটআপ সাহায্য','পেমেন্টের পর শেয়ার ও ডাউনলোড, ওয়াটারমার্ক নেই']},
 custom:{n:'কাস্টম স্পেশাল',who:'বিশেষ মানুষ বা অনুষ্ঠান, ঠিক যেভাবে চান',f:['হোয়াটসঅ্যাপে বলুন কী কল্পনা করছেন','সেই মানুষের জন্য বিশেষভাবে বানিয়ে দেব','যেকোনো অনুষ্ঠান, থিম, রং ও গল্প','সর্বোচ্চ ৫টি স্মৃতির ছবি, নিজের মতো সাজানো','আরএসভিপি অতিথির তালিকা ও আসার সংখ্যা (শুধু কাস্টমে)','দাম ৳৯৯৯ থেকে, হোয়াটসঅ্যাপে দাম জানুন','শেয়ার ও ডাউনলোড, ওয়াটারমার্ক নেই']},
 need:'এই ডিজাইনের জন্য ',upgrade:' প্যাকেজ লাগবে। উপরে সেটা বেছে নিন, অথবা বেসিক ডিজাইন নিন।'}};
@@ -892,8 +893,10 @@ for(let i=0;i<_evN;i++){fields.push([_evK[i],EVENTS[LANG][occCat()][i]+(LANG==='
 fields.push([_evD[i],EVENTS[LANG][occCat()][i]+(occCat()===14?(LANG==='bn'?' — বিস্তারিত':' — details'):(LANG==='bn'?' — পোশাকের রঙ':' — dress code')),'text'])}
 fields.push(['rsvp',LANG==='bn'?'আরএসভিপি হোয়াটসঅ্যাপ নম্বর (আপনার)':'RSVP WhatsApp number (yours)','text']);
 const ph=Array.isArray(S.photos)?S.photos:(S.photos=S.photo?[S.photo]:[]);const photoBox=(UNLOCKED&&photoOK())?'<div class="photobox"><label>'+(LANG==='bn'?'স্মৃতির ছবি যোগ করুন (সর্বোচ্চ ৫টি)':'Add memory photos (up to 5)')+'</label><p>'+(LANG==='bn'?'অনুষ্ঠানের পর পছন্দের ৫টি ছবি কার্ডের স্মৃতির গ্যালারিতে রাখুন। ('+bnNum(ph.length)+'/৫)':'After the event, keep up to 5 favourite photos in the card memory gallery. ('+ph.length+'/5)')+'</p><input type="file" accept="image/*" multiple '+(ph.length>=5?'disabled ':'')+'onchange="addPhotos(this)"><div class="photo-thumbs">'+ph.map((x,i)=>'<figure><img src="'+x+'" alt=""><button type="button" aria-label="Remove" onclick="removePhoto('+i+')">×</button></figure>').join('')+'</div></div>':'<div class="photobox locked"><label>'+(LANG==='bn'?'🔒 স্মৃতির ছবি — শুধু লাক্সারি / কাস্টম':'🔒 Memory photos — Luxury / Custom only')+'</label><p>'+(LANG==='bn'?'বেসিক ও প্রিমিয়াম প্যাকেজে ছবি যোগ করার অপশন খুলবে না। লাক্সারি বা কাস্টম নিলে সর্বোচ্চ ৫টি ছবি রাখা যাবে।':'Photo upload does not open on Basic or Premium. Choose Luxury or Custom to add up to 5 photos.')+'</p></div>';
+const songBox=PKG==='basic'?'<div class="photobox locked"><label>'+(LANG==='bn'?'🔒 নিজের গান — প্রিমিয়াম থেকে':'🔒 Your own song — Premium and above')+'</label><p>'+(LANG==='bn'?'বেসিক প্যাকেজে গান নেই। প্রিমিয়াম, লাক্সারি বা কাস্টম নিলে কার্ড খুললেই নরম লম্বা ভায়োলিন বাজবে, চাইলে নিজের পছন্দের গানের লিংকও যোগ করতে পারবেন।':'Basic has no music. Premium, Luxury or Custom plays a soft long violin when the card opens, and you can add your own song link.')+'</p></div>'
+:'<div class="photobox"><label>'+(LANG==='bn'?'🎵 নিজের গান যোগ করুন (ঐচ্ছিক)':'🎵 Add your own song (optional)')+'</label><p>'+(LANG==='bn'?'পছন্দের গানের লিংক বসান — সরাসরি এমপিথ্রি লিংক বা ইউটিউব লিংক। খালি রাখলে আমাদের নরম লম্বা ভায়োলিনের সুর বাজবে। কার্ড খুললেই গান নিজে নিজে শুরু হবে, বন্ধ করলেই থামবে।':'Paste your favourite song link — a direct MP3 link or a YouTube link. Leave it empty and our soft long violin plays instead. Music starts when the card opens and stops when it closes.')+'</p><input type="url" inputmode="url" placeholder="https://..." value="'+esc(S.song||'')+'" onchange="setSong(this.value)"><p style="font-size:12px">'+(LANG==='bn'?'যে গানের লিংক দেবেন, সেটা ব্যবহারের দায়িত্ব আপনার।':'You are responsible for the song link you add.')+'</p></div>';
 const lockNote=UNLOCKED?'':'<div class="edit-locked-note">'+(LANG==='bn'?'🔒 এটা ডেমো কার্ড — নাম/তারিখ পরিষ্কার দেখা যাচ্ছে। নিজের নাম, তারিখ, ভেন্যু বসানো পেমেন্টের পর খুলবে।':'🔒 This is a demo card — names/date are clear to see. Editing your own names, date and venue opens after payment.')+'</div>';
-$('form').innerHTML=lockNote+photoBox+(UNLOCKED&&rsvpOK()&&CARD_SECRET?'<div class="photobox"><label>'+(LANG==='bn'?'আরএসভিপি অতিথির তালিকা':'RSVP guest list')+'</label><p id="rsvp-list">'+(LANG==='bn'?'লোড হচ্ছে…':'Loading…')+'</p><button type="button" onclick="loadRsvps()">'+(LANG==='bn'?'আবার লোড করুন':'Reload')+'</button></div>':'')+fields.map(f=>'<label>'+f[1]+'</label><input '+(UNLOCKED?'':'disabled ')+'type="'+f[2]+'" value="'+esc(S[f[0]])+'" oninput="S.'+f[0]+'=this.value;renderBook()">').join('');
+$('form').innerHTML=lockNote+photoBox+songBox+(UNLOCKED&&rsvpOK()&&CARD_SECRET?'<div class="photobox"><label>'+(LANG==='bn'?'আরএসভিপি অতিথির তালিকা':'RSVP guest list')+'</label><p id="rsvp-list">'+(LANG==='bn'?'লোড হচ্ছে…':'Loading…')+'</p><button type="button" onclick="loadRsvps()">'+(LANG==='bn'?'আবার লোড করুন':'Reload')+'</button></div>':'')+fields.map(f=>'<label>'+f[1]+'</label><input '+(UNLOCKED?'':'disabled ')+'type="'+f[2]+'" value="'+esc(S[f[0]])+'" oninput="S.'+f[0]+'=this.value;renderBook()">').join('');
 renderCards();renderBook()}
 function setCat(v){stopMusic();$('cat').value=v;if(v!==''){const f=DESIGNS.findIndex((d,i)=>d.cat==v&&designOK(i));if(f>=0){SEL=f;OPEN=false;UNROLLED=false}}renderAll()}
 function renderCards(){const t=T[LANG],q=($('q').value||'').toLowerCase(),c=$('cat').value;
@@ -1037,13 +1040,13 @@ function renderTrust(){const el=$('trust');if(!el)return;const bn=LANG==='bn';
  const faq=bn?[
    ['কীভাবে কাজ করে?','ডিজাইন পছন্দ করুন, প্যাকেজ বেছে নিন, বিকাশে টাকা পাঠিয়ে লেনদেন আইডি জমা দিন। যাচাই হলেই নিজের নাম ও তারিখ বসানো, শেয়ার ও ডাউনলোড খুলে যাবে।'],
    ['পেমেন্ট যাচাই হতে কতক্ষণ লাগে?','সাধারণত ২–৫ মিনিট। রাতে বা ব্যস্ত সময়ে একটু বেশি লাগতে পারে। পেজ খোলা রাখুন, নিজে নিজে খুলে যাবে।'],
-   ['কোন প্যাকেজ নেব?','বেসিক ৳৯৯: সব ১০০টি ডিজাইন, ১টি অনুষ্ঠান, সাধারণ অ্যানিমেশন। প্রিমিয়াম ৳২৯৯: সব ১০০টি ডিজাইন, ৩টি অনুষ্ঠান, পূর্ণ ত্রিমাত্রিক ও থিমের গান। প্রতিটি ডিজাইন প্রতিটি প্যাকেজে চলবে — শুধু সুবিধা বদলাবে। লাক্সারি ৳৪৯৯: প্রিমিয়ামের সব, সোনালি ফ্রেম ও সিল, ৫টি স্মৃতির ছবি। কাস্টম ৳৯৯৯+: আলাদা ডিজাইন, আরএসভিপি অতিথির তালিকা শুধু কাস্টমে।'],
+   ['কোন প্যাকেজ নেব?','বেসিক ৳৯৯: সব ১০০টি ডিজাইন, ১টি অনুষ্ঠান, সাধারণ অ্যানিমেশন। প্রিমিয়াম ৳২৯৯: সব ১০০টি ডিজাইন, ৩টি অনুষ্ঠান, পূর্ণ ত্রিমাত্রিক, নরম লম্বা ভায়োলিনের সুর ও নিজের গানের লিংক। প্রতিটি ডিজাইন প্রতিটি প্যাকেজে চলবে — শুধু সুবিধা বদলাবে। লাক্সারি ৳৪৯৯: প্রিমিয়ামের সব, সোনালি ফ্রেম ও সিল, ৫টি স্মৃতির ছবি। কাস্টম ৳৯৯৯+: আলাদা ডিজাইন, আরএসভিপি অতিথির তালিকা শুধু কাস্টমে।'],
    ['ভুল লেনদেন আইডি দিলে কী হবে?','চিন্তা নেই। সঠিক লেনদেন আইডি দিয়ে আবার জমা দিন, অথবা হোয়াটসঅ্যাপে জানান। একই লেনদেন আইডি দুইবার ব্যবহার করা যাবে না।'],
    ['অতিথিরা কীভাবে কার্ড দেখবেন?','অতিথির লিংক পাঠিয়ে দিন। অতিথি ফোনে লিংক খুললেই কার্ড দেখবেন, অ্যাপ লাগবে না, সম্পাদনা করতে পারবেন না।'],
    ['ছবি যোগ করা যাবে?','লাক্সারি ও কাস্টম প্যাকেজে অনুষ্ঠানের পর ৫টি পর্যন্ত স্মৃতির ছবি যোগ করা যাবে। বেসিক ও প্রিমিয়ামে ছবির অপশন নেই।']]
   :[['How does it work?','Pick a design, choose a package, Send Money by bKash and submit the TrxID. After verification your names/date editing, share and download open.'],
   ['How long does payment verification take?','Usually 2–5 minutes. It may take a little longer at night or busy times. Keep the page open, it unlocks automatically.'],
-  ['Which package should I choose?','Basic ৳99: all 100 designs, 1 event, simple animation. Premium ৳299: all 100 designs, 3 events, full 3D and theme music. Every design works with every package — only the features change. Luxury ৳499: everything in Premium + gold frame/seal + 5 memory photos. Custom ৳999+: separate design, RSVP guest list is Custom-only.'],
+  ['Which package should I choose?','Basic ৳99: all 100 designs, 1 event, simple animation. Premium ৳299: all 100 designs, 3 events, full 3D, soft long violin music and your own song link. Every design works with every package — only the features change. Luxury ৳499: everything in Premium + gold frame/seal + 5 memory photos. Custom ৳999+: separate design, RSVP guest list is Custom-only.'],
   ['What if I enter a wrong TrxID?','No worry. Submit again with the correct TrxID, or message us on WhatsApp. The same TrxID cannot be used twice.'],
   ['How do guests see the card?','Send them the guest link. Guests open it on their phone, no app needed, and they cannot edit it.'],
   ['Can I add photos?','Luxury and Custom packages can add up to 5 memory photos after the event. Basic/Premium have no photo option.']];
@@ -1051,37 +1054,79 @@ function renderTrust(){const el=$('trust');if(!el)return;const bn=LANG==='bn';
  +'<div class="tgrid">'+cards.map(c=>'<div class="tcard"><b>'+c[0]+'</b><p>'+c[1]+'</p></div>').join('')+'</div>'
  +'<div class="faq"><h2>'+(bn?'সাধারণ জিজ্ঞাসা':'FAQ')+'</h2>'+faq.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('')+'</div>'}
 let MUSIC=null;
-/* Occasion theme music: generated original tones, copyright-free. Per theme scale/tempo/wave. */
-const MUSIC_THEMES={
-wedding:{bn:'বিয়ের সানাই-ভাবের সুর',en:'Wedding shehnai-style melody',wave:'triangle',tempo:780,notes:[392,440,523.25,587.33,523.25,440,392,329.63],bass:196},
-nikah:{bn:'নিকাহর শান্ত সুর',en:'Calm Nikah melody',wave:'sine',tempo:980,notes:[293.66,349.23,440,523.25,440,349.23,293.66],bass:146.83},
-holud:{bn:'হলুদের উৎসবের সুর',en:'Festive Holud tune',wave:'triangle',tempo:520,notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33],bass:261.63},
-reception:{bn:'বৌভাতের মার্জিত পিয়ানো-ভাব',en:'Elegant reception piano-style',wave:'sine',tempo:860,notes:[261.63,329.63,392,523.25,493.88,392,329.63],bass:130.81},
-hindu:{bn:'হিন্দু বিয়ের ঘণ্টা-সুর',en:'Hindu wedding bell melody',wave:'triangle',tempo:900,notes:[329.63,392,493.88,659.25,493.88,392,329.63],bass:164.81},
-christian:{bn:'খ্রিস্টান বিয়ের অর্গান-ভাব',en:'Christian wedding organ-style',wave:'sine',tempo:1050,notes:[261.63,329.63,392,523.25,392,329.63,261.63],bass:130.81},
-buddhist:{bn:'বৌদ্ধ বিয়ের ধ্যানের সুর',en:'Buddhist meditation tones',wave:'sine',tempo:1250,notes:[220,261.63,329.63,392,329.63,261.63],bass:110},
-eid:{bn:'ঈদের আনন্দের সুর',en:'Joyful Eid melody',wave:'triangle',tempo:700,notes:[349.23,440,523.25,587.33,523.25,440,392,349.23],bass:174.61},
-puja:{bn:'পূজার ঘণ্টা ও শান্ত সুর',en:'Puja bell and calm melody',wave:'triangle',tempo:950,notes:[392,493.88,587.33,783.99,587.33,493.88,392],bass:196},
-christmas:{bn:'বড়দিনের ঘণ্টার সুর',en:'Christmas bell melody',wave:'sine',tempo:640,notes:[659.25,783.99,1046.5,783.99,880,659.25,587.33,659.25],bass:329.63},
-birthday:{bn:'জন্মদিনের মজার সুর',en:'Cheerful birthday tune',wave:'square',tempo:460,notes:[523.25,659.25,783.99,659.25,880,783.99,659.25,523.25],bass:261.63},
-anniversary:{bn:'বিবাহবার্ষিকীর রোমান্টিক সুর',en:'Romantic anniversary melody',wave:'sine',tempo:1000,notes:[329.63,392,493.88,587.33,493.88,392,349.23,329.63],bass:164.81},
-baby:{bn:'বেবি শাওয়ারের মিউজিক-বক্স সুর',en:'Baby shower music-box',wave:'sine',tempo:820,notes:[1046.5,1318.5,1568,1318.5,1174.7,1046.5],bass:523.25},
-aqiqah:{bn:'আকিকার শান্ত সুর',en:'Calm Aqiqah melody',wave:'sine',tempo:1020,notes:[293.66,392,440,523.25,440,392,293.66],bass:146.83},
-corporate:{bn:'কর্পোরেট হালকা ব্যাকগ্রাউন্ড',en:'Light corporate background',wave:'sine',tempo:900,notes:[220,261.63,329.63,261.63,246.94,220],bass:110},
-house:{bn:'গৃহপ্রবেশের উষ্ণ সুর',en:'Warm housewarming melody',wave:'triangle',tempo:800,notes:[261.63,392,440,523.25,440,392,261.63],bass:130.81}};
-function musicTheme(){return MUSIC_THEMES[DESIGNS[SEL].theme]||MUSIC_THEMES.wedding}
-function syncMusicBtn(){const b=document.querySelector('.musicbtn');if(!b)return;b.textContent=MUSIC?'♪ '+(LANG==='bn'?'বন্ধ করুন — '+musicTheme().bn:'Stop — '+musicTheme().en):'♪ '+(LANG==='bn'?'মিউজিক চালু করুন':'Play music')}
-function stopMusic(){if(MUSIC){clearTimeout(MUSIC.t);try{MUSIC.ctx.close()}catch(e){}MUSIC=null}syncMusicBtn()}
-function startMusic(){if(PKG==='basic'||MUSIC)return;try{
- const th=musicTheme(),ctx=new (window.AudioContext||window.webkitAudioContext)(),g=ctx.createGain();
+/* ASH 2026-12-22: card music = soft long violin, ektai boro sur (~2 min, ghono repeat na).
+   Original generated composition, copyright-free. Basic e music nai.
+   Premium/Luxury/Custom: nijer song link (MP3/YouTube) add kora jay, khali thakle violin.
+   Card open = auto on, close = auto off. */
+const MUSIC_TINT={
+wedding:{root:293.66,minor:0,beat:1.05,bn:'বিয়ের নরম ভায়োলিন',en:'Soft wedding violin'},
+nikah:{root:261.63,minor:1,beat:1.15,bn:'নিকাহর শান্ত ভায়োলিন',en:'Calm Nikah violin'},
+holud:{root:329.63,minor:0,beat:.92,bn:'হলুদের আনন্দের ভায়োলিন',en:'Joyful Holud violin'},
+reception:{root:277.18,minor:0,beat:1.08,bn:'বৌভাতের মার্জিত ভায়োলিন',en:'Elegant reception violin'},
+hindu:{root:311.13,minor:0,beat:1.1,bn:'হিন্দু বিয়ের নরম ভায়োলিন',en:'Soft Hindu wedding violin'},
+christian:{root:261.63,minor:0,beat:1.12,bn:'খ্রিস্টান বিয়ের শান্ত ভায়োলিন',en:'Calm Christian wedding violin'},
+buddhist:{root:246.94,minor:1,beat:1.2,bn:'বৌদ্ধ বিয়ের ধ্যানের ভায়োলিন',en:'Meditative Buddhist violin'},
+eid:{root:293.66,minor:0,beat:1,bn:'ঈদের আনন্দের ভায়োলিন',en:'Joyful Eid violin'},
+puja:{root:311.13,minor:0,beat:1.12,bn:'পূজার শান্ত ভায়োলিন',en:'Calm Puja violin'},
+christmas:{root:329.63,minor:0,beat:.98,bn:'বড়দিনের নরম ভায়োলিন',en:'Soft Christmas violin'},
+birthday:{root:349.23,minor:0,beat:.85,bn:'জন্মদিনের মিষ্টি ভায়োলিন',en:'Sweet birthday violin'},
+anniversary:{root:277.18,minor:1,beat:1.12,bn:'বিবাহবার্ষিকীর রোমান্টিক ভায়োলিন',en:'Romantic anniversary violin'},
+baby:{root:349.23,minor:0,beat:1,bn:'বেবি শাওয়ারের নরম ভায়োলিন',en:'Soft baby shower violin'},
+aqiqah:{root:261.63,minor:1,beat:1.15,bn:'আকিকার শান্ত ভায়োলিন',en:'Calm Aqiqah violin'},
+corporate:{root:246.94,minor:0,beat:1.05,bn:'কর্পোরেট হালকা ভায়োলিন',en:'Light corporate violin'},
+house:{root:293.66,minor:0,beat:1.05,bn:'গৃহপ্রবেশের উষ্ণ ভায়োলিন',en:'Warm housewarming violin'}};
+/* 16 bar, 128 beat — ekbar bajte ~2 minute, tarpor repeat */
+const VIOLIN_LINE=[[5,2],[8,2],[7,1],[5,1],[6,2],[5,3],[3,1],[4,2],[5,2],[6,2],[8,2],[10,2],[8,2],[7,3],[5,1],[6,2],[5,2],[8,2],[10,2],[12,3],[10,1],[8,3],[6,1],[7,2],[8,2],[6,2],[5,2],[4,2],[3,2],[5,4],[3,2],[2,2],[5,2],[6,2],[8,2],[10,2],[12,3],[10,1],[8,2],[7,2],[8,2],[7,2],[6,2],[5,2],[6,3],[4,1],[5,2],[3,2],[4,2],[5,2],[6,2],[8,2],[7,3],[6,1],[5,2],[4,2],[3,2],[4,2],[5,2],[6,2],[8,2],[5,2],[1,4]];
+const VIOLIN_CHORDS=[[1,0],[6,1],[4,0],[5,0],[1,0],[6,1],[2,1],[5,0],[4,0],[1,0],[6,1],[4,0],[2,1],[5,0],[1,0],[5,0]];
+function musicTheme(){return MUSIC_TINT[DESIGNS[SEL].theme]||MUSIC_TINT.wedding}
+function musicLabel(){return S.song?(LANG==='bn'?'আপনার গান':'Your song'):(LANG==='bn'?musicTheme().bn:musicTheme().en)}
+function syncMusicBtn(){const b=document.querySelector('.musicbtn');if(!b)return;b.textContent=MUSIC?'♪ '+(LANG==='bn'?'বন্ধ করুন — '+musicLabel():'Stop — '+musicLabel()):'♪ '+(LANG==='bn'?'মিউজিক চালু করুন — '+musicLabel():'Play music — '+musicLabel())}
+function stopMusic(){if(MUSIC){clearTimeout(MUSIC.t);if(MUSIC.ctx)try{MUSIC.ctx.close()}catch(e){}if(MUSIC.el){try{MUSIC.el.pause&&MUSIC.el.pause()}catch(e){}MUSIC.el.remove()}MUSIC=null}syncMusicBtn()}
+function youtubeId(u){const m=String(u||'').match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:''}
+function setSong(v){v=String(v||'').trim();S.song=/^https?:\/\/\S+$/.test(v)?v:'';saveSongCloud();if(OPEN&&PKG!=='basic'){stopMusic();startMusic()}syncMusicBtn()}
+function saveSongCloud(){if(typeof CARD_ID==='undefined'||!CARD_ID||!CARD_SECRET)return;const _S={...S};delete _S.photos;delete _S.photo;fetch(API+'/api/card/'+CARD_ID+'/owner',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:CARD_SECRET,action:'data',data:{S:_S,SEL,LANG}})}).catch(()=>{})}
+function startMusic(){if(PKG==='basic'||MUSIC)return;
+ if(S.song){const yid=youtubeId(S.song);
+  if(yid){const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+yid+'?autoplay=1&loop=1&playlist='+yid+'&rel=0';f.allow='autoplay';f.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;border:0';document.body.appendChild(f);MUSIC={kind:'yt',el:f};syncMusicBtn();return}
+  const a=new Audio(S.song);a.loop=true;a.volume=.55;MUSIC={kind:'audio',el:a};
+  a.play().then(syncMusicBtn).catch(()=>{if(MUSIC&&MUSIC.el===a){MUSIC=null;startViolin()}});syncMusicBtn();return}
+ startViolin()}
+function startViolin(){if(PKG==='basic'||MUSIC)return;try{
+ const th=musicTheme(),ctx=new (window.AudioContext||window.webkitAudioContext)();
  if(ctx.resume)ctx.resume();
- g.gain.value=.04;g.connect(ctx.destination);let i=0;
- const tone=(freq,vol,dur)=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=th.wave;o.frequency.value=freq;
-  og.gain.setValueAtTime(0,ctx.currentTime);og.gain.linearRampToValueAtTime(vol,ctx.currentTime+.12);
-  og.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);o.connect(og);og.connect(g);o.start();o.stop(ctx.currentTime+dur+.1)};
- const play=()=>{if(!MUSIC)return;tone(th.notes[i%th.notes.length],1,Math.max(1.2,th.tempo/520));
-  if(i%4===0)tone(th.bass,.55,2.2);i++;MUSIC.t=setTimeout(play,th.tempo)};
- MUSIC={ctx,t:null,theme:DESIGNS[SEL].theme};play();syncMusicBtn();
+ const master=ctx.createGain();master.gain.value=.05;master.connect(ctx.destination);
+ /* soft hall reverb */
+ const conv=ctx.createConvolver(),len=Math.floor(ctx.sampleRate*2.2),imp=ctx.createBuffer(2,len,ctx.sampleRate);
+ for(let c=0;c<2;c++){const d=imp.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+ conv.buffer=imp;const wet=ctx.createGain();wet.gain.value=.35;conv.connect(wet);wet.connect(master);
+ const bus=ctx.createGain();bus.connect(master);bus.connect(conv);
+ const scale=th.minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11];
+ const freq=deg=>{const d=deg-1;return th.root*Math.pow(2,(scale[((d%7)+7)%7]+12*Math.floor(d/7))/12)};
+ const violin=(f,vol,dur)=>{const t0=ctx.currentTime,g=ctx.createGain(),fl=ctx.createBiquadFilter();
+  fl.type='lowpass';fl.frequency.value=1700;fl.Q.value=.4;
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+Math.min(.4,dur*.3));
+  g.gain.setValueAtTime(vol,t0+Math.max(.4,dur-.45));g.gain.linearRampToValueAtTime(0,t0+dur);
+  [-4,4].forEach(cents=>{const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=cents;
+   const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.4;
+   lg.gain.setValueAtTime(0,t0);lg.gain.linearRampToValueAtTime(f*.006,t0+.7);
+   lfo.connect(lg);lg.connect(o.frequency);o.connect(fl);o.start(t0);o.stop(t0+dur+.1);lfo.start(t0);lfo.stop(t0+dur+.1)});
+  fl.connect(g);g.connect(bus)};
+ const pad=(f,vol,dur)=>{const t0=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(vol,t0+1.6);g.gain.linearRampToValueAtTime(0,t0+dur);
+  o.connect(g);g.connect(bus);o.start(t0);o.stop(t0+dur+.1)};
+ const harp=(f,vol)=>{const t0=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(vol,t0);
+  g.gain.exponentialRampToValueAtTime(.001,t0+1.8);o.connect(g);g.connect(bus);o.start(t0);o.stop(t0+1.9)};
+ let ni=0,beat=0;
+ const step=()=>{if(!MUSIC||MUSIC.ctx!==ctx)return;
+  if(beat%8===0){const ch=VIOLIN_CHORDS[(beat/8)%16],cr=ch[0],cm=ch[1];
+   [0,2,4].forEach(k=>pad(freq(cr+k-(cm&&k===2?0:0))*(k===0?.5:1),.10,8*th.beat));
+   [0,2,4,7].forEach((k,j)=>setTimeout(()=>{if(MUSIC&&MUSIC.ctx===ctx)harp(freq(cr+k),.12)},j*2*th.beat*1000))}
+  const note=VIOLIN_LINE[ni%VIOLIN_LINE.length],dur=note[1]*th.beat;
+  violin(freq(note[0]),.5,dur+.25);violin(freq(note[0]-2),.16,dur+.25);
+  beat+=note[1];ni++;MUSIC.t=setTimeout(step,dur*1000)};
+ MUSIC={kind:'violin',ctx,t:null};step();syncMusicBtn();
 }catch(e){}}
 /* ASH rule 2026-12-22: Basic baade card open hole music auto on, close hole auto off */
 function autoMusic(){if(PKG!=='basic')startMusic()}

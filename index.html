@@ -630,7 +630,7 @@ body.guest .artcollection,body.guest .artcustom{display:none}
 <header><div class="logo">ASH CREATIONS<small id="t-tag"></small></div>
 <div class="lang"><button id="lang-en" onclick="setLang('en')">English</button><button id="lang-bn" onclick="setLang('bn')">বাংলা</button></div></header>
 
-<section class="hero"><div><div class="eyebrow" id="t-eyebrow"></div><h1 id="t-hero"></h1><p id="t-sub"></p></div>
+<section class="hero"><div><div class="eyebrow" id="t-eyebrow">Wedding · Nikah · Holud · Every occasion</div><h1 id="t-hero">An invitation they <em>open</em>, not just read</h1><p id="t-sub">A sealed book for your guests. They tap the wax seal, pull the tassel to reveal the date, and swipe through every celebration — in English or Bangla.</p></div>
 <div class="herophone" aria-label="DawatDao card preview"><div class="hslide"><span>Wedding</span><i>✦</i><b>Farhan &amp; Ayesha</b><span>DawatDao</span></div><div class="hslide"><span>Nikah</span><i>☾</i><b>Begin with dua</b><span>DawatDao</span></div><div class="hslide"><span>Holud</span><i>❀</i><b>Colour &amp; joy</b><span>DawatDao</span></div><div class="hslide"><span>Reception</span><i>✧</i><b>An evening of light</b><span>DawatDao</span></div></div><div class="steps" id="steps"></div></section>
 
 <div class="designstrip"><div><span>WEDDING ✦</span><span>NIKAH ☾</span><span>HOLUD ❀</span><span>RECEPTION ✧</span><span>BIRTHDAY ★</span><span>EID ☾</span><span>PUJA ❁</span><span>CHRISTMAS ✦</span><span>WEDDING ✦</span><span>NIKAH ☾</span><span>HOLUD ❀</span><span>RECEPTION ✧</span><span>BIRTHDAY ★</span><span>EID ☾</span><span>PUJA ❁</span><span>CHRISTMAS ✦</span></div></div><section class="artcollection"><div class="eyebrow">DawatDao signature art</div><h2>কার্ড না, খোলার মতো শিল্প</h2><p>প্রতিটি signature card-এর নিজের art, রঙ আর mood. Basic থেকে Custom — premium vibe প্রথম দেখাতেই।</p><div class="artgrid">
@@ -790,7 +790,7 @@ function renderStaticLang(){const bn=LANG==='bn';
  const chips=bn?['খোলা','অনুষ্ঠান','গল্প','ছবি','অতিথি','গান','আরএসভিপি · কাস্টম']:['Opening','Events','Story','Photos','Guest','Music','RSVP · Custom'];
  document.querySelectorAll('.editorchips span').forEach((el,i)=>{if(chips[i])el.textContent=chips[i]});
  const cu=document.querySelector('.artcustom');
- if(cu){const q=sel=>cu.querySelector(sel);
+ if(cu){const q=sel=>cu.querySelector(sel)||document.createElement('div');
   q('.ckick').textContent=bn?'কাস্টম স্পেশাল ডেমো':'Custom Special Demo';
   q('.cnames').innerHTML=bn?'ফারহান আহমেদ<div class="camp">ও</div>আয়েশা হক':'Farhan Ahmed<div class="camp">&amp;</div>Ayesha Haque';
   q('.cdate').textContent=bn?'১৫ · ০১ · ২০২৭':'15 · 01 · 2027';

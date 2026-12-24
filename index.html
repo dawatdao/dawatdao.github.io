@@ -1009,7 +1009,7 @@ async function pollOrder(){let saved;try{saved=JSON.parse(localStorage.getItem('
    const h=d.secret_link.split('#card=')[1];if(h){const[a,b]=h.split('-');history.replaceState(null,'','#card='+h);loadCard(a,b)}return}
   if(d.status==='rejected'){clearInterval(ORDER_POLL);localStorage.removeItem('wi-order');
    orderStatus(LANG==='bn'?'❌ এই লেনদেন আইডি যাচাই হয়নি। সঠিক লেনদেন আইডি দিয়ে আবার জমা দিন বা হোয়াটসঅ্যাপ করুন।':'❌ This TrxID could not be verified. Submit the correct TrxID or message on WhatsApp.');return}
-  orderStatus(LANG==='bn'?'⏳ পেমেন্ট যাচাই চলছে (সাধারণত ২–৫ মিনিট)… এই পেজ খোলা রাখুন, অনুমোদন হলেই নিজে নিজে খুলে যাবে।':'⏳ Payment verification in progress (usually 2–5 minutes)… keep this page open, it unlocks automatically after approval.');
+  orderStatus(LANG==='bn'?'⏳ পেমেন্ট পৌঁছালেই কয়েক সেকেন্ডে নিজে নিজে খুলে যাবে। এই পেজ খোলা রাখুন। কোনো কারণে দেরি হলে সকাল ১০টা–রাত ১০টার মধ্যে হাতে যাচাই করে খুলে দেওয়া হবে (রাতে অর্ডার হলে সকালে); অর্ডার দেখার লিংকটি save রাখুন, টাকা হারাবে না।':'⏳ Your card unlocks automatically within seconds of payment arriving. Keep this page open. If anything delays it, we verify manually between 10am–10pm (night orders open in the morning); save your order tracker link — your payment is safe.');
  }catch(e){}}
 async function submitOrder(){const name=$('o-name').value.trim(),phone=$('o-phone').value.replace(/[\s-]/g,'').replace(/^\+?880/,'0'),trx=$('o-trx').value.trim().toUpperCase();
  if(!/^01[3-9]\d{8}$/.test(phone)){orderStatus(LANG==='bn'?'হোয়াটসঅ্যাপ নম্বর ঠিক দিন (০১XXXXXXXXX)':'Enter a valid WhatsApp number (01XXXXXXXXX)');return}
@@ -1022,8 +1022,8 @@ async function submitOrder(){const name=$('o-name').value.trim(),phone=$('o-phon
   if(!r.ok||!d.ok)throw new Error(d.error||('Server error '+r.status));
   if(!d.token){orderStatus(LANG==='bn'?'অর্ডার পেয়েছি। হোয়াটসঅ্যাপে লেনদেন আইডি পাঠান, যাচাই করে খোলার লিংক দেওয়া হবে।':'Order received. Send the TrxID on WhatsApp and we will send your unlock link after verification.');return}
   localStorage.setItem('wi-order',JSON.stringify({id:d.order_id,token:d.token}));window._tracker=location.href.split('#')[0]+'#order='+d.order_id+'.'+d.token;
-  orderStatus(LANG==='bn'?'⏳ পেমেন্ট যাচাই চলছে (সাধারণত ২–৫ মিনিট)… এই পেজ খোলা রাখুন, অনুমোদন হলেই নিজে নিজে খুলে যাবে।':'⏳ Payment verification in progress (usually 2–5 minutes)… keep this page open, it unlocks automatically after approval.');
-  clearInterval(ORDER_POLL);ORDER_POLL=setInterval(pollOrder,5000);pollOrder();
+  orderStatus(LANG==='bn'?'⏳ পেমেন্ট পৌঁছালেই কয়েক সেকেন্ডে নিজে নিজে খুলে যাবে। এই পেজ খোলা রাখুন। কোনো কারণে দেরি হলে সকাল ১০টা–রাত ১০টার মধ্যে হাতে যাচাই করে খুলে দেওয়া হবে (রাতে অর্ডার হলে সকালে); অর্ডার দেখার লিংকটি save রাখুন, টাকা হারাবে না।':'⏳ Your card unlocks automatically within seconds of payment arriving. Keep this page open. If anything delays it, we verify manually between 10am–10pm (night orders open in the morning); save your order tracker link — your payment is safe.');
+  clearInterval(ORDER_POLL);ORDER_POLL=setInterval(pollOrder,3000);pollOrder();
  }catch(e){orderStatus('❌ '+e.message)}finally{btn.disabled=false}}
 
 
@@ -1034,14 +1034,14 @@ function renderTrust(){const el=$('trust');if(!el)return;const bn=LANG==='bn';
    ['ডেমো ফ্রি, পরিষ্কার কার্ড পেমেন্টে','আগে পুরো ডেমো কার্ড পরিষ্কার দেখুন। নিজের নাম ও তারিখ বসানো, ওয়াটারমার্ক তোলা, শেয়ার ও ডাউনলোড পেমেন্ট যাচাই হলেই খুলবে।'],
    ['কোড টাইপ করতে হবে না','বিকাশের লেনদেন আইডি জমা দিন। যাচাই হলেই এই পেজ নিজে নিজে খুলে যাবে। অর্ডার দেখার লিংক কপি করে রাখলে পরে এসেও অবস্থা দেখতে পারবেন।'],
    ['অতিথির জন্য সহজ','অতিথি শুধু অতিথির লিংক খুলবেন — অ্যাপ লাগবে না, সম্পাদনা করতে পারবেন না। কার্ডের নিচে ছোট দাওয়াতদাও নাম থাকবে।'],
-   ['সাধারণত ২–৫ মিনিট','পেমেন্ট যাচাই সাধারণত ২–৫ মিনিটে হয়। রাতে বা ব্যস্ত সময়ে একটু বেশি লাগতে পারে; হোয়াটসঅ্যাপে জানালে সাহায্য করা হবে।']]
+   ['পেমেন্টেই অটো-আনলক','বিকাশ পেমেন্ট পৌঁছালেই কয়েক সেকেন্ডে কার্ড নিজে নিজে খুলে যায়। কোনো কারণে দেরি হলে সকাল ১০টা–রাত ১০টার মধ্যে হাতে যাচাই করা হয়; রাতে অর্ডার হলে সকালে খুলবে।']]
   :[['Free demo, paid clean card','See the full demo card clearly first. Your own names/date, watermark removal, share and download open after payment verification.'],
   ['No code to type','Submit your bKash TrxID. After verification this page unlocks automatically. Copy the order tracker link to check status later.'],
   ['Easy for guests','Guests only open the guest link — no app, no editing. A small DawatDao brand line stays at the card footer.'],
   ['Usually 2–5 minutes','Payment verification usually takes 2–5 minutes. It may take a little longer at night or busy times; WhatsApp us for help.']];
  const faq=bn?[
    ['কীভাবে কাজ করে?','ডিজাইন পছন্দ করুন, প্যাকেজ বেছে নিন, বিকাশে টাকা পাঠিয়ে লেনদেন আইডি জমা দিন। যাচাই হলেই নিজের নাম ও তারিখ বসানো, শেয়ার ও ডাউনলোড খুলে যাবে।'],
-   ['পেমেন্ট যাচাই হতে কতক্ষণ লাগে?','সাধারণত ২–৫ মিনিট। রাতে বা ব্যস্ত সময়ে একটু বেশি লাগতে পারে। পেজ খোলা রাখুন, নিজে নিজে খুলে যাবে।'],
+   ['পেমেন্ট যাচাই হতে কতক্ষণ লাগে?','পেমেন্ট পৌঁছালেই কয়েক সেকেন্ডে নিজে নিজে খুলে যায়। দেরি হলে সকাল ১০টা–রাত ১০টার মধ্যে হাতে যাচাই করা হয়, রাতে অর্ডার হলে সকালে। পেজ খোলা রাখুন বা অর্ডার লিংক save রাখুন।'],
    ['কোন প্যাকেজ নেব?','বেসিক ৳৯৯: সব ১০০টি ডিজাইন, ১টি অনুষ্ঠান, সাধারণ অ্যানিমেশন। প্রিমিয়াম ৳২৯৯: সব ১০০টি ডিজাইন, ৩টি অনুষ্ঠান, পূর্ণ ত্রিমাত্রিক, নরম লম্বা ভায়োলিনের সুর ও নিজের গানের লিংক। প্রতিটি ডিজাইন প্রতিটি প্যাকেজে চলবে — শুধু সুবিধা বদলাবে। লাক্সারি ৳৪৯৯: প্রিমিয়ামের সব, সোনালি ফ্রেম ও সিল, ৫টি স্মৃতির ছবি। কাস্টম ৳৯৯৯+: আলাদা ডিজাইন, আরএসভিপি অতিথির তালিকা শুধু কাস্টমে।'],
    ['ভুল লেনদেন আইডি দিলে কী হবে?','চিন্তা নেই। সঠিক লেনদেন আইডি দিয়ে আবার জমা দিন, অথবা হোয়াটসঅ্যাপে জানান। একই লেনদেন আইডি দুইবার ব্যবহার করা যাবে না।'],
    ['অতিথিরা কীভাবে কার্ড দেখবেন?','অতিথির লিংক পাঠিয়ে দিন। অতিথি ফোনে লিংক খুললেই কার্ড দেখবেন, অ্যাপ লাগবে না, সম্পাদনা করতে পারবেন না।'],
@@ -1148,7 +1148,7 @@ async function loadRsvps(){const el=$('rsvp-list');if(!el||!CARD_ID||!CARD_SECRE
  }catch(e){el.textContent=LANG==='bn'?'আরএসভিপি তালিকা এখন লোড হলো না।':'RSVP list could not load now.'}}
 if(location.hash.startsWith('#order=')){const q=location.hash.slice(7).split('.');if(q[0]&&q[1])localStorage.setItem('wi-order',JSON.stringify({id:q[0],token:q[1]}))}
 renderAll();
-if(localStorage.getItem('wi-order')&&!location.hash.startsWith('#card=')){pollOrder();ORDER_POLL=setInterval(pollOrder,5000)}
+if(localStorage.getItem('wi-order')&&!location.hash.startsWith('#card=')){pollOrder();ORDER_POLL=setInterval(pollOrder,3000)}
 
 (function(){const grid=$('cards');if(!grid||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let raf=0,active=null;
 const reset=c=>{if(!c)return;c.classList.remove('tilting');['--rx','--ry','--px','--py','--lift'].forEach(v=>c.style.removeProperty(v));c.style.setProperty('--mx','50%');c.style.setProperty('--my','50%')};

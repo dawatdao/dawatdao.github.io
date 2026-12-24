@@ -1532,6 +1532,7 @@ html[lang="bn"] .logo,html[lang="bn"] .brandline .bname{letter-spacing:.14em!imp
 #ashTourCard button.at-next{background:#c9a227;color:#2b101a;border-color:#c9a227;flex:1}
 #ashTourCard button.at-skip{border:0;color:rgba(253,246,233,.65);padding:10px 6px}
 #ashTourCard button.at-voice{position:absolute;top:10px;right:12px;padding:6px 11px;font-size:15px;line-height:1}
+#ashTourCard button.at-lang{position:absolute;top:10px;right:62px;padding:6px 11px;font-size:13px;line-height:1;font-weight:800}
 #ashTourBtn{position:fixed;z-index:99990;left:14px;bottom:14px;cursor:pointer;border:1px solid rgba(201,162,39,.65);background:rgba(43,16,26,.93);color:#e8c96a;border-radius:99px;padding:11px 18px;font-size:14.5px;font-weight:800;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 body.guest #ashTourBtn{display:none}
 @media(prefers-reduced-motion:reduce){#ashTourArrow{animation:none}#ashTourRing,#ashTourArrow{transition:none}}
@@ -1552,7 +1553,7 @@ var KEY='dawatdao',STEPS=[
 {s:'#form',bn:'খুলে গেলে এখানে নাম, তারিখ, ভেন্যু বদলান — নিজে নিজে save হয়ে যাবে। ছবি Luxury/Custom-এ।',en:'Once unlocked, edit names, date and venue here — it saves automatically. Photos are Luxury/Custom.'},
 {s:'#t-share',bn:'শেষ ধাপ: “অতিথির লিংক কপি” চেপে লিংকটা হোয়াটসঅ্যাপে অতিথিদের পাঠান। পাশে ডাউনলোড/প্রিন্টও আছে।',en:'Final step: tap “Copy guest link” and send it to guests on WhatsApp. Download/print is beside it.'},
 {s:'#catfilter',bn:'ব্যস! এবার অনুষ্ঠান বেছে নিজে শুরু করুন। আবার দেখতে চাইলে নিচে “গাইড দেখুন” আছে।',en:'Done! Now pick your occasion and start. The guide button stays below if you want it again.'}];
-function lang(){try{return localStorage.getItem('wi-lang')==='bn'?'bn':'en'}catch(e){return 'en'}}
+function lang(){try{return localStorage.getItem('ash-tour-lang')==='en'?'en':'bn'}catch(e){return 'bn'}}
 var L=lang(),i=-1,ring,arrow,card,btn;
 var muted=false,spokenI=-2;try{muted=localStorage.getItem('ash-tour-voice')==='0'}catch(e){}
 function stopVoice(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
@@ -1591,8 +1592,9 @@ function place(t,st){if(!card)return;var r=t.getBoundingClientRect(),pad=7;
  '<div class="at-note">'+st[L]+'</div><div class="at-bar"><i style="width:'+((i+1)/STEPS.length*100)+'%"></i></div>'+
  '<div class="at-row">'+(i>0?'<button type="button" id="atBack">'+T[L].back+'</button>':'')+
  '<button type="button" class="at-next" id="atNext">'+(last?T[L].done:T[L].next)+'</button>'+
- (last?'':'<button type="button" class="at-skip" id="atSkip">'+T[L].skip+'</button>')+'<button type="button" class="at-voice" id="atVoice" aria-label="'+(L==='bn'?'ভয়েস চালু বা বন্ধ করুন':'Turn voice on or off')+'">'+(muted?'🔇':'🔊')+'</button></div>';speakNote(st);
+ (last?'':'<button type="button" class="at-skip" id="atSkip">'+T[L].skip+'</button>')+'<button type="button" class="at-voice" id="atVoice" aria-label="'+(L==='bn'?'ভয়েস চালু বা বন্ধ করুন':'Turn voice on or off')+'">'+(muted?'🔇':'🔊')+'</button><button type="button" class="at-lang" id="atLang" aria-label="'+(L==='bn'?'Switch guide to English':'গাইড বাংলায় করুন')+'">'+(L==='bn'?'EN':'বাংলা')+'</button></div>';speakNote(st);
  el('#atVoice').onclick=function(){muted=!muted;try{localStorage.setItem('ash-tour-voice',muted?'0':'1')}catch(e){}this.textContent=muted?'🔇':'🔊';if(muted)stopVoice();else speakNote(st,true)};
+ el('#atLang').onclick=function(){L=L==='bn'?'en':'bn';try{localStorage.setItem('ash-tour-lang',L)}catch(e){}spokenI=-2;place(t,st)};
  el('#atNext').onclick=function(){i++;if(i>=STEPS.length)end();else show()};
  var b=el('#atBack');if(b)b.onclick=function(){i--;show()};
  var sk=el('#atSkip');if(sk)sk.onclick=end}

@@ -1516,4 +1516,98 @@ html[lang="bn"] input,html[lang="bn"] select,html[lang="bn"] button,html[lang="b
 html[lang="bn"] *{letter-spacing:0!important}
 html[lang="bn"] .logo,html[lang="bn"] .brandline .bname{letter-spacing:.14em!important}
 </style>
-<script>(function(){function ready(){document.body.classList.add('art-ready')}if('requestIdleCallback' in window)requestIdleCallback(ready,{timeout:2500});else setTimeout(ready,1200);document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('tab-hidden',document.hidden)})})()</script><style>.tab-hidden *{animation-play-state:paused!important}</style></body></html>
+<script>(function(){function ready(){document.body.classList.add('art-ready')}if('requestIdleCallback' in window)requestIdleCallback(ready,{timeout:2500});else setTimeout(ready,1200);document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('tab-hidden',document.hidden)})})()</script><style>.tab-hidden *{animation-play-state:paused!important}</style>
+<!-- ash-tour-dawatdao -->
+<style>
+#ashTourRing{position:fixed;z-index:99998;pointer-events:none;border:2.5px solid #c9a227;border-radius:16px;box-shadow:0 0 0 9999px rgba(40,8,18,.62),0 0 24px rgba(201,162,39,.55);transition:all .45s cubic-bezier(.22,1,.36,1)}
+#ashTourArrow{position:fixed;z-index:99999;pointer-events:none;font-size:30px;color:#c9a227;text-shadow:0 2px 10px rgba(0,0,0,.7);transition:all .45s cubic-bezier(.22,1,.36,1);animation:ashBounce 1s ease-in-out infinite}
+@keyframes ashBounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+#ashTourCard{position:fixed;z-index:100000;left:50%;transform:translateX(-50%);bottom:16px;width:min(440px,calc(100vw - 24px));background:rgba(43,16,26,.95);color:#fdf6e9;border:1px solid rgba(201,162,39,.55);border-radius:18px;padding:16px 18px 14px;font-family:inherit;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+#ashTourCard .at-step{font-size:11px;letter-spacing:.14em;color:#e8c96a;font-weight:700}
+#ashTourCard .at-note{font-size:16.5px;line-height:1.55;margin:6px 0 12px;font-weight:600}
+#ashTourCard .at-bar{height:4px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-bottom:12px}
+#ashTourCard .at-bar i{display:block;height:100%;background:#c9a227;border-radius:99px;transition:width .4s}
+#ashTourCard .at-row{display:flex;gap:8px;align-items:center}
+#ashTourCard button{cursor:pointer;border-radius:99px;padding:10px 18px;font-size:14.5px;font-weight:700;font-family:inherit;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fdf6e9}
+#ashTourCard button.at-next{background:#c9a227;color:#2b101a;border-color:#c9a227;flex:1}
+#ashTourCard button.at-skip{border:0;color:rgba(253,246,233,.65);padding:10px 6px}
+#ashTourCard button.at-voice{position:absolute;top:10px;right:12px;padding:6px 11px;font-size:15px;line-height:1}
+#ashTourBtn{position:fixed;z-index:99990;left:14px;bottom:14px;cursor:pointer;border:1px solid rgba(201,162,39,.65);background:rgba(43,16,26,.93);color:#e8c96a;border-radius:99px;padding:11px 18px;font-size:14.5px;font-weight:800;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+body.guest #ashTourBtn{display:none}
+@media(prefers-reduced-motion:reduce){#ashTourArrow{animation:none}#ashTourRing,#ashTourArrow{transition:none}}
+</style>
+<script>
+(function(){
+if(document.body.classList.contains('guest'))return;
+var KEY='dawatdao',STEPS=[
+{s:'.hero',bn:'DawatDao-তে স্বাগতম। শুরু থেকে শেষ পর্যন্ত আমি দেখাচ্ছি — শুধু “পরেরটা” চাপুন।',en:'Welcome to DawatDao. I will show you start to finish — just tap Next.'},
+{s:'#catfilter',bn:'ধাপ ১: আগে অনুষ্ঠান বেছে নিন — বিয়ে, নিকাহ, হলুদ, জন্মদিনসহ ১৬ ধরনের অনুষ্ঠান।',en:'Step 1: pick your occasion first — wedding, nikah, holud, birthday and 16 occasions in all.'},
+{s:'#cards',bn:'ধাপ ২: পছন্দের কার্ডে ট্যাপ করুন। ১০০টি ডিজাইন, প্রতিটা ডেমো নাম-তারিখ দিয়ে ফ্রি দেখা যায়।',en:'Step 2: tap a card you like. 100 designs, each free to preview with demo names and date.'},
+{s:'#phone',bn:'এটা অতিথির ভিউ — অতিথি ফোনে ঠিক এটাই দেখবেন। সিলে ট্যাপ করে কার্ড খুলবে।',en:'This is the guest view — exactly what guests see on their phone. They tap the seal to open.'},
+{s:'#pkgs',bn:'ধাপ ৩: প্যাকেজ বেছে নিন — Basic ৳৯৯, Premium ৳২৯৯, Luxury ৳৪৯৯, Custom ৳৯৯৯+। সব ডিজাইন সব প্যাকেজে, শুধু ফিচার বদলায়।',en:'Step 3: choose a package — Basic ৳99, Premium ৳299, Luxury ৳499, Custom ৳999+. Every design works with every package; only features change.'},
+{s:'#form',bn:'ডেমোতে নাম-তারিখ লক থাকে। পেমেন্টের পর এখানেই নিজের নাম, তারিখ, ভেন্যু বসাবেন।',en:'Names and date stay locked in the demo. After payment, you put your own names, date and venue here.'},
+{s:'.bkashbox',bn:'ধাপ ৪: এই বিকাশ নম্বর কপি করে প্যাকেজের ঠিক টাকাটা Send Money করুন।',en:'Step 4: copy this bKash number and Send Money the exact package amount.'},
+{s:'#orderform',bn:'ধাপ ৫: আপনার নাম, হোয়াটসঅ্যাপ নম্বর আর বিকাশের TrxID এখানে দিয়ে জমা দিন।',en:'Step 5: enter your name, WhatsApp number and the bKash TrxID here, then submit.'},
+{s:'#o-submit',bn:'টাকা পৌঁছালেই কয়েক সেকেন্ডে কার্ড নিজে নিজে খুলে যাবে। অর্ডার দেখার লিংকটা save রাখুন।',en:'Your card unlocks automatically within seconds of payment arriving. Save the order tracker link.'},
+{s:'#form',bn:'খুলে গেলে এখানে নাম, তারিখ, ভেন্যু বদলান — নিজে নিজে save হয়ে যাবে। ছবি Luxury/Custom-এ।',en:'Once unlocked, edit names, date and venue here — it saves automatically. Photos are Luxury/Custom.'},
+{s:'#t-share',bn:'শেষ ধাপ: “অতিথির লিংক কপি” চেপে লিংকটা হোয়াটসঅ্যাপে অতিথিদের পাঠান। পাশে ডাউনলোড/প্রিন্টও আছে।',en:'Final step: tap “Copy guest link” and send it to guests on WhatsApp. Download/print is beside it.'},
+{s:'#catfilter',bn:'ব্যস! এবার অনুষ্ঠান বেছে নিজে শুরু করুন। আবার দেখতে চাইলে নিচে “গাইড দেখুন” আছে।',en:'Done! Now pick your occasion and start. The guide button stays below if you want it again.'}];
+function lang(){try{return localStorage.getItem('wi-lang')==='bn'?'bn':'en'}catch(e){return 'en'}}
+var L=lang(),i=-1,ring,arrow,card,btn;
+var muted=false,spokenI=-2;try{muted=localStorage.getItem('ash-tour-voice')==='0'}catch(e){}
+function stopVoice(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function speakNote(st,force){if(muted||!window.speechSynthesis||!st)return;if(!force&&spokenI===i)return;spokenI=i;
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(st[L]||'').replace(/[▶▼▲✓→←]/g,' '));
+ u.lang=L==='bn'?'bn-BD':'en-US';u.rate=.95;
+ var vs=speechSynthesis.getVoices()||[],v=null;
+ for(var k=0;k<vs.length;k++){if(vs[k].lang&&vs[k].lang.toLowerCase().indexOf(L==='bn'?'bn':'en')===0){v=vs[k];break}}
+ if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
+var T={bn:{step:'ধাপ',next:'পরেরটা →',back:'← আগেরটা',skip:'বাদ দিন',done:'শেষ ✓ নিজে শুরু করুন',guide:'▶ গাইড দেখুন'},
+en:{step:'Step',next:'Next →',back:'← Back',skip:'Skip',done:'Done ✓ Start yourself',guide:'▶ Watch guide'}};
+function el(s){return document.querySelector(s)}
+function makeBtn(){btn=document.createElement('button');btn.id='ashTourBtn';btn.type='button';btn.textContent=T[L].guide;btn.onclick=function(){L=lang();start()};document.body.appendChild(btn)}
+function start(){if(i>=0)return;L=lang();i=0;spokenI=-2;if(btn)btn.style.display='none';
+ ring=document.createElement('div');ring.id='ashTourRing';
+ arrow=document.createElement('div');arrow.id='ashTourArrow';arrow.textContent='▼';
+ card=document.createElement('div');card.id='ashTourCard';card.setAttribute('role','dialog');
+ document.body.appendChild(ring);document.body.appendChild(arrow);document.body.appendChild(card);show()}
+function end(){stopVoice();spokenI=-2;[ring,arrow,card].forEach(function(x){if(x)x.remove()});ring=arrow=card=null;i=-1;
+ try{localStorage.setItem('ash-tour-'+KEY,'1')}catch(e){}
+ if(btn){btn.style.display='';btn.textContent=T[L].guide}}
+function show(){var st=STEPS[i];if(!st)return end();
+ setTimeout(function(){var t=el(st.s);if(!t||!t.offsetParent&&st.s!=='.hero'){i++;return show()}
+  t.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(function(){place(t,st)},450)},30)}
+function place(t,st){if(!card)return;var r=t.getBoundingClientRect(),pad=7;
+ ring.style.left=(r.left-pad)+'px';ring.style.top=(Math.max(4,r.top-pad))+'px';
+ ring.style.width=(r.width+pad*2)+'px';ring.style.height=(Math.min(r.height,innerHeight-260)+pad*2)+'px';
+ var below=r.bottom>innerHeight-240;
+ arrow.textContent=below?'▲':'▼';
+ arrow.style.left=(r.left+r.width/2)+'px';
+ arrow.style.top=(below?Math.max(6,r.top-pad-42):r.bottom+pad+4)+'px';
+ var last=i===STEPS.length-1;
+ card.innerHTML='<div class="at-step">'+T[L].step+' '+(i+1)+' / '+STEPS.length+'</div>'+
+ '<div class="at-note">'+st[L]+'</div><div class="at-bar"><i style="width:'+((i+1)/STEPS.length*100)+'%"></i></div>'+
+ '<div class="at-row">'+(i>0?'<button type="button" id="atBack">'+T[L].back+'</button>':'')+
+ '<button type="button" class="at-next" id="atNext">'+(last?T[L].done:T[L].next)+'</button>'+
+ (last?'':'<button type="button" class="at-skip" id="atSkip">'+T[L].skip+'</button>')+'<button type="button" class="at-voice" id="atVoice" aria-label="'+(L==='bn'?'ভয়েস চালু বা বন্ধ করুন':'Turn voice on or off')+'">'+(muted?'🔇':'🔊')+'</button></div>';speakNote(st);
+ el('#atVoice').onclick=function(){muted=!muted;try{localStorage.setItem('ash-tour-voice',muted?'0':'1')}catch(e){}this.textContent=muted?'🔇':'🔊';if(muted)stopVoice();else speakNote(st,true)};
+ el('#atNext').onclick=function(){i++;if(i>=STEPS.length)end();else show()};
+ var b=el('#atBack');if(b)b.onclick=function(){i--;show()};
+ var sk=el('#atSkip');if(sk)sk.onclick=end}
+addEventListener('resize',function(){if(i>=0&&card)show()});
+document.addEventListener('click',function(e){var id=e.target&&e.target.id;
+ if(id==='lang-bn')L='bn';if(id==='lang-en')L='en';
+ if(btn&&i<0)btn.textContent=T[L].guide},true);
+makeBtn();
+var q=new URLSearchParams(location.search),seen=false;
+try{seen=!!localStorage.getItem('ash-tour-'+KEY)}catch(e){}
+if(q.get('tour')==='1'||!seen){
+ var tries=0,timer=setInterval(function(){tries++;
+  var gate=document.getElementById('langGate');
+  if(!gate||!gate.classList.contains('show')){clearInterval(timer);setTimeout(start,700)}
+  else if(tries>120)clearInterval(timer)},500)}
+})();
+</script>
+</body></html>

@@ -1534,6 +1534,19 @@ html[lang="bn"] .logo,html[lang="bn"] .brandline .bname{letter-spacing:.14em!imp
 #ashTourCard button.at-lang{position:absolute;top:10px;right:62px;padding:6px 11px;font-size:13px;line-height:1;font-weight:800}
 #ashTourBtn{position:fixed;z-index:99990;left:14px;bottom:14px;cursor:pointer;border:1px solid rgba(201,162,39,.65);background:rgba(43,16,26,.93);color:#e8c96a;border-radius:99px;padding:11px 18px;font-size:14.5px;font-weight:800;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 body.guest #ashTourBtn{display:none}
+#ashWelcome{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:20px;background:rgba(40,8,18,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:awFade .35s ease both}
+#ashWelcome .aw-card{position:relative;width:min(440px,100%);text-align:center;color:#fdf6e9;background:linear-gradient(165deg,#4a1424,#2b101a 70%);border:1px solid rgba(201,162,39,.6);border-radius:24px;padding:34px 28px 26px;box-shadow:0 30px 70px rgba(20,4,10,.55),inset 0 0 0 6px rgba(201,162,39,.08);animation:awPop .45s cubic-bezier(.22,1,.36,1) both}
+#ashWelcome .aw-seal{width:52px;height:52px;margin:0 auto 14px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #c9a227;color:#e8c96a;font-size:22px;background:rgba(201,162,39,.1)}
+#ashWelcome h2{margin:0 0 10px;font-size:clamp(24px,6vw,30px);line-height:1.25;color:#fdf6e9}
+#ashWelcome p{margin:0 auto 22px;max-width:36ch;font-size:15.5px;line-height:1.65;color:rgba(253,246,233,.85)}
+#ashWelcome .aw-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#ashWelcome button{cursor:pointer;font-family:inherit;font-weight:800;border-radius:99px;padding:13px 24px;font-size:15px}
+#ashWelcome .aw-start{background:#c9a227;color:#2b101a;border:1px solid #c9a227;box-shadow:0 10px 24px rgba(201,162,39,.35)}
+#ashWelcome .aw-skip{background:transparent;color:rgba(253,246,233,.8);border:1px solid rgba(253,246,233,.35)}
+#ashWelcome .aw-x{position:absolute;top:10px;right:12px;width:36px;height:36px;padding:0;background:transparent;border:0;color:rgba(253,246,233,.65);font-size:22px;line-height:1}
+@keyframes awFade{from{opacity:0}to{opacity:1}}
+@keyframes awPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#ashWelcome,#ashWelcome .aw-card{animation:none}}
 @media(prefers-reduced-motion:reduce){#ashTourArrow{animation:none}#ashTourRing,#ashTourArrow{transition:none}}
 </style>
 <script>
@@ -1553,7 +1566,7 @@ var KEY='dawatdao',STEPS=[
 {s:'#form',bn:'খুলে গেলে এখানে নাম, তারিখ, ভেন্যু বদলান — নিজে নিজে save হয়ে যাবে। ছবি লাক্সারি/কাস্টমে।',en:'Once unlocked, edit names, date and venue here — it saves automatically. Photos are Luxury/Custom.'},
 {s:'#t-share',bn:'শেষ ধাপ: “অতিথির লিংক কপি” চেপে লিংকটা হোয়াটসঅ্যাপে অতিথিদের পাঠান। পাশে ডাউনলোড/প্রিন্টও আছে।',en:'Final step: tap “Copy guest link” and send it to guests on WhatsApp. Download/print is beside it.'},
 {s:'#catfilter',bn:'ব্যস! এবার অনুষ্ঠান বেছে নিজে শুরু করুন। আবার দেখতে চাইলে নিচে “গাইড দেখুন” আছে।',en:'Done! Now pick your occasion and start. The guide button stays below if you want it again.'}];
-function lang(){try{return localStorage.getItem('ash-tour-lang')==='en'?'en':'bn'}catch(e){return 'bn'}}
+function lang(){try{var t=localStorage.getItem('ash-tour-lang');if(t)return t==='en'?'en':'bn';return localStorage.getItem('wi-lang')==='en'?'en':'bn'}catch(e){return 'bn'}}
 var L=lang(),i=-1,ring,arrow,card,btn;
 var muted=false,spokenI=-2;try{muted=localStorage.getItem('ash-tour-voice')==='0'}catch(e){}
 var tourAudio=null,tourEnd=0,TOUR_OFF={"bn": [0, 7.19, 14.6, 22.66, 29.59, 44.46, 58.56, 65.9, 71.7, 78.58, 86.08, 94.06, 102.21], "en": [0, 6.54, 14.45, 22.96, 30.44, 51.34, 65.59, 73.72, 79.98, 87.36, 95.06, 104.17, 112.71]},TOUR_DUR={"bn": [6.79, 7.01, 7.66, 6.53, 14.47, 13.7, 6.94, 5.4, 6.48, 7.1, 7.58, 7.75, 7.92], "en": [6.14, 7.51, 8.11, 7.08, 20.5, 13.85, 7.73, 5.86, 6.98, 7.3, 8.71, 8.14, 7.75]};
@@ -1567,6 +1580,25 @@ function speakNote(st,force){if(muted||!st)return;if(!force&&spokenI===i)return;
 var T={bn:{step:'ধাপ',next:'পরেরটা →',back:'← আগেরটা',skip:'বাদ দিন',done:'শেষ ✓ নিজে শুরু করুন',guide:'▶ গাইড দেখুন'},
 en:{step:'Step',next:'Next →',back:'← Back',skip:'Skip',done:'Done ✓ Start yourself',guide:'▶ Watch guide'}};
 function el(s){return document.querySelector(s)}
+var W={bn:{title:'DawatDao-তে স্বাগতম',body:'বিশেষ দিনের নিমন্ত্রণ এখন সুন্দর আর সহজ। ছোট্ট একটি গাইডেড ট্যুরে কার্ড বাছাই থেকে অতিথিকে পাঠানো পর্যন্ত সব দেখে নিন — ভয়েসসহ, মাত্র এক মিনিটে।',start:'▶ গাইড শুরু করুন',skip:'নিজে দেখব',close:'বন্ধ করুন'},
+en:{title:'Welcome to DawatDao',body:'A beautiful invitation for your special day, made simple. Take a short guided tour — from choosing a card to sending it to your guests, with voice, in about a minute.',start:'▶ Start the guide',skip:"I'll explore myself",close:'Close'}};
+var welcome=null;
+function closeWelcome(save){if(welcome){welcome.remove();welcome=null}
+ if(save){try{localStorage.setItem('ash-tour-'+KEY,'1')}catch(e){}}}
+function showWelcome(){if(welcome||i>=0)return;L=lang();var w=W[L];
+ welcome=document.createElement('div');welcome.id='ashWelcome';
+ welcome.setAttribute('role','dialog');welcome.setAttribute('aria-modal','true');welcome.setAttribute('aria-label',w.title);
+ welcome.innerHTML='<div class="aw-card"><button type="button" class="aw-x" id="awX" aria-label="'+w.close+'">×</button>'+
+ '<div class="aw-seal">✦</div><h2>'+w.title+'</h2><p>'+w.body+'</p>'+
+ '<div class="aw-row"><button type="button" class="aw-start" id="awStart">'+w.start+'</button>'+
+ '<button type="button" class="aw-skip" id="awSkip">'+w.skip+'</button></div></div>';
+ document.body.appendChild(welcome);
+ el('#awStart').onclick=function(){closeWelcome(false);start()};
+ el('#awSkip').onclick=function(){closeWelcome(true)};
+ el('#awX').onclick=function(){closeWelcome(true)};
+ welcome.addEventListener('click',function(e){if(e.target===welcome)closeWelcome(true)});
+ el('#awStart').focus()}
+addEventListener('keydown',function(e){if(e.key==='Escape'&&welcome)closeWelcome(true)});
 function makeBtn(){btn=document.createElement('button');btn.id='ashTourBtn';btn.type='button';btn.textContent=T[L].guide;btn.onclick=function(){L=lang();start()};document.body.appendChild(btn)}
 function start(){if(i>=0)return;L=lang();i=0;spokenI=-2;if(btn)btn.style.display='none';
  ring=document.createElement('div');ring.id='ashTourRing';
@@ -1608,7 +1640,7 @@ try{seen=!!localStorage.getItem('ash-tour-'+KEY)}catch(e){}
 if(q.get('tour')==='1'||!seen){
  var tries=0,timer=setInterval(function(){tries++;
   var gate=document.getElementById('langGate');
-  if(!gate||!gate.classList.contains('show')){clearInterval(timer);setTimeout(start,700)}
+  if(!gate||!gate.classList.contains('show')){clearInterval(timer);setTimeout(showWelcome,700)}
   else if(tries>120)clearInterval(timer)},500)}
 })();
 </script>

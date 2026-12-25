@@ -1556,14 +1556,14 @@ var KEY='dawatdao',STEPS=[
 function lang(){try{return localStorage.getItem('ash-tour-lang')==='en'?'en':'bn'}catch(e){return 'bn'}}
 var L=lang(),i=-1,ring,arrow,card,btn;
 var muted=false,spokenI=-2;try{muted=localStorage.getItem('ash-tour-voice')==='0'}catch(e){}
-function stopVoice(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
-function speakNote(st,force){if(muted||!window.speechSynthesis||!st)return;if(!force&&spokenI===i)return;spokenI=i;
- try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(st[L]||'').replace(/[▶▼▲✓→←]/g,' '));
- u.lang=L==='bn'?'bn-BD':'en-US';u.rate=.95;
- var vs=speechSynthesis.getVoices()||[],v=null;
- for(var k=0;k<vs.length;k++){if(vs[k].lang&&vs[k].lang.toLowerCase().indexOf(L==='bn'?'bn':'en')===0){v=vs[k];break}}
- if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
+var tourAudio=null,tourEnd=0,TOUR_OFF={"bn": [0, 7.19, 14.6, 22.66, 29.59, 44.46, 51.8, 57.6, 64.48, 71.98, 79.96, 88.11], "en": [0, 6.54, 14.45, 22.96, 30.44, 51.34, 59.47, 65.73, 73.11, 80.81, 89.92, 98.46]},TOUR_DUR={"bn": [6.79, 7.01, 7.66, 6.53, 14.47, 6.94, 5.4, 6.48, 7.1, 7.58, 7.75, 7.92], "en": [6.14, 7.51, 8.11, 7.08, 20.5, 7.73, 5.86, 6.98, 7.3, 8.71, 8.14, 7.75]};
+function stopVoice(){try{if(tourAudio)tourAudio.pause()}catch(e){}}
+function speakNote(st,force){if(muted||!st)return;if(!force&&spokenI===i)return;spokenI=i;
+ try{stopVoice();if(!tourAudio||tourAudio.dataset.lang!==L){tourAudio=new Audio('tour-voice/'+L+'.mp3');tourAudio.dataset.lang=L;tourAudio.preload='auto';tourAudio.ontimeupdate=function(){if(tourEnd&&tourAudio.currentTime>=tourEnd){tourAudio.pause();tourEnd=0}}}
+ var off=TOUR_OFF[L][i]||0;tourEnd=off+(TOUR_DUR[L][i]||0)+0.15;
+ var go=function(){try{tourAudio.currentTime=off;tourAudio.play().catch(function(){})}catch(e){}};
+ if(tourAudio.readyState>=1)go();else tourAudio.addEventListener('loadedmetadata',go,{once:true});
+ }catch(e){}}
 var T={bn:{step:'ধাপ',next:'পরেরটা →',back:'← আগেরটা',skip:'বাদ দিন',done:'শেষ ✓ নিজে শুরু করুন',guide:'▶ গাইড দেখুন'},
 en:{step:'Step',next:'Next →',back:'← Back',skip:'Skip',done:'Done ✓ Start yourself',guide:'▶ Watch guide'}};
 function el(s){return document.querySelector(s)}

@@ -1647,7 +1647,7 @@ var KEY='dawatdao',STEPS=[
 {s:'#form .photobox',bn:'ছবির বিষয়টা পরিষ্কার করি: বেসিক ও প্রিমিয়াম প্যাকেজে ছবি যোগ হবে না। শুধু লাক্সারি ও কাস্টমে সর্বোচ্চ ৫টি স্মৃতির ছবি রাখা যাবে। তবে গান সব প্যাকেজেই থাকবে।',en:'Let me make the photo rule clear: Basic and Premium cannot add photos. Only Luxury and Custom can keep up to 5 memory photos. Music, however, is included in every package.'},
 {s:'#form',bn:'ডেমোতে নাম-তারিখ লক থাকে। পেমেন্টের পর এখানেই নিজের নাম, তারিখ, ভেন্যু বসাবেন।',en:'Names and date stay locked in the demo. After payment, you put your own names, date and venue here.'},
 {s:'.bkashbox',bn:'ধাপ ৪: এই বিকাশ নম্বর কপি করে প্যাকেজের ঠিক টাকাটা Send Money করুন।',en:'Step 4: copy this bKash number and Send Money the exact package amount.'},
-{s:'#orderform',bn:'ধাপ ৫: আপনার নাম, হোয়াটসঅ্যাপ নম্বর আর বিকাশের TrxID এখানে দিয়ে জমা দিন।',en:'Step 5: enter your name, WhatsApp number and the bKash TrxID here, then submit.'},
+{s:'#orderform',bn:'ধাপ ৫: আপনার নাম, হোয়াটসঅ্যাপ নম্বর আর বিকাশের transaction ID (TrxID) এখানে দিয়ে জমা দিন।',en:'Step 5: enter your name, WhatsApp number and the bKash transaction ID (TrxID) here, then submit.'},
 {s:'#o-submit',bn:'টাকা পৌঁছালেই কয়েক সেকেন্ডে কার্ড নিজে নিজে খুলে যাবে। অর্ডার দেখার লিংকটা save রাখুন।',en:'Your card unlocks automatically within seconds of payment arriving. Save the order tracker link.'},
 {s:'#form',bn:'খুলে গেলে এখানে নাম, তারিখ, ভেন্যু বদলান — নিজে নিজে save হয়ে যাবে। ছবি লাক্সারি/কাস্টমে।',en:'Once unlocked, edit names, date and venue here — it saves automatically. Photos are Luxury/Custom.'},
 {s:'#t-share',bn:'শেষ ধাপ: “অতিথির লিংক কপি” চেপে লিংকটা হোয়াটসঅ্যাপে অতিথিদের পাঠান। পাশে ডাউনলোড/প্রিন্টও আছে।',en:'Final step: tap “Copy guest link” and send it to guests on WhatsApp. Download/print is beside it.'},
@@ -1655,7 +1655,7 @@ var KEY='dawatdao',STEPS=[
 function lang(){try{var t=localStorage.getItem('ash-tour-lang');if(t)return t==='en'?'en':'bn';return localStorage.getItem('wi-lang')==='en'?'en':'bn'}catch(e){return 'bn'}}
 var L=lang(),i=-1,ring,arrow,card,btn;
 var muted=false,spokenI=-2;try{muted=localStorage.getItem('ash-tour-voice')==='0'}catch(e){}
-var tourAudio=null,tourEnd=0,TOUR_OFF={"bn": [0, 7.19, 14.6, 22.66, 29.59, 44.46, 58.56, 65.9, 71.7, 78.58, 86.08, 94.06, 102.21], "en": [0, 6.54, 14.45, 22.96, 30.44, 51.34, 65.59, 73.72, 79.98, 87.36, 95.06, 104.17, 112.71]},TOUR_DUR={"bn": [6.79, 7.01, 7.66, 6.53, 14.47, 13.7, 6.94, 5.4, 6.48, 7.1, 7.58, 7.75, 7.92], "en": [6.14, 7.51, 8.11, 7.08, 20.5, 13.85, 7.73, 5.86, 6.98, 7.3, 8.71, 8.14, 7.75]};
+var tourAudio=null,tourEnd=0,TOUR_OFF={"bn": [0, 7.19, 14.6, 22.66, 29.59, 44.46, 58.56, 65.9, 71.7, 81.36, 88.86, 96.84, 104.99], "en": [0, 6.54, 14.45, 22.96, 30.44, 51.34, 65.59, 73.72, 79.98, 88.68, 96.38, 105.49, 114.03]},TOUR_DUR={"bn": [6.79, 7.01, 7.66, 6.53, 14.47, 13.7, 6.94, 5.4, 9.26, 7.1, 7.58, 7.75, 7.92], "en": [6.14, 7.51, 8.11, 7.08, 20.5, 13.85, 7.73, 5.86, 8.3, 7.3, 8.71, 8.14, 7.75]};
 function stopVoice(){try{if(tourAudio)tourAudio.pause()}catch(e){}}
 function speakNote(st,force){if(muted||!st)return;if(!force&&spokenI===i)return;spokenI=i;
  try{stopVoice();if(!tourAudio||tourAudio.dataset.lang!==L){tourAudio=new Audio('tour-voice/'+L+'.mp3');tourAudio.dataset.lang=L;tourAudio.preload='auto';tourAudio.ontimeupdate=function(){if(tourEnd&&tourAudio.currentTime>=tourEnd){tourAudio.pause();tourEnd=0}}}

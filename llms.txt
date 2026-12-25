@@ -1,0 +1,10 @@
+# DawatDao
+> Digital invitation cards in Bangladesh for wedding, holud, birthday and 16 occasions. 100 designs, English and Bangla, from ৳99. Preview free, pay by bKash to unlock.
+## Packages
+- Basic ৳99, Premium ৳299, Luxury ৳499, Custom ৳999+
+- Photos in Luxury and Custom; RSVP guest list in Custom
+## Key facts
+- One payment unlocks one card
+- Card link can be shared with guests on WhatsApp and Messenger
+## Website
+- https://dawatdao.com/

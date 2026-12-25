@@ -8,3 +8,12 @@
 - Card link can be shared with guests on WhatsApp and Messenger
 ## Website
 - https://dawatdao.com/
+## Invitation pages
+- Wedding: https://dawatdao.com/wedding-invitation/
+- Reception: https://dawatdao.com/reception-invitation/
+- Holud: https://dawatdao.com/holud-invitation/
+- Birthday: https://dawatdao.com/birthday-invitation/
+- Baby shower: https://dawatdao.com/baby-shower-invitation/
+- Anniversary: https://dawatdao.com/anniversary-invitation/
+- Aqiqah: https://dawatdao.com/aqiqah-invitation/
+- Housewarming: https://dawatdao.com/housewarming-invitation/

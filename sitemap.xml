@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dawatdao.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://dawatdao.com/wedding-invitation/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dawatdao.com/reception-invitation/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dawatdao.com/holud-invitation/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dawatdao.com/birthday-invitation/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dawatdao.com/baby-shower-invitation/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dawatdao.com/anniversary-invitation/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dawatdao.com/aqiqah-invitation/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dawatdao.com/housewarming-invitation/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

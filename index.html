@@ -1608,7 +1608,7 @@ html[lang="bn"] .dname,.bvname{letter-spacing:0;text-transform:none;font-family:
 </style>
 <!-- ash-tour-dawatdao -->
 <style>
-#ashTourRing{position:fixed;z-index:99998;pointer-events:none;border:2.5px solid #c9a227;border-radius:16px;box-shadow:0 0 0 9999px rgba(40,8,18,.62),0 0 24px rgba(201,162,39,.55);transition:all .45s cubic-bezier(.22,1,.36,1)}
+#ashTourRing{position:fixed;z-index:99998;pointer-events:none;border:2.5px solid #c9a227;border-radius:16px;box-shadow:0 0 0 9999px rgba(40,8,18,.62),0 0 24px rgba(201,162,39,.55)}
 #ashTourArrow{position:fixed;z-index:99999;pointer-events:none;font-size:30px;color:#c9a227;text-shadow:0 2px 10px rgba(0,0,0,.7);transition:all .45s cubic-bezier(.22,1,.36,1);animation:ashBounce 1s ease-in-out infinite}
 @keyframes ashBounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
 #ashTourCard{position:fixed;z-index:100000;left:50%;transform:translateX(-50%);bottom:16px;width:min(440px,calc(100vw - 24px));background:rgba(43,16,26,.95);color:#fdf6e9;border:1px solid rgba(201,162,39,.55);border-radius:18px;padding:16px 18px 14px;font-family:inherit;box-shadow:0 18px 50px rgba(0,0,0,.5)}
@@ -1743,7 +1743,7 @@ function end(){stopVoice();spokenI=-2;[ring,arrow,card].forEach(function(x){if(x
 function show(){var st=STEPS[i];if(!st)return end();
  setTimeout(function(){var t=el(st.s);if(!t||!t.offsetParent&&st.s!=='.hero'){i++;return show()}
   t.scrollIntoView({behavior:'auto',block:'center'});
-  setTimeout(function(){place(t,st)},80)},30)}
+  setTimeout(function(){place(t,st)},600);setTimeout(function(){if(card)place(t,st)},1300)},30)}
 function place(t,st){if(!card)return;var r=t.getBoundingClientRect(),pad=7;
  ring.style.left=(r.left-pad)+'px';ring.style.top=(Math.max(4,r.top-pad))+'px';
  ring.style.width=(r.width+pad*2)+'px';ring.style.height=(Math.min(r.height,innerHeight-260)+pad*2)+'px';

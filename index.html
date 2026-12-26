@@ -1743,7 +1743,7 @@ function end(){stopVoice();spokenI=-2;[ring,arrow,card].forEach(function(x){if(x
 function show(){var st=STEPS[i];if(!st)return end();
  setTimeout(function(){var t=el(st.s);if(!t||!t.offsetParent&&st.s!=='.hero'){i++;return show()}
   t.scrollIntoView({behavior:'auto',block:'center'});
-  setTimeout(function(){place(t,st)},600);setTimeout(function(){if(card)place(t,st)},1300)},30)}
+  setTimeout(function(){place(t,st)},600);setTimeout(function(){if(card)place(t,st)},1300);setTimeout(function(){if(card)place(t,st)},2600)},30)}
 function place(t,st){if(!card)return;var r=t.getBoundingClientRect(),pad=7;
  ring.style.left=(r.left-pad)+'px';ring.style.top=(Math.max(4,r.top-pad))+'px';
  ring.style.width=(r.width+pad*2)+'px';ring.style.height=(Math.min(r.height,innerHeight-260)+pad*2)+'px';

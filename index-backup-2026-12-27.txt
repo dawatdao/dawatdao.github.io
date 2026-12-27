@@ -1,0 +1,6 @@
+Backup of index.html before the stronger iPhone 6s iOS WebKit hero overlap patch (2026-12-27).
+Exact pre-patch index.html is preserved at commit f3e6d2b on branch backup-index-2026-12-27-f3e6d2b.
+Restore: copy index.html from that branch/commit.
+
+
+

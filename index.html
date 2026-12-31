@@ -1969,3 +1969,38 @@ var sel=$('select');if(sel)sel.addEventListener('change',function(){setTimeout(f
 })();</script>
 
 <script id="dd-package-guard">(function(){function fix(){var sel=document.querySelector('select');var label=sel&&sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:'';var on=document.querySelector('.catfilter .on');var wedding=/^Wedding$/i.test(label.trim())||(on&&/^Wedding/.test(on.textContent.trim()));document.querySelectorAll('.grid .card').forEach(function(c){if(wedding&&/Balloon Pop|Confetti Night|Golden Cake/.test(c.textContent))c.style.display='none'});document.querySelectorAll('.wafloat').forEach(function(a){if(!a.querySelector('svg'))a.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>'});document.querySelectorAll('.ba').forEach(function(ba){if(!ba.querySelector('.ba-after')){ba.innerHTML='<div class="ba-layer ba-before"><div><b>Before</b><br>Plain paper card, no RSVP, no map.</div></div><div class="ba-layer ba-after" style="background:linear-gradient(150deg,#FFF8EC,#F6E3C5)"><div><b style="color:#5C1F2E">After — DawatDao</b><br>Live digital card: scratch date, countdown, map, RSVP & music.</div></div><div class="ba-line"></div><input type="range" min="0" max="100" value="50" aria-label="Before after slider">';var r=ba.querySelector('input');ba.style.setProperty('--pos','50%');r.addEventListener('input',function(){ba.style.setProperty('--pos',r.value+'%')})}})}fix();var b=false;new MutationObserver(function(){if(b)return;b=true;requestAnimationFrame(function(){b=false;fix()})}).observe(document.body,{childList:true,subtree:true});document.addEventListener('change',function(){setTimeout(fix,80)});document.addEventListener('click',function(){setTimeout(fix,120)});})();</script>
+
+</script><style id="dd-fix-nav-globe-demo">
+html{scroll-padding-top:96px!important}
+.dd-anchor{display:block;height:0;scroll-margin-top:96px}
+#designs,#studio,#pricing,#faq{scroll-margin-top:96px}
+@keyframes ddSpin{to{transform:rotate(360deg)}}
+@keyframes ddSpinRev{to{transform:rotate(-360deg)}}
+.heroseal,.sealring,.orbit{will-change:transform}
+@media(max-width:900px){
+ body.ios-simple-hero .heroseal,.heroseal{display:block!important;visibility:visible!important;opacity:1!important;animation:ddSpin 28s linear infinite!important;will-change:transform;-webkit-transform:translateZ(0);transform:translateZ(0)}
+ .sealring{animation:ddSpin 20s linear infinite!important;will-change:transform}
+ .orbit{animation:ddSpinRev 36s linear infinite!important;will-change:transform}
+}
+/* Demo phone card: fit frame, names/date visible, no cut/overlap/blank */
+#phone,.studio .phone{width:min(380px,92vw)!important;max-width:92vw!important;height:min(720px,calc(92vw*1.95))!important;max-height:88svh!important;aspect-ratio:9/17.5;margin-inline:auto;overflow:hidden!important}
+#phone .screen,.studio .phone .screen{height:100%!important;max-height:100%!important;overflow:hidden!important}
+.cover{height:100%!important;min-height:0!important;max-height:100%!important;padding:44px 18px 52px!important;gap:7px!important;justify-content:center!important;overflow:hidden!important}
+.cover>*{max-width:100%!important;flex:none}
+.cover h2{font-size:clamp(30px,8.5vw,42px)!important;line-height:1.08!important;margin:2px 0!important;overflow-wrap:break-word}
+.cover .amp{font-size:22px!important;line-height:1!important}
+@media(max-width:900px){#phone,.studio .phone{width:min(360px,92vw)!important;height:min(680px,calc(92vw*1.9))!important}.cover{padding:40px 16px 48px!important}.cover h2{font-size:clamp(28px,9vw,38px)!important}}
+</style>
+<script id="dd-fix-nav-globe-demo-js">(function(){
+function q(s){return document.querySelector(s)}
+function anchor(id,el,before){if(!el||document.getElementById(id))return;var a=document.createElement('span');a.id=id;a.className='dd-anchor';a.setAttribute('aria-hidden','true');if(before===false&&el.parentNode)el.parentNode.insertBefore(a,el.nextSibling);else if(el.parentNode)el.parentNode.insertBefore(a,el)}
+function faqEl(){var hs=document.querySelectorAll('h2');for(var i=0;i<hs.length;i++){if(/^\s*FAQ\s*$/i.test(hs[i].textContent))return hs[i]}var d=q('details');return d?d.parentNode:null}
+function setup(){anchor('designs',q('#filterlabel'));anchor('studio',q('main.studio'));anchor('pricing',q('#pkglabel'));anchor('faq',faqEl());
+ document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp"]').forEach(function(a){a.target='_blank';a.rel='noopener'});}
+function go(hash){var t=document.getElementById(hash.slice(1));if(!t)return false;t.scrollIntoView({behavior:'smooth',block:'start'});if(history.pushState)history.pushState(null,'',hash);return true}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(['#designs','#studio','#pricing','#faq'].indexOf(h)<0)return;setup();if(go(h)){e.preventDefault();var d=q('.dd-drawer');if(d){d.classList.remove('open','show','active');d.style.transform='';d.setAttribute('aria-hidden','true')}document.body.style.overflow='';}},true);
+function init(){setup();if(location.hash&&['#designs','#studio','#pricing','#faq'].indexOf(location.hash)>=0)setTimeout(function(){go(location.hash)},350)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+setTimeout(setup,600);setTimeout(setup,1800);
+})();</script>
+</script>

@@ -1883,3 +1883,5 @@ addEventListener('scroll',function(){var hero=document.querySelector('.hero'),bt
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('dd-in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.card,.pkg,.scene,.fcard').forEach(function(el){el.classList.add('dd-reveal');io.observe(el)})}
 setTimeout(function(){document.documentElement.classList.add('dd-fallback')},1500);
 apply();})();</script>
+
+<style id="dd-hero-regression-fix">.hero{width:100%!important;margin-inline:0!important}.studio,.trust{width:auto!important}.hero h1 em,.hero h1 .hero-accent,.hero h1 span{color:#0F766E!important}</style>

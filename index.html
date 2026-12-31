@@ -2030,3 +2030,11 @@ setTimeout(setup,600);setTimeout(setup,1800);
 function seal(){if(document.querySelector('.heroseal'))return;var stage=document.querySelector('.herostage')||document.querySelector('.herophone');if(!stage)return;var d=document.createElement('div');d.className='heroseal';d.setAttribute('aria-hidden','true');d.innerHTML='<span>Dawat<br>Dao</span>';stage.appendChild(d)}
 seal();setTimeout(seal,500);setTimeout(seal,1600);
 })();</script>
+
+<style id="dd-fix-globe-demo-v3">
+.cover-in{margin:16px 14px 16px 30px!important;height:calc(100% - 32px)!important;box-sizing:border-box!important}
+@media(max-width:900px){
+ .scenerow.globe{height:380px!important}
+ .scenerow.globe .scene{position:absolute!important;left:50%!important;top:46%!important;width:152px!important;height:auto!important;min-height:212px!important;margin:0!important;transform:var(--gt)!important;transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;will-change:transform;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+}
+</style>

@@ -2004,3 +2004,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(setup,600);setTimeout(setup,1800);
 })();</script>
 </script>
+
+<style id="dd-fix-globe-demo-v2">
+#phone,.studio .phone{min-height:0!important;height:min(700px,86svh)!important}
+.cover{padding:0!important}
+.cover-in{height:100%!important;min-height:0!important;padding:34px 20px 42px!important;gap:6px!important;justify-content:center!important;overflow:hidden!important}
+.cover-in>*{max-width:100%!important;flex:none}
+.cover-in h2,.cover h2{font-size:clamp(28px,7.5vw,36px)!important;line-height:1.08!important;margin:0!important}
+.cover-in .motif{width:54px!important;height:54px!important}
+.cover-in .seal,.cover .seal{width:78px!important;height:78px!important;margin:10px auto 4px!important}
+.cover-in .floral{max-height:64px!important}
+@media(max-width:900px){
+ html.ios-simple-hero .heroseal,.heroseal{display:block!important;visibility:visible!important;opacity:1!important;animation:ddSpin 28s linear infinite!important;will-change:transform;-webkit-transform:translateZ(0)}
+ .sealring{animation:ddSpin 20s linear infinite!important;will-change:transform}
+ .orbit{animation:ddSpinRev 36s linear infinite!important;will-change:transform}
+ .scenerow.globe{display:block!important;height:400px!important;overflow:visible!important;perspective:1100px!important;-webkit-perspective:1100px!important}
+ .scenerow.globe .scene{position:absolute!important;left:50%!important;top:50%!important;width:210px!important;height:280px!important;margin:-140px 0 0 -105px!important;transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;will-change:transform}
+ .scenerow.globe .scenecard{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;flex:none!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+ #phone,.studio .phone{height:min(660px,84svh)!important}
+ .cover-in{padding:30px 16px 38px!important}
+ .cover-in h2,.cover h2{font-size:clamp(26px,8vw,34px)!important}
+}
+</style>
+<script id="dd-fix-globe-demo-v2-js">(function(){
+function seal(){if(document.querySelector('.heroseal'))return;var stage=document.querySelector('.herostage')||document.querySelector('.herophone');if(!stage)return;var d=document.createElement('div');d.className='heroseal';d.setAttribute('aria-hidden','true');d.innerHTML='<span>Dawat<br>Dao</span>';stage.appendChild(d)}
+seal();setTimeout(seal,500);setTimeout(seal,1600);
+})();</script>

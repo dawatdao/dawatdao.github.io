@@ -2038,3 +2038,54 @@ seal();setTimeout(seal,500);setTimeout(seal,1600);
  .scenerow.globe .scene{position:absolute!important;left:50%!important;top:46%!important;width:152px!important;height:auto!important;min-height:212px!important;margin:0!important;transform:var(--gt)!important;transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;will-change:transform;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
 }
 </style>
+
+<style id="dd-fix8">
+/*1 taka font*/
+.dd-taka,.price b,.pkg b,.bnum,.dd-from,.pkg .price,.tierswitch button,.cmp-price{font-family:'Hind Siliguri','Manrope',sans-serif!important;font-variant-numeric:tabular-nums!important;font-feature-settings:'tnum' 1!important}
+/*3 demo overlaps + custom banner*/
+.dd-monogram{display:none!important}
+#phone .fsbtn,.phone .fsbtn{top:54px!important;right:12px!important;z-index:40!important}
+.dd-custom-banner{display:none;position:absolute;top:92px;left:50%;transform:translateX(-50%);z-index:36;width:min(88%,320px);text-align:center;background:rgba(255,252,245,.96);border:1px solid #d8bd7a;border-radius:16px;padding:10px 14px;box-shadow:0 10px 26px rgba(60,40,0,.16);font-family:'Hind Siliguri','Manrope',sans-serif;color:#3d2c12}
+.dd-custom-banner b{display:block;font-size:17px;line-height:1.25}
+.dd-custom-banner span{display:block;font-size:13px;margin-top:3px}
+.dd-custom-banner i{display:inline-block;font-style:normal;margin-top:8px;background:#6b1f2a;color:#fff;border-radius:999px;padding:5px 16px;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+#phone.dd-tier-custom .dd-custom-banner,.phone.dd-tier-custom .dd-custom-banner{display:block}
+#phone.dd-tier-custom .cover-in{padding-top:150px!important}
+#phone.dd-tier-luxury .coverbrand,#phone.dd-tier-custom .coverbrand,#phone.dd-tier-luxury .brandline,#phone.dd-tier-custom .brandline{display:none!important}
+/*4 before/after thin divider*/
+.ba-line{width:2px!important;opacity:.85!important;box-shadow:none!important}
+.ba input[type=range]{height:22px!important}
+/*6 compare scroll*/
+.dy,.dybox{overflow:visible!important}
+.dd-compare-scroll{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y}
+.dd-compare-scroll table{min-width:640px}
+/*8 mobile guide inline, no floating*/
+@media(max-width:640px){#ashTourBtn{display:none!important}.dd-guide-inline{display:inline-flex!important}}
+</style>
+<script id="dd-fix8-js">(function(){
+var busy=false;
+function bn(){return (document.documentElement.lang||'').indexOf('bn')===0||document.body.classList.contains('bn')}
+function banner(){var p=document.getElementById('phone');if(!p||p.querySelector('.dd-custom-banner'))return;var d=document.createElement('div');d.className='dd-custom-banner';d.innerHTML='<b></b><span>Invited to Nikah &amp; Reception</span><i>RSVP</i>';p.appendChild(d);d.querySelector('b').textContent=bn()?'প্রিয় রহিম পরিবার':'Dear Rahim Family'}
+function texts(){
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||/SCRIPT|STYLE|TEXTAREA/.test(p.nodeName)||p.classList&&p.classList.contains('dd-taka'))return 2;return 1}}),nodes=[],n;
+ while(n=w.nextNode())nodes.push(n);
+ nodes.forEach(function(n){var t=n.nodeValue,o=t;
+  t=t.replace(/Max 12 · 6 \+ lightbox/g,bn()?'সর্বোচ্চ ৫টি স্মৃতির ছবি':'Up to 5 memory photos');
+  t=t.replace(/12 photos/g,'5 memory photos').replace(/১২টি ছবি/g,'৫টি স্মৃতির ছবি').replace(/6 photos \+ lightbox/g,'5 memory photos');
+  t=t.replace(/\?g= personalized greeting/g,'Personalized greeting').replace(/\?g= ব্যক্তিগত শুভেচ্ছা/g,'ব্যক্তিগত শুভেচ্ছা').replace(/\?g=/g,'');
+  if(t!==o)n.nodeValue=t;
+  if(/৳\s*[\d০-৯,]+/.test(n.nodeValue)&&n.parentNode){
+   var parts=n.nodeValue.split(/(৳\s*[\d০-৯,]+\+?)/g);if(parts.length>1){var f=document.createDocumentFragment();parts.forEach(function(s){if(/^৳/.test(s)){var sp=document.createElement('span');sp.className='dd-taka';sp.textContent=s;f.appendChild(sp)}else f.appendChild(document.createTextNode(s))});n.parentNode.replaceChild(f,n)}}
+ });
+ // Balloon Pop: remove Wedding label, no empty slot
+ document.querySelectorAll('.card,.dcard,.design-card,article,li').forEach(function(c){if(/Balloon Pop|বেলুন উৎসব/.test(c.textContent)){c.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&/^\s*(WEDDING|Wedding|বিয়ে)\s*$/.test(e.textContent)){var s=e.closest('.occbadge,.thumb-occ,.badge,.occ')||e;s.style.display='none';s.style.height='0';s.style.margin='0';s.style.padding='0'}})}});
+ // compare footer row wording clear
+ document.querySelectorAll('th,td').forEach(function(e){if(e.children.length===0&&/White-label \+ HD QR/.test(e.textContent))e.textContent=bn()?'DawatDao ফুটার সরানো (Luxury/Custom) + HD QR':'DawatDao footer removed (Luxury/Custom) + HD QR'});
+ // delete duplicate payment paragraph (keep How to buy)
+ var seen=false;document.querySelectorAll('p.note,p').forEach(function(p){if(/Demo preview is free|ডেমো প্রিভিউ ফ্রি/.test(p.textContent)){if(seen||document.body.textContent.indexOf('How to buy')>-1||document.body.textContent.indexOf('কীভাবে কিনবেন')>-1)p.remove();seen=true}});
+ banner();var b=document.querySelector('.dd-custom-banner b');if(b)b.textContent=bn()?'প্রিয় রহিম পরিবার':'Dear Rahim Family';
+}
+function run(){if(busy)return;busy=true;try{texts()}catch(e){}busy=false}
+run();setTimeout(run,600);setTimeout(run,1800);
+var mo=new MutationObserver(function(){clearTimeout(window.__dd8);window.__dd8=setTimeout(run,250)});mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+})();</script>

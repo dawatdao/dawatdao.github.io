@@ -2,7 +2,7 @@
    Transparent tint + backdrop blur + lens edge + thin bright border + shine + soft shadow.
    Palette swatches (.pal), the invitation seal (.seal) and artwork cards (.artcard)
    are content, not UI buttons, so they keep their own look. */
-button:not(.pal):not(.seal):not(.artcard):not(.hslide),
+button:not(.pal):not(.seal):not(.artcard):not(.hslide):not(.dress):not(:has(.cpkg)),
 .btn,a.cta,.bcta,.wafloat,[role="button"],
 input[type="button"],input[type="submit"]{
   background:
@@ -52,7 +52,7 @@ header nav a:hover,.nav a:hover{
   -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(31,58,95,.14);
 }
-button:not(.pal):not(.seal):not(.artcard):not(.hslide):hover,
+button:not(.pal):not(.seal):not(.artcard):not(.hslide):not(.dress):not(:has(.cpkg)):hover,
 .btn:hover,a.cta:hover,.bcta:hover,.wafloat:hover,[role="button"]:hover{
   transform:translateY(-1px);
   border-color:rgba(255,255,255,.95) !important;
@@ -63,7 +63,7 @@ button:not(.pal):not(.seal):not(.artcard):not(.hslide):hover,
     0 12px 30px rgba(31,58,95,.22),
     0 3px 8px rgba(31,58,95,.12) !important;
 }
-button:not(.pal):not(.seal):not(.artcard):not(.hslide):active,
+button:not(.pal):not(.seal):not(.artcard):not(.hslide):not(.dress):not(:has(.cpkg)):active,
 .btn:active,a.cta:active,.bcta:active,.wafloat:active,[role="button"]:active{
   transform:translateY(0) scale(.98);
   box-shadow:inset 0 2px 6px rgba(31,58,95,.18),inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(31,58,95,.14) !important;
@@ -73,7 +73,7 @@ button:focus-visible,.btn:focus-visible,a.cta:focus-visible,.wafloat:focus-visib
 }
 button:disabled,.btn:disabled{opacity:.55;transform:none !important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  button:not(.pal):not(.seal):not(.artcard):not(.hslide),.btn,a.cta,.bcta,.wafloat{
+  button:not(.pal):not(.seal):not(.artcard):not(.hslide):not(.dress):not(:has(.cpkg)),.btn,a.cta,.bcta,.wafloat{
     background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(232,244,255,.88)) !important;
   }
 }

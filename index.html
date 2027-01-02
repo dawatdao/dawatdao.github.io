@@ -2292,3 +2292,21 @@ function tr(s,bn){var t=s.trim();var map=bn?D:R;if(map[t])return s.replace(t,map
 function apply(){var bn=(document.documentElement.lang||'').indexOf('bn')===0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||/SCRIPT|STYLE|TEXTAREA/.test(p.tagName))return NodeFilter.FILTER_REJECT;if(p.closest('.lang'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});var nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(function(n){var v=tr(n.nodeValue,bn);if(v!==n.nodeValue)n.nodeValue=v;});document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(function(el){['placeholder','aria-label','title'].forEach(function(a){var v=el.getAttribute(a);if(v){var nv=tr(v,bn);if(nv!==v)el.setAttribute(a,nv);}});});}
 setInterval(apply,700);apply();
 })();</script>
+
+<style id="dd-culture-events-css">.dd-culture-events{margin:12px 0;padding:14px 16px;border:1px solid #e3d3ae;border-radius:16px;background:#fffaf0}.dd-culture-events h4{margin:0 0 8px;font-size:15px}.dd-culture-events .chips{display:flex;flex-wrap:wrap;gap:7px}.dd-culture-events .chip{padding:6px 11px;border-radius:999px;background:#5c1f2e;color:#fff8ec;font-weight:700;font-size:13px}.dd-culture-events .chip.alt{background:#fff;color:#5c1f2e;border:1px solid #d9c9a3}</style>
+<script id="dd-culture-events-js">(function(){
+var EV={muslim:{en:['Holud','Mehendi','Nikah','Walima'],bn:['হলুদ','মেহেন্দি','নিকাহ','বৌভাত']},hindu:{en:['Gaye Holud','Mehendi','Bibaho','Bou Bhaat'],bn:['গায়ে হলুদ','মেহেন্দি','বিবাহ','বৌভাত']},christian:{en:['Engagement','Church Wedding','Reception'],bn:['এনগেজমেন্ট','গির্জায় বিয়ে','বৌভাত']},buddhist:{en:['Ashirbad','Bibaho','Reception'],bn:['আশীর্বাদ','বিবাহ','বৌভাত']}};
+function occ(){try{if(typeof S!=='undefined'&&S&&typeof S.occ==='number')return S.occ;}catch(e){}return 0;}
+function culture(){var o=occ();if(o===4||o===8)return 'hindu';if(o===5||o===9)return 'christian';if(o===6)return 'buddhist';return 'muslim';}
+function bn(){return (document.documentElement.lang||'').indexOf('bn')===0;}
+function tick(){var o=occ(),c=culture(),L=bn()?'bn':'en';
+ document.querySelectorAll('.occ-line').forEach(function(el){if(o<=6){var t=L==='bn'?'বিয়ে':'WEDDING';if(el.textContent.trim()!==t)el.textContent=t;}});
+ document.querySelectorAll('button').forEach(function(b){var t=b.textContent;var map=L==='bn'?{'হিন্দু বিয়ে':'হিন্দু','খ্রিস্টান বিয়ে':'খ্রিস্টান','বৌদ্ধ বিয়ে':'বৌদ্ধ'}:{'Hindu Wedding':'Hindu','Christian Wedding':'Christian','Buddhist Wedding':'Buddhist'};Object.keys(map).forEach(function(k){if(t.indexOf(k)>=0&&b.closest('#designs,#studio')){b.childNodes.forEach(function(n){if(n.nodeType===3&&n.nodeValue.indexOf(k)>=0)n.nodeValue=n.nodeValue.split(k).join(map[k]);});}});});
+ var ren={muslim:{'Gaye Holud':'Holud','গায়ে হলুদ':'হলুদ','Reception':'Walima','বৌভাত':'বৌভাত'},hindu:{'Nikah':'Bibaho','নিকাহ':'বিবাহ','Reception':'Bou Bhaat'},christian:{'Gaye Holud':'Engagement','গায়ে হলুদ':'এনগেজমেন্ট','Nikah':'Church Wedding','নিকাহ':'গির্জায় বিয়ে'},buddhist:{'Gaye Holud':'Ashirbad','গায়ে হলুদ':'আশীর্বাদ','Nikah':'Bibaho','নিকাহ':'বিবাহ'}}[c];
+ document.querySelectorAll('#studio label,#studio .panel label').forEach(function(lb){Object.keys(ren).forEach(function(k){if(lb.textContent.indexOf(k)>=0){lb.childNodes.forEach(function(n){if(n.nodeType===3&&n.nodeValue.indexOf(k)>=0)n.nodeValue=n.nodeValue.split(k).join(ren[k]);});}});});
+ var panel=document.getElementById('ddCultureEvents');
+ if(!panel){var anchor=null;document.querySelectorAll('#studio button').forEach(function(b){if(/Walima|বৌভাত/.test(b.textContent)&&!anchor)anchor=b.parentElement;});if(anchor){panel=document.createElement('div');panel.id='ddCultureEvents';panel.className='dd-culture-events';anchor.parentElement.insertBefore(panel,anchor.nextSibling);}}
+ if(panel){var key=c+L;if(panel.dataset.key!==key){panel.dataset.key=key;var title=L==='bn'?'আপনার সংস্কৃতির অনুষ্ঠান':'Events for your culture';panel.innerHTML='<h4>'+title+'</h4><div class="chips">'+EV[c][L].map(function(e,i){return '<span class="chip'+(i%2?' alt':'')+'">'+e+'</span>';}).join('')+'</div>';}}
+}
+setInterval(tick,500);tick();setTimeout(tick,900);
+})();</script>

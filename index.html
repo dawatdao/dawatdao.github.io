@@ -2327,3 +2327,101 @@ setInterval(apply,800);apply();})();</script>
 <script id="dd-lang-reload">(function(){document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.lang button'):null;if(!b||b.classList.contains('on'))return;try{sessionStorage.setItem('ddLangRestore',JSON.stringify({sel:(typeof SEL!=='undefined'?SEL:null),occ:(typeof S!=='undefined'&&S?S.occ:null),y:window.scrollY}));}catch(x){}setTimeout(function(){location.reload();},300);},true);try{var r=JSON.parse(sessionStorage.getItem('ddLangRestore')||'null');if(r){sessionStorage.removeItem('ddLangRestore');setTimeout(function(){try{var sel=document.querySelector('select');if(sel&&r.occ!==null&&+sel.value!==r.occ){sel.value=r.occ;sel.dispatchEvent(new Event('change',{bubbles:true}));}}catch(x){}try{if(r.sel!==null){SEL=r.sel;if(typeof renderCards==='function')renderCards();if(typeof renderBook==='function')renderBook();}}catch(x){}setTimeout(function(){window.scrollTo(0,r.y||0);},400);},700);}}catch(x){}var D={'MOST POPULAR':'সবচেয়ে জনপ্রিয়','PREVIEW':'প্রিভিউ','background song':'ব্যাকগ্রাউন্ড গান','background':'ব্যাকগ্রাউন্ড','Palette / font':'রঙের প্যালেট / ফন্ট','monogram':'মনোগ্রাম','petals':'পাপড়ি','double gold frame':'ডাবল সোনালি ফ্রেম','Before after slider':'আগে-পরের স্লাইডার','Dress colour':'পোশাকের রঙ','Save design':'ডিজাইন সংরক্ষণ','Occasion filter':'অনুষ্ঠানের ফিল্টার','Search designs':'ডিজাইন খুঁজুন'};function apply(){if((document.documentElement.lang||'').indexOf('bn')!==0)return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||/SCRIPT|STYLE|TEXTAREA/.test(p.tagName)||p.closest('.lang'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});var nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(function(n){var s=n.nodeValue;Object.keys(D).forEach(function(k){if(s.indexOf(k)>=0)s=s.split(k).join(D[k]);});if(s!==n.nodeValue)n.nodeValue=s;});document.querySelectorAll('[aria-label],[title],[placeholder]').forEach(function(el){if(el.closest('.lang'))return;['aria-label','title','placeholder'].forEach(function(a){var v=el.getAttribute(a);if(!v)return;Object.keys(D).forEach(function(k){if(v.indexOf(k)>=0)v=v.split(k).join(D[k]);});el.setAttribute(a,v);});});}setInterval(apply,800);apply();})();</script>
 
 <style id="dd-bn-pseudo">html[lang^="bn"] .dd-bn-pop::before{content:"★ সবচেয়ে জনপ্রিয়"!important}html[lang^="bn"] .dd-bn-prev::after{content:"প্রিভিউ"!important}</style><script id="dd-bn-pseudo-js">(function(){function tick(){if((document.documentElement.lang||'').indexOf('bn')!==0)return;document.querySelectorAll('body *').forEach(function(el){try{var b=getComputedStyle(el,'::before').content;if(b&&b.indexOf('MOST POPULAR')>=0)el.classList.add('dd-bn-pop');var a=getComputedStyle(el,'::after').content;if(a&&a.indexOf('PREVIEW')>=0)el.classList.add('dd-bn-prev');}catch(e){}});var D={' / font':' / ফন্ট','after slider':'পরের স্লাইডার','Before after':'আগে-পরে'};var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(function(n){var s=n.nodeValue;Object.keys(D).forEach(function(k){if(s.indexOf(k)>=0)s=s.split(k).join(D[k]);});if(s!==n.nodeValue)n.nodeValue=s;});document.querySelectorAll('[aria-label]').forEach(function(el){var v=el.getAttribute('aria-label');if(v&&v.indexOf('after slider')>=0)el.setAttribute('aria-label',v.split('after slider').join('পরের স্লাইডার'));});}setInterval(tick,1200);tick();})();</script>
+
+<style id="dd-greet-v3-css">.dd-greet,.dd-arabic-names,.dd-arabic-names2,#ddArabicFields,#ddArabicFields2{display:none!important}.dd-greet-v3{text-align:center;margin:56px auto 4px;padding:0 14px;color:#fff6e3;text-shadow:0 2px 12px rgba(60,20,30,.55);position:relative;z-index:5}.dd-greet-v3 .sym{font-size:21px;line-height:1.25;font-family:'Amiri','Noto Serif Bengali',serif;font-weight:700}.dd-greet-v3 .tr{font-size:13px;font-weight:700;letter-spacing:.04em;margin-top:2px}.dd-greet-v3 .mean{font-size:12px;opacity:.94;margin-top:1px}.dd-arabic-main{direction:rtl;font-family:'Amiri',serif;font-size:42px;font-weight:700;line-height:1.5;text-align:center;color:#fff6e3;text-shadow:0 2px 14px rgba(60,20,30,.6);margin:8px 0;padding:0 10px}.dd-hide-name{display:none!important}[data-dd-edit]{cursor:text;border-radius:6px;min-width:24px}[data-dd-edit]:hover{outline:1.5px dashed rgba(201,162,39,.85);outline-offset:3px}[data-dd-edit]:focus{outline:2px solid #c9a227;outline-offset:3px;background:rgba(255,248,236,.18)}.dd-ar-toggle{display:flex;align-items:center;gap:9px;margin:12px 0 4px;font-weight:700;cursor:pointer}.dd-ar-toggle input{width:20px;height:20px;accent-color:#1d7a5f;flex:0 0 auto}.dd-ar-inputs{display:grid;gap:8px;margin:8px 0}.dd-ar-inputs input{direction:rtl;text-align:right;font-family:'Amiri',serif;font-size:18px}.dd-greet-field{display:block;margin:10px 0}.dd-greet-field span{display:block;font-size:13px;font-weight:700;margin-bottom:4px}.dd-edit-hint{font-size:12px;opacity:.75;margin:4px 0 10px}</style>
+<script id="dd-greet-v3">(function(){
+var MUSLIM='بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+var G={
+0:{en:[MUSLIM,'Bismillah ir-Rahman ir-Rahim','In the name of Allah, the Most Gracious, the Most Merciful'],bn:[MUSLIM,'বিসমিল্লাহির রাহমানির রাহিম','পরম করুণাময় অসীম দয়ালু আল্লাহর নামে']},
+2:{en:['🌼','Shubho Holud','A joyful Bengali celebration of colour and love'],bn:['🌼','শুভ হলুদ','রঙ ও ভালোবাসার আনন্দময় বাঙালি উৎসব']},
+4:{en:['ওঁ প্রজাপতয়ে নমঃ','Om Prajapataye Namah','শুভ বিবাহ · Shubho Bibaho'],bn:['ওঁ প্রজাপতয়ে নমঃ','শুভ বিবাহ','মঙ্গলময় ও আনন্দময় বন্ধনের জন্য আশীর্বাদ']},
+5:{en:['✝','By the grace of God','Grace and peace to you'],bn:['✝','ঈশ্বরের অনুগ্রহে','আপনাদের প্রতি অনুগ্রহ ও শান্তি']},
+6:{en:['নমো বুদ্ধায়','Namo Buddhaya','Bhavatu sabba mangalam'],bn:['নমো বুদ্ধায়','ভবতু সব্ব মঙ্গলম্','সকলের মঙ্গল হোক']},
+7:{en:['عيد مبارك','Eid Mubarak','May your Eid be blessed with peace and joy'],bn:['عيد مبارك','ঈদ মোবারক','শান্তি ও আনন্দে ভরে উঠুক আপনার ঈদ']},
+8:{en:['ॐ','Om · Shubho Puja','With blessings for peace and prosperity'],bn:['ॐ','ওঁ · শুভ পূজা','শান্তি ও সমৃদ্ধির আশীর্বাদ']},
+9:{en:['✝','Merry Christmas','By the grace of God, grace and peace to you'],bn:['✝','শুভ বড়দিন','ঈশ্বরের অনুগ্রহে, অনুগ্রহ ও শান্তি']},
+10:{en:['🎂','Shubho Jonmodin','Wishing you a joyful birthday'],bn:['🎂','শুভ জন্মদিন','আনন্দময় জন্মদিনের শুভেচ্ছা']},
+11:{en:['💛','Shubho Bibaho Barshiki','Celebrating years of love together'],bn:['💛','শুভ বিবাহবার্ষিকী','একসাথে ভালোবাসার বছর উদ্‌যাপন']},
+12:{en:['🌸','Shubho Agomon','Welcoming a little one with love'],bn:['🌸','শুভ আগমন','ভালোবাসায় ছোট্ট অতিথিকে স্বাগতম']},
+13:{en:[MUSLIM,'Bismillah','In the name of Allah, the Most Gracious, the Most Merciful'],bn:[MUSLIM,'বিসমিল্লাহ','পরম করুণাময় অসীম দয়ালু আল্লাহর নামে']},
+14:{en:['✦','Welcome','Together, we move forward'],bn:['✦','স্বাগতম','একসাথে এগিয়ে চলা']},
+15:{en:['🏠','Shubho Grihoprobesh','A new home, new memories'],bn:['🏠','শুভ গৃহপ্রবেশ','নতুন বাসা, নতুন স্মৃতি']}};
+G[1]=G[0];G[3]=G[0];
+var arOn=false,ar={groom:'فرحان أحمد',bride:'عائشة حق'},custom={};
+try{var sv=JSON.parse(localStorage.getItem('ddArabicNames')||'null');if(sv){ar.groom=sv.groom||ar.groom;ar.bride=sv.bride||ar.bride;}}catch(e){}
+try{custom=JSON.parse(localStorage.getItem('ddGreetingCustom')||'{}')||{};}catch(e){}
+function occ(){try{return (typeof S!=='undefined'&&S&&typeof S.occ==='number')?S.occ:0;}catch(e){return 0;}}
+function lang(){return (document.documentElement.lang||'').indexOf('bn')===0?'bn':'en';}
+function isMuslim(o){return o===0||o===1||o===2||o===3;}
+function greet(){var o=occ(),l=lang(),k=o+'-'+l;return custom[k]||(G[o]||G[0])[l];}
+function saveCustom(){try{localStorage.setItem('ddGreetingCustom',JSON.stringify(custom));}catch(e){}}
+function saveAr(){try{localStorage.setItem('ddArabicNames',JSON.stringify(ar));}catch(e){}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function formInput(key){return document.querySelector('#form input[data-f="'+key+'"],input[data-f="'+key+'"]');}
+function setForm(key,val,fire){var i=formInput(key);if(i){i.value=val;if(fire){i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));}}try{if(typeof S!=='undefined'&&S)S[key]=val;}catch(e){}}
+function mark(el,kind){if(!el)return;el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false');el.dataset.ddEdit=kind;el.title=lang()==='bn'?'সম্পাদনা করতে ট্যাপ করুন':'Tap to edit';}
+function tick(){
+ var o=occ(),l=lang(),g=greet(),cover=document.querySelector('#phone .cover-in');
+ if(cover){var gv=cover.querySelector('.dd-greet-v3');
+  if(!gv){gv=document.createElement('div');gv.className='dd-greet-v3';cover.insertBefore(gv,cover.firstChild);}
+  var html='<div class="sym">'+esc(g[0])+'</div><div class="tr">'+esc(g[1])+'</div><div class="mean">'+esc(g[2])+'</div>';
+  if(gv.innerHTML!==html&&!gv.contains(document.activeElement))gv.innerHTML=html;
+  mark(gv.querySelector('.sym'),'greet-sym');mark(gv.querySelector('.tr'),'greet-tr');mark(gv.querySelector('.mean'),'greet-mean');
+ }
+ if(!isMuslim(o))arOn=false;
+ var bride=formInput('bride')||formInput('groom');
+ var wrap=document.getElementById('ddArToggleWrap');
+ if(isMuslim(o)&&bride){
+  if(!wrap){wrap=document.createElement('div');wrap.id='ddArToggleWrap';
+   wrap.innerHTML='<label class="dd-ar-toggle"><input type="checkbox" id="ddArToggle"><span id="ddArToggleLabel"></span></label><div class="dd-ar-inputs" id="ddArInputs" style="display:none"><input id="ddArGroom3" dir="rtl" aria-label="Groom name in Arabic"><input id="ddArBride3" dir="rtl" aria-label="Bride name in Arabic"></div>';
+   var host=bride.closest('label')||bride;host.parentElement.insertBefore(wrap,host.nextSibling);
+   var cb=wrap.querySelector('#ddArToggle');cb.addEventListener('change',function(){arOn=cb.checked;tick();});
+   [['#ddArGroom3','groom'],['#ddArBride3','bride']].forEach(function(p){var inp=wrap.querySelector(p[0]);inp.value=ar[p[1]];inp.addEventListener('input',function(){ar[p[1]]=inp.value;saveAr();tick();});});
+  }
+  var cb2=document.getElementById('ddArToggle');if(cb2&&cb2.checked!==arOn)cb2.checked=arOn;
+  var lab=document.getElementById('ddArToggleLabel'),lt=l==='bn'?'কার্ডে আরবি নাম দেখান (ইংরেজি/বাংলা নামের বদলে)':'Show Arabic names on card (instead of English/Bangla names)';
+  if(lab&&lab.textContent!==lt)lab.textContent=lt;
+  var ins=document.getElementById('ddArInputs');if(ins)ins.style.display=arOn?'grid':'none';
+  [['ddArGroom3','groom'],['ddArBride3','bride']].forEach(function(p){var inp=document.getElementById(p[0]);if(inp&&document.activeElement!==inp&&inp.value!==ar[p[1]])inp.value=ar[p[1]];});
+ }else if(wrap)wrap.remove();
+ var gw=document.getElementById('ddGreetField');
+ if(bride&&!gw){gw=document.createElement('label');gw.className='dd-greet-field';gw.id='ddGreetField';gw.innerHTML='<span id="ddGreetLabel"></span><input id="ddGreetInput" type="text"><div class="dd-edit-hint" id="ddEditHint"></div>';
+  var anchor=document.getElementById('ddArToggleWrap')||(bride.closest('label')||bride);anchor.parentElement.insertBefore(gw,anchor.nextSibling);
+  gw.querySelector('#ddGreetInput').addEventListener('input',function(e){var cur=greet().slice();cur[1]=e.target.value;custom[occ()+'-'+lang()]=cur;saveCustom();tick();});
+ }
+ if(gw){var gl=document.getElementById('ddGreetLabel'),gt=l==='bn'?'কার্ডের শুভেচ্ছা':'Card greeting';if(gl&&gl.textContent!==gt)gl.textContent=gt;
+  var hint=document.getElementById('ddEditHint'),ht=l==='bn'?'টিপস: প্রিভিউ কার্ডের নাম, তারিখ, ভেন্যু বা শুভেচ্ছায় ট্যাপ করেই সম্পাদনা করা যায়।':'Tip: tap the name, date, venue or greeting on the preview card to edit it inline.';if(hint&&hint.textContent!==ht)hint.textContent=ht;
+  var gi=document.getElementById('ddGreetInput');if(gi&&document.activeElement!==gi&&gi.value!==g[1])gi.value=g[1];}
+ var showAr=arOn&&isMuslim(o),arTxt=[ar.groom,ar.bride].filter(Boolean).join(' ❦ ');
+ document.querySelectorAll('#phone .cover-in h2').forEach(function(h,i){h.classList.toggle('dd-hide-name',showAr);mark(h,i===0?'groom':'bride');});
+ document.querySelectorAll('#phone .cover-in .amp').forEach(function(a){a.classList.toggle('dd-hide-name',showAr);});
+ var couple=document.querySelector('#phone .couple');if(couple){couple.classList.toggle('dd-hide-name',showAr);mark(couple,'couple');}
+ function arMain(beforeEl,parent){if(!beforeEl||!parent)return;var m=parent.querySelector(':scope > .dd-arabic-main');
+  if(showAr){if(!m){m=document.createElement('div');m.className='dd-arabic-main';m.setAttribute('dir','rtl');parent.insertBefore(m,beforeEl);}
+   if(m.textContent!==arTxt&&document.activeElement!==m)m.textContent=arTxt;mark(m,'arabic');m.style.display='';}
+  else if(m)m.style.display='none';}
+ var firstH2=document.querySelector('#phone .cover-in h2');if(firstH2)arMain(firstH2,firstH2.parentElement);
+ if(couple)arMain(couple,couple.parentElement);
+ document.querySelectorAll('#phone .cdate,#phone .bigdate').forEach(function(el){mark(el,'date');});
+ document.querySelectorAll('#phone .venue-name').forEach(function(el){mark(el,'venue');});
+ try{if(typeof S!=='undefined'&&S&&S.place){document.querySelectorAll('#phone .sec p,#phone .sec div').forEach(function(el){if(el.children.length===0&&el.textContent.trim()===String(S.place).trim())mark(el,'venue');});}}catch(e){}
+}
+function parseDate(t){var s=t.replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c);}).trim();
+ var m=s.match(/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);
+ m=s.match(/(\d{1,2})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{4})/);if(m)return m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);
+ var d=new Date(s);if(!isNaN(d))return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);return null;}
+function commit(el,fire){var kind=el.dataset.ddEdit,t=el.textContent.trim();
+ if(kind==='groom'||kind==='bride')setForm(kind,t,fire);
+ else if(kind==='couple'){var p=t.split(/\s*&\s*|\s+ও\s+/);if(p[0])setForm('groom',p[0].trim(),fire);if(p[1])setForm('bride',p[1].trim(),fire);}
+ else if(kind==='arabic'){var q=t.split(/❦|&/);if(q[0])ar.groom=q[0].trim();if(q[1])ar.bride=q[1].trim();saveAr();}
+ else if(kind==='venue')setForm('place',t,fire);
+ else if(kind==='date'){var iso=parseDate(t);if(iso)setForm('date',iso,fire);}
+ else if(kind&&kind.indexOf('greet-')===0){var cur=greet().slice(),idx=kind==='greet-sym'?0:kind==='greet-tr'?1:2;cur[idx]=t;custom[occ()+'-'+lang()]=cur;saveCustom();}
+}
+document.addEventListener('click',function(e){var el=e.target.closest?e.target.closest('[data-dd-edit]'):null;if(el){e.stopPropagation();}},true);
+document.addEventListener('input',function(e){var el=e.target.closest?e.target.closest('[data-dd-edit]'):null;if(el)commit(el,false);},true);
+document.addEventListener('focusout',function(e){var el=e.target.closest?e.target.closest('[data-dd-edit]'):null;if(el){commit(el,true);setTimeout(function(){try{if(typeof renderBook==='function')renderBook();}catch(x){}tick();},60);}},true);
+document.addEventListener('keydown',function(e){var el=e.target.closest?e.target.closest('[data-dd-edit]'):null;if(el&&e.key==='Enter'){e.preventDefault();el.blur();}},true);
+document.addEventListener('paste',function(e){var el=e.target.closest?e.target.closest('[data-dd-edit]'):null;if(el){e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData('text');document.execCommand('insertText',false,t);}},true);
+setInterval(tick,500);tick();setTimeout(tick,900);
+})();</script>

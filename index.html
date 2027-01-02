@@ -2357,7 +2357,7 @@ function greet(){var o=occ(),l=lang(),k=o+'-'+l;return custom[k]||(G[o]||G[0])[l
 function saveCustom(){try{localStorage.setItem('ddGreetingCustom',JSON.stringify(custom));}catch(e){}}
 function saveAr(){try{localStorage.setItem('ddArabicNames',JSON.stringify(ar));}catch(e){}}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function formInput(key){var i=document.querySelector('#form input[data-f="'+key+'"],input[data-f="'+key+'"],#f-'+key);if(i)return i;try{var v=(typeof S!=='undefined'&&S)?S[key]:null;var ins=[].slice.call(document.querySelectorAll('#form input'));if(v!=null){i=ins.filter(function(x){return x.value===String(v);})[0];if(i)return i;}var idx={groom:0,bride:1,date:4,place:5}[key];return ins[idx]||null;}catch(e){return null;}}
+function formInput(key){var i=document.querySelector('#form input[data-f="'+key+'"],input[data-f="'+key+'"],#f-'+key);if(i)return i;try{var v=(typeof S!=='undefined'&&S)?S[key]:null;var ins=[].slice.call(document.querySelectorAll('#form input')).filter(function(x){return !x.closest('.photobox,.songbox')&&x.type!=='file';});if(v!=null){i=ins.filter(function(x){return x.value===String(v);})[0];if(i)return i;}var idx={groom:0,bride:1,date:4,place:5}[key];return ins[idx]||null;}catch(e){return null;}}
 function setForm(key,val,fire){var i=formInput(key);if(i){i.value=val;if(fire){i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));}}try{if(typeof S!=='undefined'&&S)S[key]=val;}catch(e){}}
 function mark(el,kind){if(!el)return;el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false');el.dataset.ddEdit=kind;el.title=lang()==='bn'?'সম্পাদনা করতে ট্যাপ করুন':'Tap to edit';}
 function tick(){
@@ -2409,7 +2409,7 @@ function tick(){
 function parseDate(t){var s=t.replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c);}).trim();
  var m=s.match(/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);
  m=s.match(/(\d{1,2})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{4})/);if(m)return m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);
- var d=new Date(s);if(!isNaN(d))return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);return null;}
+ var mn={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};m=s.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);if(m&&mn[m[2]])return m[3]+'-'+('0'+mn[m[2]]).slice(-2)+'-'+('0'+m[1]).slice(-2);m=s.toLowerCase().match(/([a-z]+)\s+(\d{1,2}),?\s+(\d{4})/);if(m&&mn[m[1]])return m[3]+'-'+('0'+mn[m[1]]).slice(-2)+'-'+('0'+m[2]).slice(-2);var d=new Date(s);if(!isNaN(d))return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);return null;}
 function commit(el,fire){var kind=el.dataset.ddEdit,t=el.textContent.trim();
  if(kind==='groom'||kind==='bride')setForm(kind,t,fire);
  else if(kind==='couple'){var p=t.split(/\s*&\s*|\s+ও\s+/);if(p[0])setForm('groom',p[0].trim(),fire);if(p[1])setForm('bride',p[1].trim(),fire);}
@@ -2426,3 +2426,6 @@ document.addEventListener('paste',function(e){var el=e.target.closest?e.target.c
 setInterval(tick,500);tick();setTimeout(tick,900);
 })();</script>
 <style id="dd-greet-space">.dd-greet-v3{margin-top:88px}.dd-greet-v3 .sym{font-size:19px}</style>
+
+<style id="dd-toggle-css">.dd-ar-toggle input{width:20px!important;height:20px!important;margin:0!important;flex:0 0 20px}.dd-greet-v3{margin-top:108px}.dd-greet-v3 .sym{font-size:18px}</style>
+

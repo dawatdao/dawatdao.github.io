@@ -2235,7 +2235,7 @@ function sync(){if(busy)return;busy=true;try{var f=faith(),l=L();
  covers.forEach(function(cover){var g=cover.querySelector(':scope > .dd-greet');
   if(f&&G[f]){var t=G[f][l];var html='<div class="sym">'+G[f].s+'</div><div class="tr">'+t[0]+'</div><div class="mean">'+t[1]+'</div>';if(!g){g=document.createElement('div');g.className='dd-greet';cover.insertBefore(g,cover.firstChild);}if(g.innerHTML!==html)g.innerHTML=html;}else if(g)g.remove();
   var an=cover.querySelector(':scope > .dd-arabic-names');
-  if(f==='muslim'&&(ar.groom||ar.bride)){var txt=[ar.groom,ar.bride].filter(Boolean).join('  ❦  ');if(!an){an=document.createElement('div');an.className='dd-arabic-names';an.dir='rtl';var hs=cover.querySelectorAll('h2');cover.insertBefore(an,hs[hs.length-1].nextSibling);}if(an.textContent!==txt)an.textContent=txt;}else if(an)an.remove();});
+                               });
  var box=document.getElementById('ddArabicFields2');
  if(f==='muslim'&&!box){var bride=null;document.querySelectorAll('label').forEach(function(lb){if(/^\s*(BRIDE|কনে)\s*$/i.test(lb.textContent)){var n=lb.nextElementSibling;while(n&&n.tagName!=='INPUT')n=n.nextElementSibling;if(n)bride=n;}});
   if(bride){box=document.createElement('div');box.id='ddArabicFields2';box.innerHTML='<label class="dd-ar-field"><span>'+(l==='bn'?'বর-এর নাম আরবিতে (ঐচ্ছিক)':'Groom name in Arabic (optional)')+'</span><input id="ddGroomAr2" dir="rtl" lang="ar" placeholder="اسم العريس"></label><label class="dd-ar-field"><span>'+(l==='bn'?'কনে-এর নাম আরবিতে (ঐচ্ছিক)':'Bride name in Arabic (optional)')+'</span><input id="ddBrideAr2" dir="rtl" lang="ar" placeholder="اسم العروس"></label>';bride.parentElement.insertBefore(box,bride.nextSibling);
@@ -2247,3 +2247,8 @@ document.addEventListener('click',function(){setTimeout(sync,80);setTimeout(sync
 document.addEventListener('change',function(){setTimeout(sync,80);},true);
 sync();setTimeout(sync,600);setTimeout(sync,1600);
 })();</script>
+  
+<style>.dd-greet{margin-top:38px!important}.dd-greet .sym{font-size:22px!important}.dd-arabic-names{font-size:21px!important}</style>
+<script>(function(){document.addEventListener('input',function(e){var map={ddGroomAr2:'ddGroomAr',ddBrideAr2:'ddBrideAr',ddGroomAr:'ddGroomAr2',ddBrideAr:'ddBrideAr2'};var other=document.getElementById(map[e.target.id]||'');if(other&&other.value!==e.target.value){other.value=e.target.value;other.dispatchEvent(new Event('input',{bubbles:true}));}},true);})();</script>
+
+<script>(function(){setInterval(function(){var g=document.getElementById('ddGroomAr2')||document.getElementById('ddGroomAr');var b=document.getElementById('ddBrideAr2')||document.getElementById('ddBrideAr');if(!g||!b)return;var txt=[g.value,b.value].filter(Boolean).join('\u2766');document.querySelectorAll('.dd-arabic-names').forEach(function(an){if(an.textContent!==txt)an.textContent=txt;});},400);})();</script>

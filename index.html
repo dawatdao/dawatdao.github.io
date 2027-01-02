@@ -2222,3 +2222,28 @@ sync();setTimeout(sync,500);setTimeout(sync,1500);
 })();</script>
 
 <script>(function(){function fix(){try{if(typeof S!=='undefined'&&S&&!Object.getOwnPropertyDescriptor(S,'cat'))Object.defineProperty(S,'cat',{get:function(){return S.occ;}});}catch(e){}document.querySelectorAll('label').forEach(function(l){var t=l.textContent||'';if(/Bride|কনে/.test(t)&&!/Arabic|আরবি/.test(t)){var i=l.querySelector('input');if(i)i.setAttribute('data-f','bride');}});var d=document.createElement('span');d.style.display='none';document.body.appendChild(d);d.remove();}fix();setTimeout(fix,300);setTimeout(fix,1200);document.addEventListener('click',function(){setTimeout(fix,80);},true);})();</script>
+
+<script id="dd-faith-v2">(function(){
+var G={muslim:{s:'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',en:['Bismillahir Rahmanir Rahim','In the name of Allah, the Most Gracious, the Most Merciful'],bn:['বিসমিল্লাহির রাহমানির রাহিম','পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে']},hindu:{s:'ॐ',en:['Om · Shubho','With blessings for a joyful and auspicious celebration'],bn:['ওঁ · শুভ','আনন্দময় ও শুভ আয়োজনের আশীর্বাদসহ']},christian:{s:'✝',en:['Grace and Peace','May God bless this celebration with grace, love and peace'],bn:['অনুগ্রহ ও শান্তি','ঈশ্বর এই আয়োজনকে অনুগ্রহ, ভালোবাসা ও শান্তিতে আশীর্বাদ করুন']},buddhist:{s:'☸',en:['Mangalam','May you be blessed with peace, compassion and harmony'],bn:['মঙ্গলম্','শান্তি, করুণা ও সম্প্রীতিতে জীবন মঙ্গলময় হোক']},bengali:{s:'🌼',en:['Shubho Holud','A joyful Bengali celebration of colour and love'],bn:['শুভ হলুদ','রঙ ও ভালোবাসার আনন্দময় বাঙালি আয়োজন']}};
+var ar={groom:'فرحان أحمد',bride:'عائشة حق'};try{var sv=JSON.parse(localStorage.getItem('ddArabicNames')||'null');if(sv){ar.groom=sv.groom||ar.groom;ar.bride=sv.bride||ar.bride;}}catch(e){}
+function faith(){var sel=document.querySelector('select');var t='';document.querySelectorAll('select').forEach(function(s){if(s.options&&s.selectedIndex>=0&&/Wedding|Nikah|Hindu|Christian|Buddhist|বিয়ে|নিকাহ/.test(s.options[s.selectedIndex].text))t=s.options[s.selectedIndex].text;});try{if(typeof S!=='undefined'&&S&&typeof S.occ==='number'){var m={0:'muslim',1:'muslim',3:'muslim',7:'muslim',13:'muslim',4:'hindu',8:'hindu',5:'christian',9:'christian',6:'buddhist',2:'bengali'};if(m[S.occ])return m[S.occ];if(S.occ>2)return '';}}catch(e){}
+ if(/Hindu|Puja|হিন্দু|পূজা/.test(t))return 'hindu';if(/Christian|Christmas|খ্রিস্টান|বড়দিন/.test(t))return 'christian';if(/Buddhist|বৌদ্ধ/.test(t))return 'buddhist';if(/Holud|হলুদ/.test(t))return 'bengali';if(/Wedding|Nikah|Reception|Eid|Aqiqah|বিয়ে|নিকাহ|ঈদ/.test(t))return 'muslim';return 'muslim';}
+function L(){return (document.documentElement.lang||'').indexOf('bn')===0?'bn':'en';}
+var busy=false;
+function sync(){if(busy)return;busy=true;try{var f=faith(),l=L();
+ var covers=[];document.querySelectorAll('h2').forEach(function(h){var p=h.parentElement;if(p&&p.querySelectorAll('h2').length>=2&&covers.indexOf(p)<0&&p.textContent.indexOf('&')>=0)covers.push(p);});
+ covers.forEach(function(cover){var g=cover.querySelector(':scope > .dd-greet');
+  if(f&&G[f]){var t=G[f][l];var html='<div class="sym">'+G[f].s+'</div><div class="tr">'+t[0]+'</div><div class="mean">'+t[1]+'</div>';if(!g){g=document.createElement('div');g.className='dd-greet';cover.insertBefore(g,cover.firstChild);}if(g.innerHTML!==html)g.innerHTML=html;}else if(g)g.remove();
+  var an=cover.querySelector(':scope > .dd-arabic-names');
+  if(f==='muslim'&&(ar.groom||ar.bride)){var txt=[ar.groom,ar.bride].filter(Boolean).join('  ❦  ');if(!an){an=document.createElement('div');an.className='dd-arabic-names';an.dir='rtl';var hs=cover.querySelectorAll('h2');cover.insertBefore(an,hs[hs.length-1].nextSibling);}if(an.textContent!==txt)an.textContent=txt;}else if(an)an.remove();});
+ var box=document.getElementById('ddArabicFields2');
+ if(f==='muslim'&&!box){var bride=null;document.querySelectorAll('label').forEach(function(lb){if(/^\s*(BRIDE|কনে)\s*$/i.test(lb.textContent)){var n=lb.nextElementSibling;while(n&&n.tagName!=='INPUT')n=n.nextElementSibling;if(n)bride=n;}});
+  if(bride){box=document.createElement('div');box.id='ddArabicFields2';box.innerHTML='<label class="dd-ar-field"><span>'+(l==='bn'?'বর-এর নাম আরবিতে (ঐচ্ছিক)':'Groom name in Arabic (optional)')+'</span><input id="ddGroomAr2" dir="rtl" lang="ar" placeholder="اسم العريس"></label><label class="dd-ar-field"><span>'+(l==='bn'?'কনে-এর নাম আরবিতে (ঐচ্ছিক)':'Bride name in Arabic (optional)')+'</span><input id="ddBrideAr2" dir="rtl" lang="ar" placeholder="اسم العروس"></label>';bride.parentElement.insertBefore(box,bride.nextSibling);
+  [['ddGroomAr2','groom'],['ddBrideAr2','bride']].forEach(function(p){var i=document.getElementById(p[0]);i.value=ar[p[1]];i.addEventListener('input',function(){ar[p[1]]=i.value;try{localStorage.setItem('ddArabicNames',JSON.stringify(ar));}catch(e){}sync();});});}}
+ if(f!=='muslim'&&box)box.remove();
+}catch(e){}busy=false;}
+new MutationObserver(function(){requestAnimationFrame(sync);}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',function(){setTimeout(sync,80);setTimeout(sync,450);},true);
+document.addEventListener('change',function(){setTimeout(sync,80);},true);
+sync();setTimeout(sync,600);setTimeout(sync,1600);
+})();</script>
